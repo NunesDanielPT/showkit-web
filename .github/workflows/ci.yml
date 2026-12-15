@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Build the stack and check it answers
+        env:
+          ADMIN_PASSWORD: ci-only-password
+        run: |
+          docker network create networksv2026
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8096/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8096/app/mapsim | grep -q '<title>MapSim'
+          curl -fs http://127.0.0.1:8096/admin/ > /dev/null
+          sleep 15
+          docker compose logs
+          echo "Installer links read from GitHub:"
+          curl -fs http://127.0.0.1:8096/content.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const [k,v] of Object.entries(JSON.parse(s).releases))console.log(k,v.version,v.url||"NO INSTALLER")})'

@@ -1,0 +1,2910 @@
+{
+ "schema": 1,
+ "site": {
+  "name": "ShowKit",
+  "author": "Daniel Nunes",
+  "github": "https://github.com/NunesDanielPT",
+  "email": "",
+  "seo": {
+   "pt": "Software para quem trabalha em eventos: vídeo, LED, som, grafismo, cues e rede. Um instalador, todas as apps.",
+   "en": "Software for people who work events: video, LED, sound, graphics, cues and networking. One installer, every app."
+  },
+  "hero": {
+   "title": {
+    "pt": "Software para quem faz o espetáculo acontecer",
+    "en": "Software for the people who make the show happen"
+   },
+   "text": {
+    "pt": "Vídeo, LED, som, grafismo, cues e rede. Feito por um técnico de audiovisuais, para usar no terreno.",
+    "en": "Video, LED, sound, graphics, cues and networking. Made by an AV technician, for use on site."
+   }
+  },
+  "apps": {
+   "title": {
+    "pt": "Do escritório ao “no ar”",
+    "en": "From the office to on air"
+   },
+   "text": {
+    "pt": "Cada app resolve um momento do evento. Escolhe o teu departamento ou vê por ordem de trabalho.",
+    "en": "Each app solves one moment of the event. Pick your department or follow the order of work."
+   }
+  },
+  "patch": {
+   "title": {
+    "pt": "Liga ao que já tens",
+    "en": "Plugs into what you already own"
+   },
+   "text": {
+    "pt": "Escolhe um equipamento, um programa ou um formato e vê que apps falam com ele.",
+    "en": "Pick a device, a program or a format and see which apps speak to it."
+   }
+  },
+  "kit": {
+   "title": {
+    "pt": "Um instalador, todas as apps",
+    "en": "One installer, every app"
+   },
+   "text": {
+    "pt": "O ShowKit instala, atualiza e abre cada app. Quando sai uma nova, aparece lá sozinha.",
+    "en": "ShowKit installs, updates and opens every app. When a new one comes out, it shows up by itself."
+   },
+   "image": "media/showkit-1.webp"
+  },
+  "kitSteps": [
+   {
+    "t": {
+     "pt": "Instala o ShowKit",
+     "en": "Install ShowKit"
+    },
+    "d": {
+     "pt": "Windows 10 ou 11, 64 bits. É só abrir o ficheiro.",
+     "en": "Windows 10 or 11, 64-bit. Just open the file."
+    }
+   },
+   {
+    "t": {
+     "pt": "Escolhe as apps",
+     "en": "Choose your apps"
+    },
+    "d": {
+     "pt": "Instalas só as que precisas, várias ao mesmo tempo.",
+     "en": "Install only the ones you need, several at once."
+    }
+   },
+   {
+    "t": {
+     "pt": "Fica sempre atualizado",
+     "en": "Stay up to date"
+    },
+    "d": {
+     "pt": "Vês as versões novas e atualizas com um clique, quando não estás no ar.",
+     "en": "See new versions and update with one click, when you are not on air."
+    }
+   }
+  ],
+  "sections": {
+   "apps": true,
+   "patch": true,
+   "kit": true
+  },
+  "launcher": {
+   "repo": "NunesDanielPT/launcher-catalog",
+   "asset": "^ShowKit-Setup\\.exe$",
+   "version": "0.1.7",
+   "icon": "media/icon-showkit.webp"
+  },
+  "phases": [
+   {
+    "id": "prep",
+    "name": {
+     "pt": "Antes do evento",
+     "en": "Before the event"
+    }
+   },
+   {
+    "id": "setup",
+    "name": {
+     "pt": "Na montagem",
+     "en": "At load-in"
+    }
+   },
+   {
+    "id": "live",
+    "name": {
+     "pt": "No ar",
+     "en": "On air"
+    }
+   }
+  ],
+  "depts": [
+   {
+    "id": "video",
+    "name": {
+     "pt": "Vídeo",
+     "en": "Video"
+    }
+   },
+   {
+    "id": "sound",
+    "name": {
+     "pt": "Som",
+     "en": "Sound"
+    }
+   },
+   {
+    "id": "graphics",
+    "name": {
+     "pt": "Grafismo",
+     "en": "Graphics"
+    }
+   },
+   {
+    "id": "production",
+    "name": {
+     "pt": "Produção",
+     "en": "Production"
+    }
+   },
+   {
+    "id": "network",
+    "name": {
+     "pt": "Rede",
+     "en": "Network"
+    }
+   }
+  ],
+  "groups": [
+   {
+    "id": "signal",
+    "name": {
+     "pt": "Sinal",
+     "en": "Signal"
+    }
+   },
+   {
+    "id": "control",
+    "name": {
+     "pt": "Controlo",
+     "en": "Control"
+    }
+   },
+   {
+    "id": "software",
+    "name": {
+     "pt": "Programas",
+     "en": "Programs"
+    }
+   },
+   {
+    "id": "files",
+    "name": {
+     "pt": "Ficheiros",
+     "en": "Files"
+    }
+   }
+  ],
+  "protocols": [
+   {
+    "id": "hdmi",
+    "name": {
+     "pt": "HDMI",
+     "en": "HDMI"
+    },
+    "group": "signal"
+   },
+   {
+    "id": "ndi",
+    "name": {
+     "pt": "NDI",
+     "en": "NDI"
+    },
+    "group": "signal"
+   },
+   {
+    "id": "decklink",
+    "name": {
+     "pt": "Blackmagic DeckLink",
+     "en": "Blackmagic DeckLink"
+    },
+    "group": "signal"
+   },
+   {
+    "id": "dante",
+    "name": {
+     "pt": "Dante",
+     "en": "Dante"
+    },
+    "group": "signal"
+   },
+   {
+    "id": "asio",
+    "name": {
+     "pt": "ASIO",
+     "en": "ASIO"
+    },
+    "group": "signal"
+   },
+   {
+    "id": "stream",
+    "name": {
+     "pt": "SRT / RTMP",
+     "en": "SRT / RTMP"
+    },
+    "group": "signal"
+   },
+   {
+    "id": "companion",
+    "name": {
+     "pt": "Bitfocus Companion",
+     "en": "Bitfocus Companion"
+    },
+    "group": "control"
+   },
+   {
+    "id": "osc",
+    "name": {
+     "pt": "OSC",
+     "en": "OSC"
+    },
+    "group": "control"
+   },
+   {
+    "id": "midi",
+    "name": {
+     "pt": "MIDI",
+     "en": "MIDI"
+    },
+    "group": "control"
+   },
+   {
+    "id": "web",
+    "name": {
+     "pt": "Página web na rede",
+     "en": "Web page on the network"
+    },
+    "group": "control"
+   },
+   {
+    "id": "atem",
+    "name": {
+     "pt": "Blackmagic ATEM",
+     "en": "Blackmagic ATEM"
+    },
+    "group": "control"
+   },
+   {
+    "id": "smpte",
+    "name": {
+     "pt": "SMPTE timecode",
+     "en": "SMPTE timecode"
+    },
+    "group": "control"
+   },
+   {
+    "id": "clicker",
+    "name": {
+     "pt": "Apontadores",
+     "en": "Clickers"
+    },
+    "group": "control"
+   },
+   {
+    "id": "onvif",
+    "name": {
+     "pt": "ONVIF / mDNS",
+     "en": "ONVIF / mDNS"
+    },
+    "group": "control"
+   },
+   {
+    "id": "vmix",
+    "name": {
+     "pt": "vMix",
+     "en": "vMix"
+    },
+    "group": "software"
+   },
+   {
+    "id": "obs",
+    "name": {
+     "pt": "OBS Studio",
+     "en": "OBS Studio"
+    },
+    "group": "software"
+   },
+   {
+    "id": "resolume",
+    "name": {
+     "pt": "Resolume Arena",
+     "en": "Resolume Arena"
+    },
+    "group": "software"
+   },
+   {
+    "id": "pixera",
+    "name": {
+     "pt": "PIXERA",
+     "en": "PIXERA"
+    },
+    "group": "software"
+   },
+   {
+    "id": "watchout",
+    "name": {
+     "pt": "WATCHOUT",
+     "en": "WATCHOUT"
+    },
+    "group": "software"
+   },
+   {
+    "id": "disguise",
+    "name": {
+     "pt": "disguise",
+     "en": "disguise"
+    },
+    "group": "software"
+   },
+   {
+    "id": "casparcg",
+    "name": {
+     "pt": "CasparCG",
+     "en": "CasparCG"
+    },
+    "group": "software"
+   },
+   {
+    "id": "spx",
+    "name": {
+     "pt": "SPX Graphics",
+     "en": "SPX Graphics"
+    },
+    "group": "software"
+   },
+   {
+    "id": "novalct",
+    "name": {
+     "pt": "NovaLCT / Tessera",
+     "en": "NovaLCT / Tessera"
+    },
+    "group": "software"
+   },
+   {
+    "id": "hap",
+    "name": {
+     "pt": "HAP",
+     "en": "HAP"
+    },
+    "group": "files"
+   },
+   {
+    "id": "prores",
+    "name": {
+     "pt": "ProRes / DNxHR",
+     "en": "ProRes / DNxHR"
+    },
+    "group": "files"
+   },
+   {
+    "id": "h264",
+    "name": {
+     "pt": "H.264 / H.265",
+     "en": "H.264 / H.265"
+    },
+    "group": "files"
+   },
+   {
+    "id": "psd",
+    "name": {
+     "pt": "Photoshop PSD",
+     "en": "Photoshop PSD"
+    },
+    "group": "files"
+   },
+   {
+    "id": "gtzip",
+    "name": {
+     "pt": "vMix GT Title",
+     "en": "vMix GT Title"
+    },
+    "group": "files"
+   },
+   {
+    "id": "excel",
+    "name": {
+     "pt": "Excel / CSV",
+     "en": "Excel / CSV"
+    },
+    "group": "files"
+   },
+   {
+    "id": "gsheets",
+    "name": {
+     "pt": "Google Sheets",
+     "en": "Google Sheets"
+    },
+    "group": "files"
+   },
+   {
+    "id": "pdf",
+    "name": {
+     "pt": "PDF",
+     "en": "PDF"
+    },
+    "group": "files"
+   },
+   {
+    "id": "audio",
+    "name": {
+     "pt": "MP3 / WAV",
+     "en": "MP3 / WAV"
+    },
+    "group": "files"
+   }
+  ]
+ },
+ "apps": [
+  {
+   "id": "mapsim",
+   "name": "Map",
+   "name2": "Sim",
+   "color": "#1ec8f0",
+   "icon": "media/icon-mapsim.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "prep",
+   "dept": [
+    "video"
+   ],
+   "category": {
+    "pt": "Simulação de projeção e LED walls",
+    "en": "Projection and LED wall simulator"
+   },
+   "tagline": {
+    "pt": "Projeção e LED walls planeados ao pormenor antes de chegar ao terreno.",
+    "en": "Projection and LED walls planned in detail before you get on site."
+   },
+   "about": {
+    "pt": "PROJEÇÃO — projetores e lentes reais (Panasonic, Epson, Barco, Christie, Sony) em ecrãs, cúpulas, salas imersivas e fachadas: distâncias, lens shift, lux, densidade, blending e arrays em truss, com o conteúdo simulado na superfície e exportação para WATCHOUT, PIXERA e Resolume.\nLED WALL — ecrãs com cabinets reais (pitch, resolução, peso e consumo), LED curvo, estrutura e ground stacks, cablagem de dados e energia automática por processador com backup, e documentação técnica em PDF. Requer licença.",
+    "en": "PROJECTION — real projectors and lenses (Panasonic, Epson, Barco, Christie, Sony) on screens, domes, immersive rooms and façades: throw distances, lens shift, lux, density, blending and truss arrays, with content simulated on the surface and export to WATCHOUT, PIXERA and Resolume.\nLED WALL — screens built from real cabinets (pitch, resolution, weight and power), curved LED, structure and ground stacks, automatic data and power cabling per processor with backup, and technical PDF documentation. Licence required."
+   },
+   "uses": [
+    {
+     "pt": "Saber que projetor e que lente servem antes de alugar o material.",
+     "en": "Know which projector and lens will do the job before you rent them."
+    },
+    {
+     "pt": "Levar distâncias, alturas de truss, peso e consumo já calculados para a montagem.",
+     "en": "Arrive on site with throw distances, truss heights, weight and power already worked out."
+    },
+    {
+     "pt": "Mostrar ao cliente o conteúdo simulado na superfície real.",
+     "en": "Show the client their content simulated on the real surface."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Projetores e lentes reais",
+      "en": "Real projectors and lenses"
+     },
+     "d": {
+      "pt": "Panasonic, Epson, Barco, Christie e Sony com as especificações dos fabricantes. O lux, a densidade de píxeis e a sobreposição são calculados na superfície.",
+      "en": "Panasonic, Epson, Barco, Christie and Sony with the manufacturers’ specs. Lux, pixel density and overlap are calculated on the surface."
+     },
+     "img": "media/mapsim-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Planta e alçados à escala",
+      "en": "Plan and elevations to scale"
+     },
+     "d": {
+      "pt": "Arrastas projetores, truss e superfícies em 2D e o 3D acompanha. As medidas aparecem sozinhas: lente ao chão, lente à superfície, truss à superfície.",
+      "en": "Drag projectors, truss and surfaces in 2D and the 3D view follows. Measurements appear on their own: lens to floor, lens to surface, truss to surface."
+     },
+     "img": "media/mapsim-2.webp"
+    },
+    {
+     "t": {
+      "pt": "Cúpulas, fachadas e salas imersivas",
+      "en": "Domes, façades and immersive rooms"
+     },
+     "d": {
+      "pt": "Começas com um modelo de superfície e um array de projetores já posicionado, e afinas a partir daí.",
+      "en": "Start from a surface template with a projector array already placed, then refine."
+     },
+     "img": "media/mapsim-3.webp"
+    },
+    {
+     "t": {
+      "pt": "LED wall do painel ao quadro elétrico",
+      "en": "LED walls from panel to power board"
+     },
+     "d": {
+      "pt": "Cabinets reais com pitch, peso e consumo, estrutura e ground stacks, cablagem de dados e energia por processador, com backup.",
+      "en": "Real cabinets with pitch, weight and power draw, structure and ground stacks, data and power cabling per processor, with backup."
+     },
+     "img": "media/mapsim-4.webp"
+    },
+    {
+     "t": {
+      "pt": "Documentação em PDF",
+      "en": "PDF documentation"
+     },
+     "d": {
+      "pt": "Ficha técnica, desenho técnico e documentação LED em A4 ou A3, com as secções que escolheres.",
+      "en": "Spec sheet, technical drawing and LED documentation in A4 or A3, with the sections you choose."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "watchout",
+     "how": {
+      "pt": "Exporta MPCDI para o WATCHOUT 7",
+      "en": "Exports MPCDI for WATCHOUT 7"
+     }
+    },
+    {
+     "id": "pixera",
+     "how": {
+      "pt": "Envia por API, com as superfícies em OBJ",
+      "en": "Sends over the API, with surfaces as OBJ"
+     }
+    },
+    {
+     "id": "resolume",
+     "how": {
+      "pt": "Exporta o Advanced Output",
+      "en": "Exports the Advanced Output"
+     }
+    },
+    {
+     "id": "disguise",
+     "how": {
+      "pt": "Tabela de projetores",
+      "en": "Projector table"
+     }
+    },
+    {
+     "id": "novalct",
+     "how": {
+      "pt": "Mapa de ligações em CSV",
+      "en": "Connection map as CSV"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Test patterns e saída do canvas LED",
+      "en": "Test patterns and LED canvas output"
+     }
+    },
+    {
+     "id": "pdf",
+     "how": {
+      "pt": "Documentação técnica em A4 e A3",
+      "en": "Technical documents in A4 and A3"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "Chave de licença fornecida pelo autor",
+     "en": "Licence key supplied by the author"
+    },
+    {
+     "pt": "Internet só para ativar; depois trabalha offline",
+     "en": "Internet only to activate; works offline after that"
+    }
+   ],
+   "keys": [
+    {
+     "k": "Ctrl+Z",
+     "d": {
+      "pt": "Desfazer",
+      "en": "Undo"
+     }
+    },
+    {
+     "k": "R",
+     "d": {
+      "pt": "Régua",
+      "en": "Ruler"
+     }
+    },
+    {
+     "k": "M",
+     "d": {
+      "pt": "Medir ponto",
+      "en": "Measure a point"
+     }
+    },
+    {
+     "k": "W / E",
+     "d": {
+      "pt": "Mover / rodar",
+      "en": "Move / rotate"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/mapsim-1.webp",
+     "cap": {
+      "pt": "Fachada com três projetores em retrato",
+      "en": "Façade with three portrait projectors"
+     }
+    },
+    {
+     "src": "media/mapsim-2.webp",
+     "cap": {
+      "pt": "Planta 2D ao lado da vista 3D",
+      "en": "2D plan next to the 3D view"
+     }
+    },
+    {
+     "src": "media/mapsim-3.webp",
+     "cap": {
+      "pt": "Cúpula com seis projetores",
+      "en": "Dome with six projectors"
+     }
+    },
+    {
+     "src": "media/mapsim-4.webp",
+     "cap": {
+      "pt": "LED wall de 12 por 6 painéis com ground stack",
+      "en": "12 by 6 panel LED wall on ground stacks"
+     }
+    }
+   ],
+   "demo": "mapsim",
+   "repo": "NunesDanielPT/MAPSIM-releases",
+   "asset": "^MapSim-Setup\\.exe$",
+   "download": "",
+   "version": "0.60.0"
+  },
+  {
+   "id": "renderpro",
+   "name": "Render",
+   "name2": "PRO",
+   "color": "#ff4fa3",
+   "icon": "media/icon-renderpro.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "prep",
+   "dept": [
+    "video"
+   ],
+   "category": {
+    "pt": "Conversor de codecs",
+    "en": "Codec converter"
+   },
+   "tagline": {
+    "pt": "Vídeos prontos para o PLAYERSLICE e o VIDEOHOST PLAYER num clique.",
+    "en": "Videos ready for PLAYERSLICE and VIDEOHOST PLAYER in one click."
+   },
+   "about": {
+    "pt": "Arrastas os vídeos, escolhes o player e carregas em RENDER: cada vídeo passa para o codec, tamanho e frame rate recomendados (HAP, HAP Alpha, HAP Q, H.264, H.265), com som, frame rate constante e normalização opcional.\nCada ficheiro é verificado antes de ser entregue, e o original nunca é alterado.",
+    "en": "Drop your videos, pick the player and press RENDER: each video is converted to the recommended codec, size and frame rate (HAP, HAP Alpha, HAP Q, H.264, H.265), with audio, constant frame rate and optional loudness normalisation.\nEvery file is checked before it is delivered, and the original is never touched."
+   },
+   "uses": [
+    {
+     "pt": "Receber vídeos do cliente em qualquer formato e deixá-los prontos para o player.",
+     "en": "Take client videos in any format and get them ready for the player."
+    },
+    {
+     "pt": "Evitar engasgos no ar por causa de um codec pesado ou de um frame rate variável.",
+     "en": "Avoid on-air stutter caused by a heavy codec or a variable frame rate."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Escolhe o codec por ti",
+      "en": "Picks the codec for you"
+     },
+     "d": {
+      "pt": "Dizes se vai para o PLAYERSLICE ou para o VIDEOHOST PLAYER e cada vídeo recebe o codec recomendado, mesmo os que têm transparência.",
+      "en": "Say whether it is for PLAYERSLICE or VIDEOHOST PLAYER and every video gets the recommended codec, including the ones with transparency."
+     },
+     "img": "media/renderpro-2.webp"
+    },
+    {
+     "t": {
+      "pt": "Fila com avisos",
+      "en": "A queue that warns you"
+     },
+     "d": {
+      "pt": "Frame rate variável, entrelaçado ou alfa aparecem assinalados antes do render.",
+      "en": "Variable frame rate, interlacing and alpha are flagged before you render."
+     },
+     "img": "media/renderpro-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Só entrega ficheiros verificados",
+      "en": "Only delivers verified files"
+     },
+     "d": {
+      "pt": "O resultado é descodificado do princípio ao fim. Se falhar, é descartado e o erro aparece. O original nunca é alterado.",
+      "en": "The result is decoded from start to finish. If it fails it is discarded and the error is shown. The original is never touched."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Render pela gráfica",
+      "en": "GPU rendering"
+     },
+     "d": {
+      "pt": "H.264 e H.265 pela NVIDIA quando existe, com regresso automático ao processador.",
+      "en": "H.264 and H.265 on NVIDIA when available, falling back to the CPU automatically."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "hap",
+     "how": {
+      "pt": "HAP, HAP Alpha e HAP Q com chunks",
+      "en": "HAP, HAP Alpha and HAP Q with chunks"
+     }
+    },
+    {
+     "id": "h264",
+     "how": {
+      "pt": "NVENC ou CPU, keyframe a cada segundo",
+      "en": "NVENC or CPU, one keyframe per second"
+     }
+    },
+    {
+     "id": "prores",
+     "how": {
+      "pt": "ProRes 422 HQ, ProRes 4444 e DNxHR HQ",
+      "en": "ProRes 422 HQ, ProRes 4444 and DNxHR HQ"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NVIDIA opcional, para acelerar H.264 e H.265",
+     "en": "NVIDIA optional, to speed up H.264 and H.265"
+    }
+   ],
+   "keys": [],
+   "gallery": [
+    {
+     "src": "media/renderpro-1.webp",
+     "cap": {
+      "pt": "Fila de vídeos analisados",
+      "en": "Queue of analysed videos"
+     }
+    },
+    {
+     "src": "media/renderpro-2.webp",
+     "cap": {
+      "pt": "Definições de render com o codec recomendado",
+      "en": "Render settings with the recommended codec"
+     }
+    }
+   ],
+   "demo": "renderpro",
+   "repo": "NunesDanielPT/RenderPRO",
+   "asset": "^RenderPRO-Setup\\.exe$",
+   "download": "",
+   "version": "0.2.0"
+  },
+  {
+   "id": "loopgen",
+   "name": "LOOP",
+   "name2": "GEN",
+   "color": "#ff2e63",
+   "icon": "media/icon-loopgen.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "prep",
+   "dept": [
+    "video",
+    "graphics"
+   ],
+   "category": {
+    "pt": "Fundos em loop para eventos",
+    "en": "Looping backgrounds for events"
+   },
+   "tagline": {
+    "pt": "Escreves o fundo que queres, sai um vídeo em loop perfeito.",
+    "en": "Type the background you want, get a perfectly looping video."
+   },
+   "about": {
+    "pt": "Descreve em português o loop (cores a passar, estrelas, ondas, grelha retro, plasma, neve, confettis, texto…), afina cada camada nos controlos e exporta em MP4 ou WebM, em Full HD, 4K, vertical ou no tamanho exato da tua LED wall.",
+    "en": "Describe the loop in Portuguese (moving colours, stars, waves, retro grid, plasma, snow, confetti, text…), fine-tune each layer and export MP4 or WebM in Full HD, 4K, vertical or the exact size of your LED wall."
+   },
+   "uses": [
+    {
+     "pt": "Fazer um fundo para o LED em minutos quando o cliente não mandou nada.",
+     "en": "Make an LED background in minutes when the client sent nothing."
+    },
+    {
+     "pt": "Ter loops no tamanho exato de uma LED wall fora de formato.",
+     "en": "Get loops at the exact size of an odd-shaped LED wall."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Escreves, aparece",
+      "en": "Type it and it appears"
+     },
+     "d": {
+      "pt": "“Grelha retro rosa neon com estrelas” monta as camadas. Percebe cores, direção, velocidade e quantidade em português.",
+      "en": "“Grelha retro rosa neon com estrelas” builds the layers. It understands colour, direction, speed and quantity in Portuguese."
+     },
+     "img": "media/loopgen-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Loop sem salto",
+      "en": "A seamless loop"
+     },
+     "d": {
+      "pt": "O último frame encontra sempre o primeiro, por isso podes deixar em repeat a noite toda.",
+      "en": "The last frame always meets the first, so it can repeat all night."
+     },
+     "img": "media/loopgen-2.webp"
+    },
+    {
+     "t": {
+      "pt": "Camadas afináveis",
+      "en": "Layers you can tune"
+     },
+     "d": {
+      "pt": "Cor, velocidade, quantidade, direção, opacidade e mistura em cada efeito.",
+      "en": "Colour, speed, quantity, direction, opacity and blending on every effect."
+     },
+     "img": "media/loopgen-3.webp"
+    }
+   ],
+   "links": [
+    {
+     "id": "h264",
+     "how": {
+      "pt": "Exporta MP4 H.264 ou WebM",
+      "en": "Exports MP4 H.264 or WebM"
+     }
+    },
+    {
+     "id": "resolume",
+     "how": {
+      "pt": "Loops prontos a pôr em repeat",
+      "en": "Loops ready to repeat"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    }
+   ],
+   "keys": [
+    {
+     "k": "Ctrl+Enter",
+     "d": {
+      "pt": "Acrescentar ao loop",
+      "en": "Add to the loop"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/loopgen-1.webp",
+     "cap": {
+      "pt": "Grelha retro com estrelas",
+      "en": "Retro grid with stars"
+     }
+    },
+    {
+     "src": "media/loopgen-2.webp",
+     "cap": {
+      "pt": "Ondas com bokeh dourado",
+      "en": "Waves with golden bokeh"
+     }
+    },
+    {
+     "src": "media/loopgen-3.webp",
+     "cap": {
+      "pt": "Cores em movimento",
+      "en": "Moving colours"
+     }
+    }
+   ],
+   "demo": "loopgen",
+   "repo": "NunesDanielPT/loopgen",
+   "asset": "^LOOPGEN-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.1.0"
+  },
+  {
+   "id": "ytdownloader",
+   "name": "YT",
+   "name2": " DOWNLOADER",
+   "color": "#ff2b2b",
+   "icon": "media/icon-ytdownloader.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "prep",
+   "dept": [
+    "video",
+    "sound"
+   ],
+   "category": {
+    "pt": "Download de vídeo e áudio do YouTube",
+    "en": "YouTube video and audio downloader"
+   },
+   "tagline": {
+    "pt": "Vídeos do YouTube na resolução que quiseres, ou só o MP3, com pré-visualização.",
+    "en": "YouTube videos at the resolution you want, or just the MP3, with a preview."
+   },
+   "about": {
+    "pt": "Colas o link e vês todas as resoluções disponíveis (até 4K/8K), com codec, FPS e tamanho estimado. Vídeo em MP4 com preferência por H.264 para abrir no Premiere e no Resolve, e conversão opcional de VP9/AV1 para H.264 pela NVIDIA. Áudio em MP3 (até 320 kbps, com capa), M4A original ou WAV 48 kHz para edição.",
+    "en": "Paste the link and see every available resolution (up to 4K/8K) with codec, FPS and estimated size. MP4 video preferring H.264 so it opens in Premiere and Resolve, with optional VP9/AV1 to H.264 conversion on NVIDIA. Audio as MP3 (up to 320 kbps, with cover art), original M4A or 48 kHz WAV for editing."
+   },
+   "uses": [
+    {
+     "pt": "Trazer para o projeto um vídeo teu, ou com licença para usar, na melhor qualidade.",
+     "en": "Bring in a video that is yours, or that you are licensed to use, at the best quality."
+    },
+    {
+     "pt": "Tirar só o áudio em MP3, M4A ou WAV para edição.",
+     "en": "Extract just the audio as MP3, M4A or WAV for editing."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Todas as resoluções à vista",
+      "en": "Every resolution in view"
+     },
+     "d": {
+      "pt": "De 144p a 8K, com codec, frames por segundo e tamanho estimado em cada linha.",
+      "en": "From 144p to 8K, with codec, frame rate and estimated size on every row."
+     },
+     "img": "media/ytdl-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Pronto para montagem",
+      "en": "Ready to edit"
+     },
+     "d": {
+      "pt": "Prefere H.264 para abrir no Premiere e no Resolve, e converte VP9 ou AV1 se precisares.",
+      "en": "Prefers H.264 so it opens in Premiere and Resolve, and converts VP9 or AV1 if you need it."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Vês antes de descarregar",
+      "en": "Watch before downloading"
+     },
+     "d": {
+      "pt": "Pré-visualizas o vídeo, ou ouves o áudio, na qualidade que escolheste.",
+      "en": "Preview the video, or listen to the audio, at the quality you picked."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "h264",
+     "how": {
+      "pt": "MP4, com conversão de VP9 e AV1",
+      "en": "MP4, with VP9 and AV1 conversion"
+     }
+    },
+    {
+     "id": "audio",
+     "how": {
+      "pt": "MP3 até 320 kbps, M4A e WAV 48 kHz",
+      "en": "MP3 up to 320 kbps, M4A and 48 kHz WAV"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "Cerca de 150 MB de ferramentas, descarregadas na primeira vez",
+     "en": "About 150 MB of tools, downloaded on first run"
+    }
+   ],
+   "keys": [],
+   "gallery": [
+    {
+     "src": "media/ytdl-1.webp",
+     "cap": {
+      "pt": "Lista de resoluções e formatos de áudio",
+      "en": "List of resolutions and audio formats"
+     }
+    }
+   ],
+   "demo": "ytdownloader",
+   "repo": "NunesDanielPT/YTdownloader",
+   "asset": "^YTDownloader-Setup-.*\\.exe$",
+   "download": "",
+   "version": "1.2.0"
+  },
+  {
+   "id": "ipscout",
+   "name": "IP",
+   "name2": "SCOUT",
+   "color": "#2fe0c8",
+   "icon": "media/icon-ipscout.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "setup",
+   "dept": [
+    "network"
+   ],
+   "category": {
+    "pt": "Rede e IPs dos equipamentos",
+    "en": "Device network and IPs"
+   },
+   "tagline": {
+    "pt": "Descobre o IP de qualquer equipamento e liga o PC à rede dele, sem lhe mexer.",
+    "en": "Find any device's IP and join your PC to its network, without touching it."
+   },
+   "about": {
+    "pt": "Encontra câmaras PTZ, mesas de realização, mesas de som e projetores, mesmo noutra rede ou com o IP errado (escuta passiva, ONVIF, mDNS/NDI/Dante, UPnP e modo caça nas redes de fábrica). Com um clique junta um IP livre à placa de trabalho e o PC fala com várias redes ao mesmo tempo. A placa da internet fica protegida, há perfis por evento, PC como ponte entre redes e Restaurar para voltar tudo ao que estava.",
+    "en": "Finds PTZ cameras, video switchers, audio consoles and projectors, even on another network or with the wrong IP (passive listening, ONVIF, mDNS/NDI/Dante, UPnP and hunt mode over factory networks). One click adds a free IP to the work adapter so the PC talks to several networks at once. The internet adapter stays protected, with per-event profiles, PC as a bridge between networks and Restore to put everything back."
+   },
+   "uses": [
+    {
+     "pt": "Encontrar uma PTZ ou uma mesa quando ninguém sabe o IP.",
+     "en": "Find a PTZ camera or a switcher when nobody knows its IP."
+    },
+    {
+     "pt": "Falar com equipamentos em sub-redes diferentes sem lhes mudar nada.",
+     "en": "Talk to gear on different subnets without changing anything on it."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Descobre em qualquer rede",
+      "en": "Finds gear on any network"
+     },
+     "d": {
+      "pt": "Ouve o que passa no cabo, por isso apanha equipamentos mesmo com o IP errado ou noutra sub-rede.",
+      "en": "It listens to the cable, so it catches devices even with the wrong IP or on another subnet."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Liga-te com um clique",
+      "en": "Join in one click"
+     },
+     "d": {
+      "pt": "Junta um IP livre à tua placa de trabalho e ficas a falar com várias redes ao mesmo tempo.",
+      "en": "Adds a free IP to your work adapter so you talk to several networks at once."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "A internet fica protegida",
+      "en": "Your internet stays protected"
+     },
+     "d": {
+      "pt": "A placa em DHCP não é tocada, e o Restaurar repõe tudo mesmo que o PC se desligue a meio.",
+      "en": "The DHCP adapter is left alone, and Restore puts everything back even if the PC shuts down halfway."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Modo caça",
+      "en": "Hunt mode"
+     },
+     "d": {
+      "pt": "Procura nos endereços de fábrica mais comuns e deixa a placa como estava.",
+      "en": "Searches the most common factory addresses and leaves the adapter as it was."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "onvif",
+     "how": {
+      "pt": "Nome e modelo das câmaras e equipamentos",
+      "en": "Name and model of cameras and devices"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Encontra fontes NDI por mDNS",
+      "en": "Finds NDI sources over mDNS"
+     }
+    },
+    {
+     "id": "dante",
+     "how": {
+      "pt": "Encontra dispositivos Dante por mDNS",
+      "en": "Finds Dante devices over mDNS"
+     }
+    },
+    {
+     "id": "atem",
+     "how": {
+      "pt": "Reconhece mesas no IP de fábrica",
+      "en": "Recognises switchers on their factory IP"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "Permissões de administrador, porque altera a rede",
+     "en": "Administrator rights, because it changes the network"
+    },
+    {
+     "pt": "Npcap recomendado, para a escuta passiva",
+     "en": "Npcap recommended, for passive listening"
+    }
+   ],
+   "keys": [
+    {
+     "k": "F5",
+     "d": {
+      "pt": "Procurar",
+      "en": "Scan"
+     }
+    }
+   ],
+   "gallery": [],
+   "demo": "ipscout",
+   "repo": "NunesDanielPT/IPscout",
+   "asset": "^IPscout-Setup-.*\\.exe$",
+   "download": "",
+   "version": "1.0.3"
+  },
+  {
+   "id": "studioclock",
+   "name": "STUDIO",
+   "name2": " CLOCK",
+   "color": "#ff2a1f",
+   "icon": "media/icon-studioclock.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "setup",
+   "dept": [
+    "production",
+    "sound"
+   ],
+   "category": {
+    "pt": "Relógio de estúdio para multiview",
+    "en": "Studio clock for multiview"
+   },
+   "tagline": {
+    "pt": "Hora, agenda do evento e VUs da ATEM no multiview, por HDMI ou NDI.",
+    "en": "Time, event schedule and ATEM audio meters on the multiview, over HDMI or NDI."
+   },
+   "about": {
+    "pt": "Relógio com a hora de Portugal e roda de segundos, a agenda do evento (agora e a seguir, com o tempo que falta) e os VUs do master da ATEM (Fairlight ou mixer clássico). Abre sozinho em ecrã inteiro no 2.º ecrã e emite também por NDI, tudo controlado a partir de um painel.",
+    "en": "Portugal time with a seconds ring, the event schedule (now and next, with time remaining) and the ATEM master audio meters (Fairlight or classic mixer). Opens fullscreen on the second screen by itself and also outputs NDI, all controlled from one panel."
+   },
+   "uses": [
+    {
+     "pt": "Ter a hora, a agenda e os níveis de som num quadrado do multiview.",
+     "en": "Put the time, the schedule and the audio levels in one multiview tile."
+    },
+    {
+     "pt": "Toda a equipa saber quanto falta para o próximo momento.",
+     "en": "Let the whole crew know how long until the next item."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Relógio de estúdio a sério",
+      "en": "A proper studio clock"
+     },
+     "d": {
+      "pt": "Hora de Portugal independente do fuso do PC, com a roda de sessenta pontos a acender ao segundo.",
+      "en": "Portugal time regardless of the PC’s time zone, with a sixty-dot ring that lights up by the second."
+     },
+     "img": "media/clock-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Agora e a seguir",
+      "en": "Now and next"
+     },
+     "d": {
+      "pt": "A agenda segue a hora sozinha e mostra o tempo que falta. Também podes fixar uma atividade à mão.",
+      "en": "The schedule follows the time and shows what is left. You can also pin an item by hand."
+     },
+     "img": "media/clock-2.webp"
+    },
+    {
+     "t": {
+      "pt": "VUs da ATEM",
+      "en": "ATEM meters"
+     },
+     "d": {
+      "pt": "Níveis do master lidos da mesa, com mixer Fairlight ou clássico.",
+      "en": "Master levels read from the switcher, with Fairlight or classic mixers."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "atem",
+     "how": {
+      "pt": "Lê os níveis do master pela rede",
+      "en": "Reads the master levels over the network"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Ecrã inteiro no segundo monitor",
+      "en": "Fullscreen on the second display"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "720p, 1080p ou 4K, de 25 a 60 fps",
+      "en": "720p, 1080p or 4K, 25 to 60 fps"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NDI Tools para a saída NDI",
+     "en": "NDI Tools for the NDI output"
+    },
+    {
+     "pt": "ATEM ligada à rede, para os VUs",
+     "en": "ATEM on the network, for the meters"
+    }
+   ],
+   "keys": [
+    {
+     "k": "F",
+     "d": {
+      "pt": "Ecrã inteiro",
+      "en": "Fullscreen"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/clock-1.webp",
+     "cap": {
+      "pt": "A saída que vai para o multiview",
+      "en": "The output that goes to the multiview"
+     }
+    },
+    {
+     "src": "media/clock-2.webp",
+     "cap": {
+      "pt": "Painel de controlo",
+      "en": "Control panel"
+     }
+    }
+   ],
+   "demo": "studioclock",
+   "repo": "NunesDanielPT/StudioCLOCK",
+   "asset": "^StudioClock-Setup-.*\\.exe$",
+   "download": "",
+   "version": "1.1.0"
+  },
+  {
+   "id": "showcaller",
+   "name": "SHOW",
+   "name2": "CALLER",
+   "color": "#ff3b3b",
+   "icon": "media/icon-showcaller.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "production"
+   ],
+   "category": {
+    "pt": "Cues e alinhamento de eventos",
+    "en": "Event cues and rundown"
+   },
+   "tagline": {
+    "pt": "Todos os departamentos sabem o que está no ar e o que vem a seguir.",
+    "en": "Every department knows what is on air and what comes next."
+   },
+   "about": {
+    "pt": "O alinhamento do evento com cues e uma coluna por departamento (câmaras, som, vídeo, luz, palco…). Carregas GO e cada equipa vê no seu ecrã o que está no ar, a próxima cue, o tempo que falta e o atraso, por HDMI, por NDI (uma fonte por departamento) ou no tablet pela rede. GO por OSC, MIDI ou atalho, importação de Excel/CSV e PDF por departamento.",
+    "en": "The event rundown with cues and one column per department (cameras, sound, video, lighting, stage…). Press GO and every team sees on its own screen what is on air, the next cue, the time remaining and the delay, over HDMI, NDI (one source per department) or on a tablet over the network. GO via OSC, MIDI or shortcut, Excel/CSV import and PDF per department."
+   },
+   "uses": [
+    {
+     "pt": "Chamar o evento com todos os departamentos a verem a mesma cue.",
+     "en": "Call the show with every department looking at the same cue."
+    },
+    {
+     "pt": "Receber o alinhamento do cliente em Excel e tê-lo no ar em minutos.",
+     "en": "Take the client’s rundown in Excel and have it running in minutes."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "GO, e toda a gente sabe",
+      "en": "Press GO and everyone knows"
+     },
+     "d": {
+      "pt": "Cada equipa vê o que está no ar, o que vem a seguir, o tempo que falta e o atraso, com a indicação que lhe interessa.",
+      "en": "Each team sees what is on air, what is next, the time left and the delay, with the instruction meant for them."
+     },
+     "img": "media/showcaller-2.webp"
+    },
+    {
+     "t": {
+      "pt": "Vista do show caller",
+      "en": "Show caller view"
+     },
+     "d": {
+      "pt": "O texto de quem está a falar, o standby de cada departamento e o GO, no tablet e com PIN.",
+      "en": "The speaker’s script, every department’s standby and the GO button, on a tablet with a PIN."
+     },
+     "img": "media/showcaller-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Um ecrã por departamento",
+      "en": "One screen per department"
+     },
+     "d": {
+      "pt": "Câmaras, som, vídeo, luz e palco recebem só as suas notas, por HDMI, NDI ou browser.",
+      "en": "Cameras, sound, video, lighting and stage get only their own notes, over HDMI, NDI or a browser."
+     },
+     "img": "media/showcaller-3.webp"
+    },
+    {
+     "t": {
+      "pt": "Alinhamento ligado à folha",
+      "en": "Rundown linked to the sheet"
+     },
+     "d": {
+      "pt": "A produção muda o Google Sheets e o SHOWCALLER atualiza, sem mexer na cue que está no ar.",
+      "en": "Production edits the Google Sheet and SHOWCALLER updates, leaving the live cue alone."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "companion",
+     "how": {
+      "pt": "GO e variáveis nos botões do Stream Deck",
+      "en": "GO and variables on Stream Deck buttons"
+     }
+    },
+    {
+     "id": "osc",
+     "how": {
+      "pt": "GO, BACK e GOTO por UDP",
+      "en": "GO, BACK and GOTO over UDP"
+     }
+    },
+    {
+     "id": "midi",
+     "how": {
+      "pt": "Aprende qualquer nota ou CC",
+      "en": "Learns any note or CC"
+     }
+    },
+    {
+     "id": "web",
+     "how": {
+      "pt": "Uma vista por departamento em tablet ou telemóvel",
+      "en": "One view per department on tablet or phone"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Uma fonte por departamento",
+      "en": "One source per department"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Ecrã inteiro em qualquer monitor",
+      "en": "Fullscreen on any display"
+     }
+    },
+    {
+     "id": "excel",
+     "how": {
+      "pt": "Importa .xlsx e CSV",
+      "en": "Imports .xlsx and CSV"
+     }
+    },
+    {
+     "id": "gsheets",
+     "how": {
+      "pt": "Atualização automática da folha",
+      "en": "Live sheet updates"
+     }
+    },
+    {
+     "id": "pdf",
+     "how": {
+      "pt": "Folha de cues por departamento",
+      "en": "Cue sheet per department"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NDI Runtime para as saídas NDI",
+     "en": "NDI Runtime for NDI outputs"
+    }
+   ],
+   "keys": [
+    {
+     "k": "Espaço",
+     "d": {
+      "pt": "GO",
+      "en": "GO"
+     }
+    },
+    {
+     "k": "Backspace",
+     "d": {
+      "pt": "BACK",
+      "en": "BACK"
+     }
+    },
+    {
+     "k": "F11",
+     "d": {
+      "pt": "Ligar ou desligar as saídas",
+      "en": "Toggle the outputs"
+     }
+    },
+    {
+     "k": "F5",
+     "d": {
+      "pt": "Atualizar a folha",
+      "en": "Refresh the sheet"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/showcaller-1.webp",
+     "cap": {
+      "pt": "Vista do show caller com guião",
+      "en": "Show caller view with script"
+     }
+    },
+    {
+     "src": "media/showcaller-2.webp",
+     "cap": {
+      "pt": "Vista geral com todos os departamentos",
+      "en": "General view with every department"
+     }
+    },
+    {
+     "src": "media/showcaller-3.webp",
+     "cap": {
+      "pt": "Vista só para as câmaras",
+      "en": "Cameras-only view"
+     }
+    }
+   ],
+   "demo": "showcaller",
+   "repo": "NunesDanielPT/SHOWCALLER",
+   "asset": "^SHOWCALLER-Setup-.*\\.exe$",
+   "download": "",
+   "version": "1.0.13"
+  },
+  {
+   "id": "videohost-player",
+   "name": "VIDEOHOST",
+   "name2": " PLAYER",
+   "color": "#ff8a1f",
+   "icon": "media/icon-videohost-player.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "video"
+   ],
+   "category": {
+    "pt": "Player de vídeo para espetáculos",
+    "en": "Show video player"
+   },
+   "tagline": {
+    "pt": "Playlist de cues para correr vídeos num espetáculo, sem o ecrã cair.",
+    "en": "A cue playlist to run video in a show, without the output ever dropping."
+   },
+   "about": {
+    "pt": "Prepara a sequência de vídeos com preview e forma de onda, e dispara cue a cue em ecrã inteiro ou por NDI, com countdown na rede e Show Mode. Se algo falhar, o motor reinicia sozinho no mesmo cue e posição.",
+    "en": "Build the video running order with preview and waveform, then fire cue by cue to fullscreen or NDI, with a network countdown and Show Mode. If anything fails, the engine restarts on its own at the same cue and position."
+   },
+   "uses": [
+    {
+     "pt": "Correr os vídeos de uma conferência ou de um espetáculo, cue a cue.",
+     "en": "Run the videos of a conference or a show, cue by cue."
+    },
+    {
+     "pt": "Dormir descansado: se algo falhar, o show continua.",
+     "en": "Sleep well: if something fails, the show carries on."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "A saída não cai",
+      "en": "The output does not drop"
+     },
+     "d": {
+      "pt": "O motor corre num processo à parte e é vigiado. Se bloquear, reinicia na mesma cue e na mesma posição.",
+      "en": "The engine runs in its own process under a watchdog. If it hangs, it restarts at the same cue and position."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Countdown na rede",
+      "en": "Countdown on the network"
+     },
+     "d": {
+      "pt": "Quem está em palco abre uma página no telemóvel e vê o tempo que falta.",
+      "en": "Anyone on stage opens a page on their phone and sees the time remaining."
+     },
+     "img": "media/videohost-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Dispara com a mesa",
+      "en": "Follows the switcher"
+     },
+     "d": {
+      "pt": "Armas a cue e ela arranca quando o input do player vai para o ar na ATEM ou no vMix.",
+      "en": "Arm a cue and it plays when the player’s input goes live on the ATEM or vMix."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Blocos e volumes iguais",
+      "en": "Blocks and matched loudness"
+     },
+     "d": {
+      "pt": "Agrupa vídeos em blocos com loop, e normaliza o som para não haver sustos.",
+      "en": "Group videos into looping blocks, and normalise loudness so nothing jumps out."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Show Mode",
+      "en": "Show Mode"
+     },
+     "d": {
+      "pt": "Bloqueia a edição e a paragem do motor enquanto o espetáculo decorre.",
+      "en": "Locks editing and engine shutdown while the show is running."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Saída de programa",
+      "en": "Program output"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Ecrã inteiro em qualquer monitor",
+      "en": "Fullscreen on any display"
+     }
+    },
+    {
+     "id": "companion",
+     "how": {
+      "pt": "Controlo dos botões por OSC",
+      "en": "Button control over OSC"
+     }
+    },
+    {
+     "id": "osc",
+     "how": {
+      "pt": "GO, blocos e transporte",
+      "en": "GO, blocks and transport"
+     }
+    },
+    {
+     "id": "atem",
+     "how": {
+      "pt": "A cue arranca quando o input vai para o ar",
+      "en": "The cue plays when the input goes live"
+     }
+    },
+    {
+     "id": "vmix",
+     "how": {
+      "pt": "A cue arranca quando o input vai para o ar",
+      "en": "The cue plays when the input goes live"
+     }
+    },
+    {
+     "id": "web",
+     "how": {
+      "pt": "Countdown em qualquer telemóvel da rede",
+      "en": "Countdown on any phone on the network"
+     }
+    },
+    {
+     "id": "h264",
+     "how": {
+      "pt": "Até 1080p60, recomendado",
+      "en": "Up to 1080p60, recommended"
+     }
+    },
+    {
+     "id": "hap",
+     "how": {
+      "pt": "Acima de 1080p60 e com alfa",
+      "en": "Above 1080p60 and with alpha"
+     }
+    },
+    {
+     "id": "prores",
+     "how": {
+      "pt": "Descodificação pelo processador",
+      "en": "Decoded on the CPU"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "Placa gráfica com Direct3D 11",
+     "en": "Graphics card with Direct3D 11"
+    }
+   ],
+   "keys": [
+    {
+     "k": "Espaço",
+     "d": {
+      "pt": "GO",
+      "en": "GO"
+     }
+    },
+    {
+     "k": "Shift+GO",
+     "d": {
+      "pt": "Sem transição",
+      "en": "No transition"
+     }
+    },
+    {
+     "k": "Ctrl+Z",
+     "d": {
+      "pt": "Desfazer",
+      "en": "Undo"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/videohost-1.webp",
+     "cap": {
+      "pt": "Countdown visto num telemóvel ou tablet",
+      "en": "Countdown on a phone or tablet"
+     }
+    }
+   ],
+   "demo": "videohost-player",
+   "repo": "NunesDanielPT/VIDEOHOST-PLAYER",
+   "asset": "^VIDEOHOST-PLAYER-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.17.1"
+  },
+  {
+   "id": "playerslice",
+   "name": "PLAYER",
+   "name2": "SLICE",
+   "color": "#3b6cff",
+   "icon": "media/icon-playerslice.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "video"
+   ],
+   "category": {
+    "pt": "Ledwalls fora de formato",
+    "en": "Odd-shaped LED walls"
+   },
+   "tagline": {
+    "pt": "Cada vídeo no sítio certo de cada ledwall.",
+    "en": "Every video in the right spot on every LED wall."
+   },
+   "about": {
+    "pt": "Várias saídas da gráfica (monitores, projetores, processadores LED) a partir de uma composição grande, recortada em slices com posição, tamanho, rotação e perspetiva. Vídeos em qualquer formato, layers e colunas, Preview/Programa, timecode SMPTE, controlo por OSC (Companion) e codecs HAP, ProRes e DNxHR.",
+    "en": "Multiple GPU outputs (monitors, projectors, LED processors) from one large composition, cut into slices with position, size, rotation and perspective. Videos in any format, layers and columns, Preview/Program, SMPTE timecode, OSC control (Companion) and HAP, ProRes and DNxHR codecs."
+   },
+   "uses": [
+    {
+     "pt": "Alimentar vários ledwalls de tamanhos diferentes a partir de um só PC.",
+     "en": "Feed several LED walls of different sizes from one PC."
+    },
+    {
+     "pt": "Pôr cada vídeo do cliente exatamente na zona do ecrã para que foi feito.",
+     "en": "Put each client video exactly on the part of the screen it was made for."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Slices que se arrastam",
+      "en": "Slices you drag"
+     },
+     "d": {
+      "pt": "Recortas a composição e colocas cada pedaço na saída, com rotação, perspetiva e acerto ao píxel.",
+      "en": "Cut up the composition and place each piece on the output, with rotation, perspective and pixel nudging."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Preview e Programa",
+      "en": "Preview and Program"
+     },
+     "d": {
+      "pt": "Metade de cima do clip vai para o ar, metade de baixo fica em preview. Uma coluna dispara tudo ao mesmo tempo.",
+      "en": "Click the top half of a clip to go live, the bottom half to preview. A column fires everything at once."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Vídeo pesado sem esforço",
+      "en": "Heavy video, light load"
+     },
+     "d": {
+      "pt": "HAP diretamente na gráfica e H.264, H.265 e AV1 por hardware. Um ficheiro com erro marca só esse clip.",
+      "en": "HAP straight to the GPU, and H.264, H.265 and AV1 in hardware. A bad file only flags that clip."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Recuperação",
+      "en": "Recovery"
+     },
+     "d": {
+      "pt": "Grava sozinho a cada 30 segundos e propõe o projeto de recuperação se houver um problema.",
+      "en": "Saves itself every 30 seconds and offers the recovery project if something goes wrong."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Uma janela por saída da gráfica",
+      "en": "One window per GPU output"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Envia qualquer ecrã pela rede",
+      "en": "Sends any screen over the network"
+     }
+    },
+    {
+     "id": "companion",
+     "how": {
+      "pt": "Colunas, clips e saídas por OSC",
+      "en": "Columns, clips and outputs over OSC"
+     }
+    },
+    {
+     "id": "osc",
+     "how": {
+      "pt": "Os mesmos endereços do Resolume",
+      "en": "The same addresses as Resolume"
+     }
+    },
+    {
+     "id": "smpte",
+     "how": {
+      "pt": "Segue timecode",
+      "en": "Chases timecode"
+     }
+    },
+    {
+     "id": "hap",
+     "how": {
+      "pt": "HAP, Alpha, Q, Q Alpha e R",
+      "en": "HAP, Alpha, Q, Q Alpha and R"
+     }
+    },
+    {
+     "id": "h264",
+     "how": {
+      "pt": "Descodificação por hardware",
+      "en": "Hardware decoding"
+     }
+    },
+    {
+     "id": "prores",
+     "how": {
+      "pt": "Descodificação pelo processador",
+      "en": "Decoded on the CPU"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "Placa gráfica com Direct3D 11, NVIDIA RTX recomendada",
+     "en": "Direct3D 11 graphics card, NVIDIA RTX recommended"
+    }
+   ],
+   "keys": [
+    {
+     "k": "F12",
+     "d": {
+      "pt": "Ligar ou desligar as saídas",
+      "en": "Toggle outputs"
+     }
+    },
+    {
+     "k": "F1–F9",
+     "d": {
+      "pt": "Disparar colunas 1 a 9",
+      "en": "Fire columns 1 to 9"
+     }
+    },
+    {
+     "k": "Enter",
+     "d": {
+      "pt": "Preview para programa",
+      "en": "Preview to program"
+     }
+    },
+    {
+     "k": "Ctrl+E",
+     "d": {
+      "pt": "Editor de slices",
+      "en": "Slice editor"
+     }
+    },
+    {
+     "k": "Ctrl+T",
+     "d": {
+      "pt": "Test pattern",
+      "en": "Test pattern"
+     }
+    }
+   ],
+   "gallery": [],
+   "demo": "playerslice",
+   "repo": "NunesDanielPT/PlayerSlice",
+   "asset": "^PLAYERSLICE-Setup\\.exe$",
+   "download": "",
+   "version": "0.10.0"
+  },
+  {
+   "id": "audioplayer",
+   "name": "AUDIO",
+   "name2": "PLAYER",
+   "color": "#3da5f4",
+   "icon": "media/icon-audioplayer.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "sound"
+   ],
+   "category": {
+    "pt": "Player de áudio para técnicos de som",
+    "en": "Audio player for sound engineers"
+   },
+   "tagline": {
+    "pt": "Playlists com trim, volume igual entre faixas e automix, com saída para Dante.",
+    "en": "Playlists with trim, matched levels and automix, with Dante output."
+   },
+   "about": {
+    "pt": "Analisa cada faixa (LUFS EBU R128, pico, BPM) e mostra a média da playlist, com normalização opcional para ficarem todas ao mesmo volume. Trim na forma de onda, automix com crossfade por género ou semelhança, downloads do YouTube direto para a playlist, deteção do Dante (DVS, Dante Via), pré-escuta separada e controlo pelo Companion (OSC/HTTP).",
+    "en": "Analyses every track (EBU R128 LUFS, peak, BPM) and shows the playlist average, with optional normalisation so they all play at the same level. Waveform trim, automix with crossfades by genre or similarity, YouTube downloads straight into the playlist, Dante detection (DVS, Dante Via), a separate preview output and Companion control (OSC/HTTP)."
+   },
+   "uses": [
+    {
+     "pt": "Passar música e separadores sem saltos de volume entre faixas.",
+     "en": "Play music and stings without level jumps between tracks."
+    },
+    {
+     "pt": "Deixar a música de sala a correr sozinha com misturas automáticas.",
+     "en": "Leave walk-in music running on its own with automatic mixes."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Tudo ao mesmo volume",
+      "en": "Everything at the same level"
+     },
+     "d": {
+      "pt": "Mede cada faixa em LUFS, mostra a média da playlist e normaliza para o alvo que escolheres.",
+      "en": "Measures each track in LUFS, shows the playlist average and normalises to the target you choose."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Trim na forma de onda",
+      "en": "Trim on the waveform"
+     },
+     "d": {
+      "pt": "Arrastas a entrada e a saída, ou marcas com I e O enquanto ouves.",
+      "en": "Drag the in and out points, or mark them with I and O while listening."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Automix",
+      "en": "Automix"
+     },
+     "d": {
+      "pt": "Escolhe a próxima por ordem, género ou semelhança, e cruza no ponto certo.",
+      "en": "Picks the next track by order, genre or similarity, and crossfades at the right spot."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Dante detetado",
+      "en": "Dante detected"
+     },
+     "d": {
+      "pt": "As saídas Dante aparecem assinaladas, e tens pré-escuta numa saída à parte.",
+      "en": "Dante outputs are flagged, and you get a separate preview output."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "dante",
+     "how": {
+      "pt": "Deteta Virtual Soundcard e Via",
+      "en": "Detects Virtual Soundcard and Via"
+     }
+    },
+    {
+     "id": "asio",
+     "how": {
+      "pt": "Escolha do par de canais",
+      "en": "Choose the channel pair"
+     }
+    },
+    {
+     "id": "companion",
+     "how": {
+      "pt": "Play, fade, automix e estado",
+      "en": "Play, fade, automix and status"
+     }
+    },
+    {
+     "id": "osc",
+     "how": {
+      "pt": "UDP 9100",
+      "en": "UDP 9100"
+     }
+    },
+    {
+     "id": "web",
+     "how": {
+      "pt": "API HTTP com estado em JSON",
+      "en": "HTTP API with JSON status"
+     }
+    },
+    {
+     "id": "audio",
+     "how": {
+      "pt": "MP3, M4A e WAV",
+      "en": "MP3, M4A and WAV"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    }
+   ],
+   "keys": [
+    {
+     "k": "Espaço",
+     "d": {
+      "pt": "Play ou pausa",
+      "en": "Play or pause"
+     }
+    },
+    {
+     "k": "F",
+     "d": {
+      "pt": "Fade out",
+      "en": "Fade out"
+     }
+    },
+    {
+     "k": "N",
+     "d": {
+      "pt": "Seguinte",
+      "en": "Next"
+     }
+    },
+    {
+     "k": "I / O",
+     "d": {
+      "pt": "Marcar entrada e saída",
+      "en": "Mark in and out"
+     }
+    },
+    {
+     "k": "P",
+     "d": {
+      "pt": "Pré-escuta",
+      "en": "Preview listen"
+     }
+    },
+    {
+     "k": "A / L",
+     "d": {
+      "pt": "Automix / normalização",
+      "en": "Automix / normalise"
+     }
+    }
+   ],
+   "gallery": [],
+   "demo": "audioplayer",
+   "repo": "NunesDanielPT/AudioPlayer",
+   "asset": "^AUDIOPLAYER-Setup-.*\\.exe$",
+   "download": "",
+   "version": "1.2.1"
+  },
+  {
+   "id": "keyfill-play",
+   "name": "KEYFILL",
+   "name2": " PLAY",
+   "color": "#a066ff",
+   "icon": "media/icon-keyfill-play.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "graphics"
+   ],
+   "category": {
+    "pt": "Grafismo HTML para TV: criar e pôr no ar",
+    "en": "HTML broadcast graphics: create and play out"
+   },
+   "tagline": {
+    "pt": "Cria e anima grafismos, importa GT Title e PSD, e põe no ar por HDMI, NDI ou Blackmagic DeckLink.",
+    "en": "Create and animate graphics, import GT Title and PSD, and play out over HDMI, NDI or Blackmagic DeckLink."
+   },
+   "about": {
+    "pt": "Modo Criar: camadas de texto, formas e imagens animadas com keyframes, importação de títulos do vMix (GT Title) e de PSD, e exportação para CasparCG, vMix, OBS, SPX Graphics, OGraf e PNG. Modo Operar: alinhamento com preview e programa, TAKE / NEXT / STOP / UPDATE, várias camadas no ar e saídas em ecrã inteiro (fill, key ou fill + key), NDI com alfa e placas Blackmagic DeckLink com key externo ou interno.",
+    "en": "Create mode: text, shape and image layers animated with keyframes, import of vMix titles (GT Title) and PSD files, and export to CasparCG, vMix, OBS, SPX Graphics, OGraf and PNG. Operate mode: rundown with preview and program, TAKE / NEXT / STOP / UPDATE, several layers on air and outputs to fullscreen displays (fill, key or fill + key), NDI with alpha and Blackmagic DeckLink cards with external or internal key."
+   },
+   "uses": [
+    {
+     "pt": "Fazer oráculos, marcadores e aberturas e pô-los no ar no mesmo programa.",
+     "en": "Build lower thirds, scorebugs and openers and play them out from the same program."
+    },
+    {
+     "pt": "Aproveitar os títulos do vMix e os PSD que já tens.",
+     "en": "Reuse the vMix titles and PSD files you already have."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Animação com keyframes",
+      "en": "Keyframe animation"
+     },
+     "d": {
+      "pt": "Timeline por camada, curvas de movimento e marcadores de pausa, ciclo e saída.",
+      "en": "A timeline per layer, motion curves, and pause, loop and outro markers."
+     },
+     "img": "media/keyfill-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Modo Operar",
+      "en": "Operate mode"
+     },
+     "d": {
+      "pt": "TAKE, NEXT, STOP e UPDATE, com preview, programa e até oito camadas no ar.",
+      "en": "TAKE, NEXT, STOP and UPDATE, with preview, program and up to eight layers on air."
+     },
+     "img": "media/keyfill-2.webp"
+    },
+    {
+     "t": {
+      "pt": "Exemplos prontos a adaptar",
+      "en": "Examples to adapt"
+     },
+     "d": {
+      "pt": "Oráculos, notícias, meteorologia, desporto e rodapés para começar logo a trabalhar.",
+      "en": "Lower thirds, news, weather, sport and tickers to get you started."
+     },
+     "img": "media/keyfill-3.webp"
+    }
+   ],
+   "links": [
+    {
+     "id": "decklink",
+     "how": {
+      "pt": "Fill e key externo, ou key interno",
+      "en": "External fill and key, or internal key"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Com alfa, até 4K",
+      "en": "With alpha, up to 4K"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Fill, key ou os dois em dois monitores",
+      "en": "Fill, key or both on two displays"
+     }
+    },
+    {
+     "id": "gtzip",
+     "how": {
+      "pt": "Importa .gtzip e .gtxml",
+      "en": "Imports .gtzip and .gtxml"
+     }
+    },
+    {
+     "id": "psd",
+     "how": {
+      "pt": "Layers e textos editáveis",
+      "en": "Layers and editable text"
+     }
+    },
+    {
+     "id": "vmix",
+     "how": {
+      "pt": "Exporta para Web Browser input",
+      "en": "Exports for the Web Browser input"
+     }
+    },
+    {
+     "id": "obs",
+     "how": {
+      "pt": "Exporta para Browser source",
+      "en": "Exports for a Browser source"
+     }
+    },
+    {
+     "id": "casparcg",
+     "how": {
+      "pt": "Template HTML com campos",
+      "en": "HTML template with fields"
+     }
+    },
+    {
+     "id": "spx",
+     "how": {
+      "pt": "Template SPX e OGraf",
+      "en": "SPX template and OGraf"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NDI Runtime para NDI",
+     "en": "NDI Runtime for NDI"
+    },
+    {
+     "pt": "Desktop Video 12 ou mais recente para DeckLink",
+     "en": "Desktop Video 12 or later for DeckLink"
+    }
+   ],
+   "keys": [
+    {
+     "k": "F1",
+     "d": {
+      "pt": "TAKE",
+      "en": "TAKE"
+     }
+    },
+    {
+     "k": "F2",
+     "d": {
+      "pt": "NEXT",
+      "en": "NEXT"
+     }
+    },
+    {
+     "k": "F3",
+     "d": {
+      "pt": "STOP",
+      "en": "STOP"
+     }
+    },
+    {
+     "k": "F4",
+     "d": {
+      "pt": "UPDATE",
+      "en": "UPDATE"
+     }
+    },
+    {
+     "k": "Ctrl+1 / Ctrl+2",
+     "d": {
+      "pt": "Criar / Operar",
+      "en": "Create / Operate"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/keyfill-1.webp",
+     "cap": {
+      "pt": "Editor com timeline",
+      "en": "Editor with timeline"
+     }
+    },
+    {
+     "src": "media/keyfill-2.webp",
+     "cap": {
+      "pt": "Modo Operar com preview e programa",
+      "en": "Operate mode with preview and program"
+     }
+    },
+    {
+     "src": "media/keyfill-3.webp",
+     "cap": {
+      "pt": "Galeria de exemplos",
+      "en": "Example gallery"
+     }
+    }
+   ],
+   "demo": "keyfill-play",
+   "repo": "NunesDanielPT/KEYFILL-PLAY",
+   "asset": "^KEYFILL-PLAY-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.5.0"
+  },
+  {
+   "id": "broadsport",
+   "name": "BROAD",
+   "name2": "SPORT",
+   "color": "#d4ff3a",
+   "icon": "media/icon-broadsport.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "graphics"
+   ],
+   "category": {
+    "pt": "Grafismo de broadcast desportivo",
+    "en": "Sports broadcast graphics"
+   },
+   "tagline": {
+    "pt": "Marcador, estatísticas e grafismos animados por cima do sinal da realização.",
+    "en": "Scorebug, stats and animated graphics on top of the live feed."
+   },
+   "about": {
+    "pt": "Recebe o vídeo por NDI ou DeckLink e envia o grafismo em fill+key ou já composto. Ténis com pontuação completa (tie-break, super tie-break, pares), estatísticas, base de jogadores com pesquisa na ATP e tracking dos jogadores com mapa de calor; padel, futebol e futsal. Grafismos próprios a partir de PSD, com camadas animadas e texto ligado aos dados do jogo.",
+    "en": "Takes video in over NDI or DeckLink and sends graphics out as fill+key or composited. Tennis with full scoring (tie-break, super tie-break, doubles), stats, a player database with ATP lookup and player tracking with heatmaps; padel, football and futsal. Custom graphics from PSD files, with animated layers and text bound to live match data."
+   },
+   "uses": [
+    {
+     "pt": "Dar grafismo de televisão a um jogo transmitido com uma equipa pequena.",
+     "en": "Give TV graphics to a match produced by a small crew."
+    },
+    {
+     "pt": "Marcar o jogo uma vez e ter marcador, estatísticas e relatório ao mesmo tempo.",
+     "en": "Score the match once and get scorebug, stats and report together."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Futebol e futsal",
+      "en": "Football and futsal"
+     },
+     "d": {
+      "pt": "Relógio, lances por jogador, substituições, VAR e penáltis, com cada grafismo num botão.",
+      "en": "Clock, events per player, substitutions, VAR and penalties, with every graphic on a button."
+     },
+     "img": "media/broadsport-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Ténis e padel",
+      "en": "Tennis and padel"
+     },
+     "d": {
+      "pt": "Regras completas com tie-break e pares, estatísticas e tracking com mapa de calor.",
+      "en": "Full rules with tie-breaks and doubles, stats, and tracking with heatmaps."
+     },
+     "img": "media/broadsport-2.webp"
+    },
+    {
+     "t": {
+      "pt": "Onzes, golos e fichas",
+      "en": "Line-ups, goals and profiles"
+     },
+     "d": {
+      "pt": "Grafismos animados com os dados do jogo já preenchidos.",
+      "en": "Animated graphics already filled in with match data."
+     },
+     "img": "media/broadsport-3.webp"
+    },
+    {
+     "t": {
+      "pt": "OVERLAYCREATOR",
+      "en": "OVERLAYCREATOR"
+     },
+     "d": {
+      "pt": "O teu grafismo a partir de PSD ou GT Title, com linha de tempo e texto ligado ao jogo.",
+      "en": "Your own graphics from PSD or GT Title, with a timeline and text bound to the match."
+     },
+     "img": "media/broadsport-4.webp"
+    }
+   ],
+   "links": [
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Entrada de vídeo e saída com alfa",
+      "en": "Video in, and output with alpha"
+     }
+    },
+    {
+     "id": "decklink",
+     "how": {
+      "pt": "Fill e key em pares de saídas",
+      "en": "Fill and key on output pairs"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Multiview nos ecrãs secundários",
+      "en": "Multiview on secondary displays"
+     }
+    },
+    {
+     "id": "psd",
+     "how": {
+      "pt": "Camadas animadas",
+      "en": "Animated layers"
+     }
+    },
+    {
+     "id": "gtzip",
+     "how": {
+      "pt": "Importa títulos do vMix",
+      "en": "Imports vMix titles"
+     }
+    },
+    {
+     "id": "pdf",
+     "how": {
+      "pt": "Relatório do jogo",
+      "en": "Match report"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NDI Runtime para NDI",
+     "en": "NDI Runtime for NDI"
+    },
+    {
+     "pt": "Desktop Video para placas DeckLink",
+     "en": "Desktop Video for DeckLink cards"
+    }
+   ],
+   "keys": [
+    {
+     "k": "Esc",
+     "d": {
+      "pt": "Tirar tudo do ar",
+      "en": "Clear everything"
+     }
+    },
+    {
+     "k": "Ctrl+G",
+     "d": {
+      "pt": "Abrir o OVERLAYCREATOR",
+      "en": "Open OVERLAYCREATOR"
+     }
+    },
+    {
+     "k": "Ctrl+M",
+     "d": {
+      "pt": "Multiview",
+      "en": "Multiview"
+     }
+    },
+    {
+     "k": "F1",
+     "d": {
+      "pt": "Ajuda",
+      "en": "Help"
+     }
+    }
+   ],
+   "gallery": [
+    {
+     "src": "media/broadsport-1.webp",
+     "cap": {
+      "pt": "Operação de futebol",
+      "en": "Football operation"
+     }
+    },
+    {
+     "src": "media/broadsport-2.webp",
+     "cap": {
+      "pt": "Operação de ténis",
+      "en": "Tennis operation"
+     }
+    },
+    {
+     "src": "media/broadsport-3.webp",
+     "cap": {
+      "pt": "Onze com esquema tático",
+      "en": "Line-up with formation"
+     }
+    },
+    {
+     "src": "media/broadsport-6.webp",
+     "cap": {
+      "pt": "Grafismo de golo",
+      "en": "Goal graphic"
+     }
+    },
+    {
+     "src": "media/broadsport-5.webp",
+     "cap": {
+      "pt": "Mapa de calor e distância percorrida",
+      "en": "Heatmap and distance covered"
+     }
+    },
+    {
+     "src": "media/broadsport-4.webp",
+     "cap": {
+      "pt": "OVERLAYCREATOR",
+      "en": "OVERLAYCREATOR"
+     }
+    }
+   ],
+   "demo": "broadsport",
+   "repo": "NunesDanielPT/BROADSport",
+   "asset": "^BROADSport-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.1.29"
+  },
+  {
+   "id": "pdfshow",
+   "name": "PDF",
+   "name2": "SHOW",
+   "color": "#e0452b",
+   "icon": "media/icon-pdfshow.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "video",
+    "production"
+   ],
+   "category": {
+    "pt": "Apresentações em PDF com vista de orador",
+    "en": "PDF presentations with presenter view"
+   },
+   "tagline": {
+    "pt": "Os PDFs dos clientes com vista de apresentador, como no PowerPoint.",
+    "en": "Clients' PDFs with a presenter view, just like PowerPoint."
+   },
+   "about": {
+    "pt": "No ecrã de saída só o slide em ecrã inteiro; no portátil o slide atual e o seguinte, slide X / Y, notas por página, cronómetro e tempo restante por orador, relógio e miniaturas. Playlist de vários PDFs (um por orador) sem nunca mostrar o ambiente de trabalho, botões de preto e logo, apontadores, OSC e HTTP (Companion), comando no telemóvel, MIDI e saída NDI.",
+    "en": "The output screen shows only the fullscreen slide; the laptop shows the current and next slide, slide X / Y, per-page notes, elapsed and remaining time per speaker, clock and thumbnails. A playlist of several PDFs (one per speaker) that never shows the desktop, black and logo buttons, clickers, OSC and HTTP (Companion), a phone remote, MIDI and NDI output."
+   },
+   "uses": [
+    {
+     "pt": "Apresentar o PDF do cliente com notas, slide seguinte e cronómetro.",
+     "en": "Present the client’s PDF with notes, next slide and a timer."
+    },
+    {
+     "pt": "Ter os ficheiros de todos os oradores em fila, sem mostrar o ambiente de trabalho.",
+     "en": "Queue every speaker’s file without ever showing the desktop."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Vista de apresentador",
+      "en": "Presenter view"
+     },
+     "d": {
+      "pt": "Slide atual e seguinte, página, notas, miniaturas e relógio. No projetor só sai o slide.",
+      "en": "Current and next slide, page, notes, thumbnails and clock. The projector only gets the slide."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Um PDF por orador",
+      "en": "One PDF per speaker"
+     },
+     "d": {
+      "pt": "Playlist com o tempo de cada um. O último slide não fecha nada por acidente.",
+      "en": "A playlist with time slots. The last slide never closes anything by accident."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Preto e logótipo",
+      "en": "Black and logo"
+     },
+     "d": {
+      "pt": "Uma tecla tira o slide do ar ou mostra o logótipo do cliente, com fade.",
+      "en": "One key blacks the screen or shows the client’s logo, with a fade."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "pdf",
+     "how": {
+      "pt": "Qualquer PDF, com notas por página",
+      "en": "Any PDF, with notes per page"
+     }
+    },
+    {
+     "id": "clicker",
+     "how": {
+      "pt": "PageUp, PageDown e tecla de preto",
+      "en": "PageUp, PageDown and black key"
+     }
+    },
+    {
+     "id": "companion",
+     "how": {
+      "pt": "Por OSC ou HTTP",
+      "en": "Over OSC or HTTP"
+     }
+    },
+    {
+     "id": "osc",
+     "how": {
+      "pt": "UDP 8000",
+      "en": "UDP 8000"
+     }
+    },
+    {
+     "id": "midi",
+     "how": {
+      "pt": "Notas configuráveis",
+      "en": "Configurable notes"
+     }
+    },
+    {
+     "id": "web",
+     "how": {
+      "pt": "Comando no telemóvel",
+      "en": "Phone remote"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "A apresentação como fonte NDI",
+      "en": "The presentation as an NDI source"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Projetor, LED ou mesa",
+      "en": "Projector, LED or switcher"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NDI Runtime para NDI",
+     "en": "NDI Runtime for NDI"
+    }
+   ],
+   "keys": [
+    {
+     "k": "→ / PageDown",
+     "d": {
+      "pt": "Seguinte",
+      "en": "Next"
+     }
+    },
+    {
+     "k": "B",
+     "d": {
+      "pt": "Preto",
+      "en": "Black"
+     }
+    },
+    {
+     "k": "L",
+     "d": {
+      "pt": "Logótipo",
+      "en": "Logo"
+     }
+    },
+    {
+     "k": "F5",
+     "d": {
+      "pt": "Ligar a saída",
+      "en": "Output on"
+     }
+    },
+    {
+     "k": "T",
+     "d": {
+      "pt": "Cronómetro",
+      "en": "Timer"
+     }
+    }
+   ],
+   "gallery": [],
+   "demo": "pdfshow",
+   "repo": "NunesDanielPT/PDFSHOW",
+   "asset": "^PDFSHOW-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.1.0"
+  },
+  {
+   "id": "capshow",
+   "name": "CAP",
+   "name2": "SHOW",
+   "color": "#ffd84a",
+   "icon": "media/icon-capshow.webp",
+   "visible": true,
+   "status": "available",
+   "phase": "live",
+   "dept": [
+    "sound",
+    "graphics"
+   ],
+   "category": {
+    "pt": "Legendas ao vivo com IA",
+    "en": "Live AI captions"
+   },
+   "tagline": {
+    "pt": "Legendas e tradução ao vivo do que se diz em palco.",
+    "en": "Live captions and translation of what is said on stage."
+   },
+   "about": {
+    "pt": "Transforma o som da mesa, do Dante ou de uma stream em legendas em português de Portugal ou inglês, com tradução para a outra língua, tudo no próprio computador. Sai por NDI com transparência, página web para vMix ou OBS e HDMI com chroma. Pré-visualização do que está no ar e transcrição com hora, exportada para TXT, Excel e SRT. Precisa de placa NVIDIA e 20 GB livres para a primeira preparação.",
+    "en": "Turns sound from the desk, Dante or a stream into captions in European Portuguese or English, translated into the other language, all on the computer itself. Outputs over NDI with transparency, a web page for vMix or OBS, and HDMI on a key colour. Preview of what is on air and a timed transcript, exported to TXT, CSV and SRT. Needs an NVIDIA GPU and 20 GB free for the first setup."
+   },
+   "uses": [
+    {
+     "pt": "Legendar uma conferência para quem não ouve bem.",
+     "en": "Caption a conference for people who are hard of hearing."
+    },
+    {
+     "pt": "Traduzir de inglês para português, ou ao contrário, enquanto o orador fala.",
+     "en": "Translate English to Portuguese, or the reverse, while the speaker talks."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Legenda e traduz ao vivo",
+      "en": "Captions and translates live"
+     },
+     "d": {
+      "pt": "Português de Portugal e inglês, com a tradução na linha de baixo. Tudo corre no teu computador, sem internet depois da primeira preparação.",
+      "en": "European Portuguese and English, with the translation underneath. It all runs on your computer, with no internet after the first setup."
+     },
+     "img": "media/capshow-1.webp"
+    },
+    {
+     "t": {
+      "pt": "Aspeto por evento",
+      "en": "A look per event"
+     },
+     "d": {
+      "pt": "Letra, tamanho, cores, contorno, caixa, posição e uma ou duas linhas.",
+      "en": "Font, size, colours, outline, box, position, and one or two lines."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Nomes sempre certos",
+      "en": "Names spelled right"
+     },
+     "d": {
+      "pt": "Uma lista de nomes e termos do evento, corrigidos antes de irem para o ar.",
+      "en": "A list of names and terms for the event, corrected before they go on air."
+     },
+     "img": ""
+    },
+    {
+     "t": {
+      "pt": "Transcrição guardada",
+      "en": "Transcript saved"
+     },
+     "d": {
+      "pt": "Cada frase com a hora, o original e a tradução.",
+      "en": "Every sentence with its time, original and translation."
+     },
+     "img": ""
+    }
+   ],
+   "links": [
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "Com transparência",
+      "en": "With transparency"
+     }
+    },
+    {
+     "id": "web",
+     "how": {
+      "pt": "Página transparente com um endereço por língua",
+      "en": "Transparent page with one address per language"
+     }
+    },
+    {
+     "id": "vmix",
+     "how": {
+      "pt": "Web Browser input",
+      "en": "Web Browser input"
+     }
+    },
+    {
+     "id": "obs",
+     "how": {
+      "pt": "Browser source",
+      "en": "Browser source"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Ecrã inteiro com cor de chroma",
+      "en": "Fullscreen on a key colour"
+     }
+    },
+    {
+     "id": "dante",
+     "how": {
+      "pt": "Entrada por Dante Virtual Soundcard",
+      "en": "Input from Dante Virtual Soundcard"
+     }
+    },
+    {
+     "id": "stream",
+     "how": {
+      "pt": "Legenda o áudio de uma stream",
+      "en": "Captions the audio of a stream"
+     }
+    },
+    {
+     "id": "excel",
+     "how": {
+      "pt": "Transcrição em CSV, TXT e SRT",
+      "en": "Transcript as CSV, TXT and SRT"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "Placa gráfica NVIDIA",
+     "en": "NVIDIA graphics card"
+    },
+    {
+     "pt": "20 GB livres para a primeira preparação",
+     "en": "20 GB free for the first setup"
+    }
+   ],
+   "keys": [],
+   "gallery": [
+    {
+     "src": "media/capshow-1.webp",
+     "cap": {
+      "pt": "Ao vivo, com original e tradução",
+      "en": "Live, with original and translation"
+     }
+    }
+   ],
+   "demo": "capshow",
+   "repo": "NunesDanielPT/Capshow",
+   "asset": "^CAPSHOW-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.2.2"
+  }
+ ]
+}

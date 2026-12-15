@@ -1,0 +1,26 @@
+services:
+  showkit-site:
+    build: .
+    image: showkit-site:latest
+    container_name: showkit-site
+    restart: unless-stopped
+    environment:
+      # First start only. Change it later in /admin > Definições.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD (10+ characters)}
+      # Public address, used in Google results and share cards, e.g. https://showkit.example.com
+      SITE_URL: ${SITE_URL:-}
+      # Optional: only needed if GitHub starts limiting requests
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    ports:
+      - "${PORT:-8096}:8080"
+    volumes:
+      - showkit-site-data:/data
+    networks:
+      - networksv2026
+
+volumes:
+  showkit-site-data:
+
+networks:
+  networksv2026:
+    external: true

@@ -45,6 +45,7 @@ Versions, dates, release notes and installer links are read from GitHub Releases
 | `public/js/wall.js` | LED wall renderer (WebGL2) |
 | `public/js/programs.js` | What plays on the LED wall for each app |
 | `public/js/scenes.js` | Drawings that follow the scroll on each app page |
+| `public/js/motion.js` | Animations on or off: follows the system, with a switch on the site |
 | `public/js/demos.js` | Interactive demos |
 | `public/admin/` | Admin panel |
 | `test/` | `npm test` |

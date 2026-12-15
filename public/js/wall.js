@@ -1,6 +1,6 @@
 // LED wall em WebGL2: píxeis, cabinets, curvatura, reflexo no chão e corte por painéis.
 import { W, H, draw } from './programs.js';
-const still = matchMedia('(prefers-reduced-motion:reduce)');
+import { calm as still } from './motion.js';
 const VS = `#version 300 es
 in vec2 p; uniform mat4 m; uniform float curve, asp, flip, wave; out vec2 uv;
 void main(){ uv=vec2(p.x*.5+.5,.5-p.y*.5); float a=p.x*curve; float r=curve>.001?1./curve:0.;

@@ -5,11 +5,12 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { clean, slug } from './clean.js';
+import { clean, merge, slug } from './clean.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), PUB = path.join(ROOT, 'public'), SEED = path.join(ROOT, 'seed');
 const DATA = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), MEDIA = path.join(DATA, 'media'), HIST = path.join(DATA, 'history');
 const PORT = +process.env.PORT || 8080, SITE_URL = (process.env.SITE_URL || '').replace(/\/$/, ''), CATALOG = process.env.CATALOG_URL || 'https://raw.githubusercontent.com/NunesDanielPT/launcher-catalog/main/apps.json';
+const EDITION = fs.readdirSync(path.join(SEED, 'base')).length + 1; // seed/base/N.json é o conteúdo de fábrica da edição N
 const F = { content: path.join(DATA, 'content.json'), admin: path.join(DATA, 'admin.json'), sess: path.join(DATA, 'sessions.json'), rel: path.join(DATA, 'releases.json') };
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const readJ = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -19,10 +20,15 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 /* ── arranque dos dados ── */
 for (const d of [DATA, MEDIA, HIST]) fs.mkdirSync(d, { recursive: true });
 for (const f of fs.readdirSync(path.join(SEED, 'media'))) { const to = path.join(MEDIA, f); if (!fs.existsSync(F.content) && !fs.existsSync(to)) fs.copyFileSync(path.join(SEED, 'media', f), to); }
-if (!fs.existsSync(F.content)) write(F.content, JSON.stringify({ ...clean(readJ(path.join(SEED, 'content.json'))), rev: 1 }));
+if (!fs.existsSync(F.content)) write(F.content, JSON.stringify({ ...clean(readJ(path.join(SEED, 'content.json'))), edition: EDITION, rev: 1 }));
 let content;
 try { content = JSON.parse(fs.readFileSync(F.content, 'utf8')); }
 catch (e) { const last = fs.readdirSync(HIST).filter(f => f.endsWith('.json')).sort().at(-1); if (!last) throw e; log('content.json estragado, a usar a última cópia:', last); fs.renameSync(F.content, F.content + '.estragado'); content = { ...readJ(path.join(HIST, last)), rev: Date.now() }; write(F.content, JSON.stringify(content)); }
+if ((content.edition || 1) < EDITION) try { // atualização: textos e imagens novos entram, o que mudaste no painel fica
+  const was = content.edition || 1, next = { ...clean(merge(clean(readJ(path.join(SEED, 'base', was + '.json'))), clean(content), clean(readJ(path.join(SEED, 'content.json'))))), edition: EDITION, rev: (content.rev || 0) + 1 };
+  for (const f of fs.readdirSync(path.join(SEED, 'media'))) if (!fs.existsSync(path.join(MEDIA, f))) fs.copyFileSync(path.join(SEED, 'media', f), path.join(MEDIA, f));
+  write(path.join(HIST, Date.now() + '.json'), JSON.stringify(content)); content = next; write(F.content, JSON.stringify(content)); log(`Conteúdo atualizado da edição ${was} para a ${EDITION}. A versão anterior está em Versões anteriores, no painel.`);
+} catch (e) { log('Não consegui atualizar o conteúdo; o site continua com o que tinha.', e); }
 
 /* ── palavra-passe e sessões ── */
 const hash = (p, salt = crypto.randomBytes(16).toString('hex')) => ({ salt, hash: crypto.scryptSync(p, salt, 64).toString('hex') });
@@ -69,7 +75,7 @@ function html(q, id) {
   const c = visible(), a = c.apps.find(x => x.id === id), s = c.site, t = a ? `${full(a)} | ${tr(a.category) || s.name}` : `${s.name} | ${tr(s.hero.title)}`, d = a ? tr(a.tagline) : tr(s.seo), b = base(q), im = a?.gallery[0]?.src || s.kit.image || s.launcher.icon;
   const headTags = `<base href="/"><meta name="description" content="${esc(d)}"><link rel="canonical" href="${esc(b + (a ? '/app/' + a.id : '/'))}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(d)}"><meta property="og:image" content="${esc(b + '/' + im)}"><meta name="twitter:card" content="summary_large_image">`;
   const body = a ? `<h1>${esc(full(a))}</h1><p>${esc(tr(a.tagline))}</p><p>${esc(tr(a.about))}</p><ul>${a.features.map(f => `<li>${esc(tr(f.t))}. ${esc(tr(f.d))}</li>`).join('')}</ul>` : `<h1>${esc(tr(s.hero.title))}</h1><p>${esc(tr(s.hero.text))}</p><ul>${c.apps.map(x => `<li><a href="/app/${x.id}">${esc(full(x))}</a> ${esc(tr(x.tagline))}</li>`).join('')}</ul>`;
-  const { rev, ...pub } = c;
+  const { rev, edition, ...pub } = c;
   return fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').replace('<title>ShowKit</title>', () => `<title>${esc(t)}</title>`).replace('<!--HEAD-->', () => headTags).replace('<!--BODY-->', () => `<noscript><div class="wrap sec">${body}</div></noscript>`).replace('<!--DATA-->', () => `<script type="application/json" id="data">${JSON.stringify({ ...pub, releases: pubRel() }).replace(/</g, '\\u003c')}</script>`);
 }
 
@@ -95,7 +101,7 @@ const media = () => { const u = JSON.stringify(content); return fs.readdirSync(M
 const hist = () => fs.readdirSync(HIST).filter(f => /^\d+\.json$/.test(f)).sort().reverse();
 function publish(next) {
   write(path.join(HIST, Date.now() + '.json'), JSON.stringify(content)); for (const f of hist().slice(60)) fs.unlinkSync(path.join(HIST, f));
-  content = { ...next, rev: (content.rev || 0) + 1 }; write(F.content, JSON.stringify(content)); if (repos().some(a => !rel[a.repo]) && process.env.GITHUB_SYNC !== '0') sync(); return content;
+  content = { ...next, edition: EDITION, rev: (content.rev || 0) + 1 }; write(F.content, JSON.stringify(content)); if (repos().some(a => !rel[a.repo]) && process.env.GITHUB_SYNC !== '0') sync(); return content;
 }
 async function api(q, r, p) {
   const m = q.method, J = (o, c = 200, h) => send(q, r, c, o, MIME['.json'], h), err = (c, t) => J({ error: t }, c);

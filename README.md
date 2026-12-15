@@ -26,6 +26,7 @@ Without Docker: `ADMIN_PASSWORD=... node server.js`, then open `http://localhost
 
 - Add, duplicate, hide, reorder and delete apps
 - Edit texts in Portuguese and English, colours, icons, images, features, compatibility, requirements and shortcuts
+- Edit the scroll animation steps, the network addresses, the weight of each app and the before/after image pairs
 - Edit the home page, its sections, the filters and the compatibility list
 - Live preview for desktop and phone. Nothing changes on the site until you publish
 - Undo, drafts kept in the browser, and the last 60 published versions
@@ -38,13 +39,21 @@ Versions, dates, release notes and installer links are read from GitHub Releases
 | Path | What |
 |---|---|
 | `server.js` | Pages, API, sessions, GitHub releases |
-| `clean.js` | Validates everything the panel saves |
+| `clean.js` | Validates everything the panel saves, and merges content updates |
 | `seed/` | Content and images used on the first start |
+| `seed/base/` | Earlier editions of that content, one file per edition |
 | `public/js/wall.js` | LED wall renderer (WebGL2) |
 | `public/js/programs.js` | What plays on the LED wall for each app |
+| `public/js/scenes.js` | Drawings that follow the scroll on each app page |
 | `public/js/demos.js` | Interactive demos |
 | `public/admin/` | Admin panel |
 | `test/` | `npm test` |
+
+## Content updates
+
+When a new version of this repo brings new texts or images, an installed site picks them up on the next start. Anything you changed, hid, reordered or deleted in the panel stays as you left it, and the previous content is kept under *Versões anteriores*.
+
+To ship a new edition: copy the current `seed/content.json` to `seed/base/N.json`, where `N` is the next number, then edit `seed/content.json`.
 
 ## Backup
 

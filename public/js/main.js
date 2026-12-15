@@ -1,13 +1,14 @@
 import { Wall } from './wall.js';
 import { draw, W, H } from './programs.js';
 import { demos } from './demos.js';
+import { scenes, SW, SH } from './scenes.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const UI = {
-  pt: { apps: 'Apps', patch: 'Compatibilidade', kit: 'Como instalar', get: 'Descarregar o ShowKit', see: 'Abrir a página', all: 'Todos', uses: 'Para que serve', about: 'O que faz', demo: 'Experimenta aqui', demoNote: 'Demonstração simplificada no browser, com dados de exemplo.', feats: 'Funções principais', shots: 'Mais imagens', links: 'Funciona com', reqs: 'Precisas de', keys: 'Atalhos', news: 'Novidades da versão', down: 'Descarregar', code: 'Ver no GitHub', version: 'Versão', next: 'A seguir', soon: 'Em breve', beta: 'Beta', made: 'Feito por', other: 'English', otherL: 'Mudar para inglês', bus: 'Escolher a app que passa na LED wall', close: 'Fechar', prev: 'Anterior', nxt: 'Seguinte', zoom: 'Ampliar', none: 'Nenhuma app para este departamento.', nf: 'Esta página não está no ar', nft: 'A app pode ter mudado de nome ou saído do site.', home: 'Ver todas as apps', compat: n => n === 1 ? '1 app' : n + ' apps' },
-  en: { apps: 'Apps', patch: 'Compatibility', kit: 'How to install', get: 'Download ShowKit', see: 'Open the page', all: 'All', uses: 'What it is for', about: 'What it does', demo: 'Try it here', demoNote: 'A simplified browser demo with sample data.', feats: 'Main features', shots: 'More images', links: 'Works with', reqs: 'You need', keys: 'Shortcuts', news: 'What is new', down: 'Download', code: 'View on GitHub', version: 'Version', next: 'Up next', soon: 'Coming soon', beta: 'Beta', made: 'Made by', other: 'Português', otherL: 'Switch to Portuguese', bus: 'Choose the app shown on the LED wall', close: 'Close', prev: 'Previous', nxt: 'Next', zoom: 'Enlarge', none: 'No apps for this department.', nf: 'This page is off air', nft: 'The app may have been renamed or removed from the site.', home: 'See every app', compat: n => n === 1 ? '1 app' : n + ' apps' },
+  pt: { apps: 'Apps', patch: 'Compatibilidade', kit: 'Como instalar', get: 'Descarregar o ShowKit', see: 'Abrir a página', all: 'Todos', uses: 'Para que serve', about: 'O que faz', demo: 'Experimenta aqui', demoNote: 'Demonstração simplificada no browser, com dados de exemplo.', feats: 'Funções principais', shots: 'Mais imagens', links: 'Funciona com', reqs: 'Precisas de', keys: 'Atalhos', news: 'Novidades da versão', down: 'Descarregar', code: 'Ver no GitHub', version: 'Versão', next: 'A seguir', soon: 'Em breve', beta: 'Beta', made: 'Feito por', other: 'English', otherL: 'Mudar para inglês', bus: 'Escolher a app que passa na LED wall', close: 'Fechar', prev: 'Anterior', nxt: 'Seguinte', zoom: 'Ampliar', none: 'Nenhuma app com este filtro.', net: 'Na rede do evento', weight: 'Quanto pesa', wd: 'Download', wk: 'Em disco', wr: 'Memória', wl: 'Esforço', upto: 'até ', W: ['', 'Muito leve', 'Leve', 'Médio', 'Pesado', 'Muito pesado'], marks: 'Os traços são as outras apps.', cmp: 'Arrasta para comparar', how: 'Como funciona', tools: 'Ordenar por', nw: 'sem medição', nf: 'Esta página não está no ar', nft: 'A app pode ter mudado de nome ou saído do site.', home: 'Ver todas as apps', compat: n => n === 1 ? '1 app' : n + ' apps' },
+  en: { apps: 'Apps', patch: 'Compatibility', kit: 'How to install', get: 'Download ShowKit', see: 'Open the page', all: 'All', uses: 'What it is for', about: 'What it does', demo: 'Try it here', demoNote: 'A simplified browser demo with sample data.', feats: 'Main features', shots: 'More images', links: 'Works with', reqs: 'You need', keys: 'Shortcuts', news: 'What is new', down: 'Download', code: 'View on GitHub', version: 'Version', next: 'Up next', soon: 'Coming soon', beta: 'Beta', made: 'Made by', other: 'Português', otherL: 'Switch to Portuguese', bus: 'Choose the app shown on the LED wall', close: 'Close', prev: 'Previous', nxt: 'Next', zoom: 'Enlarge', none: 'No apps match this filter.', net: 'On the event network', weight: 'How heavy it is', wd: 'Download', wk: 'On disk', wr: 'Memory', wl: 'Effort', upto: 'up to ', W: ['', 'Very light', 'Light', 'Moderate', 'Heavy', 'Very heavy'], marks: 'The marks are the other apps.', cmp: 'Drag to compare', how: 'How it works', tools: 'Sort by', nw: 'not measured', nf: 'This page is off air', nft: 'The app may have been renamed or removed from the site.', home: 'See every app', compat: n => n === 1 ? '1 app' : n + ' apps' },
 };
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } } };
 let D, REL = {}, lang = store.get('sk.lang') || (navigator.language?.toLowerCase().startsWith('pt') ? 'pt' : 'en'), cleanup = [], busy = false;
@@ -27,13 +28,37 @@ const rel = a => REL[a.repo] || {};
 const dl = a => a.download ? safe(a.download) : rel(a).url || (a.repo ? `https://github.com/${a.repo}/releases/latest` : '');
 const KIT = () => ({ id: 'showkit', demo: 'showkit', color: '#1ec8f0' });
 
+/* ───────── movimento ───────── */
+let SC = [], sraf = 0; const tick = () => { sraf = 0; const y = scrollY, h = innerHeight; SC.forEach(f => f(y, h)); }, onS = f => { SC.push(f); f(scrollY, innerHeight); }; const ask = () => { sraf ||= requestAnimationFrame(tick); }; addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const through = (el, h) => { const r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - h)); };   // secção presa: 0 no início, 1 no fim
+const enter = (el, h, a = .95, b = .35) => { const r = el.getBoundingClientRect(); return cl((h * a - r.top) / (h * (a - b))); };
+const seen = (els, f, th = .2) => { const io = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); f(e.target); } }), { threshold: th }); els.forEach(x => io.observe(x)); cleanup.push(() => io.disconnect()); };
+const fmtMB = v => v >= 1000 ? (v / 1000).toLocaleString(lang === 'pt' ? 'pt-PT' : 'en', { maximumFractionDigits: 1 }) + ' GB' : Math.round(v) + ' MB';
+const count = (el, v, pre = '') => { if (calm.matches) { el.textContent = pre + fmtMB(v); return; } const t0 = performance.now(), f = () => { const k = cl((performance.now() - t0) / 1100), e = 1 - (1 - k) ** 4; el.textContent = pre + fmtMB(v * e || 0); if (k < 1 && el.isConnected) requestAnimationFrame(f); }; f(); };
+// cliques: uma explosão de píxeis LED no sítio onde carregas
+addEventListener('pointerdown', e => { const b = e.target.closest?.('button,a,.shot'); if (!b || calm.matches) return; const n = 7, z = 13, c = document.createElement('canvas'), d = Math.min(devicePixelRatio || 1, 2), S = n * z; c.width = c.height = S * d; c.className = 'burst'; c.style.cssText = `left:${e.clientX - S / 2}px;top:${e.clientY - S / 2}px;width:${S}px;height:${S}px`; document.body.append(c); const x = c.getContext('2d'), t0 = performance.now(), R = [...Array(n * n)].map(Math.random), col = getComputedStyle(b).getPropertyValue('--a') || getComputedStyle(document.documentElement).getPropertyValue('--acc'); x.scale(d, d); const f = () => { const k = (performance.now() - t0) / 480; if (k >= 1) return c.remove(); x.clearRect(0, 0, S, S); for (let i = 0; i < n * n; i++) { const u = i % n - 3, v = (i / n | 0) - 3, q = Math.hypot(u, v) / 4.3, a = cl(1 - Math.abs(k * 1.7 - q - R[i] * .3) * 3); if (a <= 0) continue; x.globalAlpha = a; x.fillStyle = R[i] > .55 ? '#fff' : col; x.beginPath(); x.arc((u + 3.5) * z, (v + 3.5) * z, z * .42, 0, 7); x.fill(); } requestAnimationFrame(f); }; f(); }, { passive: true });
+// imagens: aparecem painel a painel e inclinam-se com o rato
+function shots(root = document) {
+  if (calm.matches) return; seen($$('.led', root), el => { const c = document.createElement('canvas'); c.className = 'tiles'; const w = c.width = 28, h = c.height = 16; el.append(c); el.classList.add('open'); const x = c.getContext('2d'), R = [...Array(w * h)].map((_, i) => (i % w) / w * .55 + Math.random() * .45), t0 = performance.now(), bg = getComputedStyle(el.closest('section') || document.body).backgroundColor, col = /rgba\(0, 0, 0, 0\)/.test(bg) ? '#2a2c30' : bg; const f = () => { const k = (performance.now() - t0) / 950 * 1.25; x.clearRect(0, 0, w, h); for (let i = 0; i < w * h; i++) { const q = k - R[i]; if (q < 0) { x.fillStyle = col; x.fillRect(i % w, i / w | 0, 1, 1); } else if (q < .13) { x.fillStyle = `rgba(255,255,255,${1 - q / .13})`; x.fillRect(i % w, i / w | 0, 1, 1); } } k < 1.2 ? requestAnimationFrame(f) : c.remove(); }; f(); }, .12);
+  if (matchMedia('(hover:hover)').matches) $$('.shot', root).forEach(s => { s.onpointermove = e => { const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; s.style.transform = `perspective(1300px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`; }; s.onpointerleave = () => s.style.transform = ''; });
+}
+// O nome ocupa sempre a largura toda: ajusta a largura da letra; se não couber legível, parte em duas linhas.
+function fitName(h, a, size) {
+  const max = h.clientWidth - 2, name = full(a), wide = (sp, q) => { sp.style.fontStretch = q + '%'; return sp.getBoundingClientRect().width / (h.__k || 1); };
+  h.style.fontSize = size + 'px'; h.innerHTML = `<span aria-hidden="true">${esc(name)}</span>`; let S = [h.firstChild]; const one = wide(S[0], 64);
+  if (one > max) { const w = (a.name2 || '').trim() ? [a.name.trim(), a.name2.trim()] : name.split(' '); if (w.length > 1 && one > max * 1.25) { h.innerHTML = w.map(x => `<span aria-hidden="true">${esc(x)}</span>`).join(''); S = $$('span', h); } const m = Math.max(...S.map(x => wide(x, 64))); if (m > max) h.style.fontSize = size * max / m + 'px'; }
+  return S.map(sp => { let lo = 64, hi = 150; if (wide(sp, 150) <= max) return 150; for (let i = 0; i < 9; i++) { const q = (lo + hi) / 2; wide(sp, q) > max ? hi = q : lo = q; } sp.style.fontStretch = lo + '%'; return lo; });
+}
+
 /* ───────── estrutura ───────── */
 function chrome() {
   const s = D.site; document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
-  const nav = [['apps', u().apps], ['patch', u().patch], ['kit', u().kit]].filter(([k]) => s.sections[k] !== false);
+  const nav = [['apps', u().apps], ['patch', u().patch], ['weight', u().weight], ['kit', u().kit]].filter(([k]) => s.sections[k] !== false);
   $('#top').innerHTML = `<a class="logo" href="${href('')}" data-nav=""><span class="mark"><i></i><i></i><i></i><i></i></span>${esc(s.name)}</a>
    <nav aria-label="Menu">${nav.map(([k, n]) => `<a href="${HASH ? '#' + k : '/#' + k}" data-sec="${k}">${n}</a>`).join('')}</nav>
    <button class="lang" id="lang" aria-label="${u().otherL}">${u().other}</button><a class="btn small" href="${esc(dl(s.launcher))}">${u().get}</a>`;
+  $('#top').insertAdjacentHTML('beforeend', '<i class="strip-led"><b></b></i>');
   $('#foot').innerHTML = `<div class="wrap"><p>${u().made} ${esc(s.author)}</p><a href="${esc(safe(s.github))}">GitHub</a>${s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>` : ''}</div>`;
   $('#lang').onclick = () => { lang = lang === 'pt' ? 'en' : 'pt'; store.set('sk.lang', lang); const y = scrollY; render(); scrollTo(0, y); };
 }
@@ -44,11 +69,17 @@ function home() {
   $('#view').innerHTML = `<section class="stage" id="stage"><canvas aria-hidden="true"></canvas><div class="stagefoot wrap" style="width:100%">
     <div class="say"><h1>${esc(tr(s.hero.title))}</h1><div><p>${esc(tr(s.hero.text))}</p></div></div>
     <div class="bus"><div class="keys" role="group" aria-label="${u().bus}">${A.map(a => `<button class="key" data-k="${esc(a.id)}" aria-pressed="false" aria-label="${esc(full(a))}" title="${esc(full(a))}"><img src="${esc(url(a.icon))}" alt="" width="36" height="36"></button>`).join('')}</div><a class="take" id="go" href="#"></a></div></div></section>
+  ${s.sections.feature !== false && A.some(a => a.featured) ? `<section id="feature" aria-label="${esc(tr(s.feature?.title))}">${A.filter(a => a.featured).map(a => `<a class="card ${ink(a.color) === '#ffffff' ? 'onw' : ''}" href="${href(a.id)}" data-nav="${esc(a.id)}" style="--acc:${hex(a.color)};--on:${ink(a.color)};--a:#fff"><div class="cin"><h2 aria-label="${esc(full(a))}"></h2><div class="cgrid"><div><p class="lead">${esc(tr(a.tagline))}</p><ul>${(a.scene || []).slice(0, 5).map(x => `<li>${esc(tr(x.t))}</li>`).join('')}</ul><span class="btn dark">${u().see}</span></div>${a.gallery?.[0] ? `<div class="cimg"><img src="${esc(url(a.gallery[0].src))}" alt="${esc(tr(a.gallery[0].cap))}" loading="lazy"></div>` : ''}</div></div></a>`).join('')}</section>` : ''}
   ${s.sections.apps !== false ? `<section class="sec" id="apps"><div class="wrap"><div class="head"><h2>${esc(tr(s.apps.title))}</h2><p>${esc(tr(s.apps.text))}</p></div>
-    <div class="chips" role="group">${[{ id: '', name: u().all }, ...s.depts].map(d => `<button class="chip" data-d="${esc(d.id)}" aria-pressed="${!d.id}">${esc(tr(d.name))}</button>`).join('')}</div><div id="list"></div></div></section>` : ''}
+    <div class="chips" role="group">${[{ id: '', name: u().all }, ...s.depts.map(d => ({ ...d, id: 'd:' + d.id })), ...s.phases.map(d => ({ ...d, id: 'p:' + d.id }))].map(d => `<button class="chip" data-d="${esc(d.id)}" aria-pressed="${!d.id}">${esc(tr(d.name))}</button>`).join('')}</div><div id="list"></div></div></section>
+    <div class="ticker" aria-hidden="true"><div>${[0, 1].map(() => s.protocols.map(p => `<span>${esc(tr(p.name))}</span>`).join('')).join('')}</div></div>` : ''}
   ${s.sections.patch !== false ? `<section class="sec patch" id="patch"><div class="wrap"><div class="head"><h2>${esc(tr(s.patch.title))}</h2><p>${esc(tr(s.patch.text))}</p></div><div class="board" id="board"></div></div></section>` : ''}
-  ${s.sections.kit !== false ? `<section class="sec kit" id="kit"><div class="wrap"><div class="head"><h2>${esc(tr(s.kit.title))}</h2><p>${esc(tr(s.kit.text))}</p></div><div class="kitgrid"><div><ol class="steps">${s.kitSteps.map(k => `<li><div><h3>${esc(tr(k.t))}</h3><p>${esc(tr(k.d))}</p></div></li>`).join('')}</ol><a class="btn" href="${esc(dl(s.launcher))}">${u().get}</a></div>${s.kit.image ? shot({ src: s.kit.image, cap: { pt: 'ShowKit', en: 'ShowKit' } }) : ''}</div></div></section>` : ''}`;
-  stage(A); if ($('#list')) list(A); if ($('#board')) board(A);
+  ${s.sections.net !== false && s.phones?.length ? netHTML(s, A) : ''}
+  ${s.sections.weight !== false && A.some(a => a.weight?.setup) ? `<section class="sec" id="weight"><div class="wrap"><div class="head"><h2>${esc(tr(s.weight?.title))}</h2><p>${esc(tr(s.weight?.text))}</p></div><div class="chips" role="group" aria-label="${u().tools}">${[['load', u().wl], ['setup', u().wd], ['disk', u().wk], ['ram', u().wr]].map(([k, n], i) => `<button class="chip" data-w="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</div><div id="bars"></div></div></section>` : ''}
+  ${s.sections.kit !== false ? `<section class="sec kit" id="kit"><div class="wrap"><div class="head"><h2>${esc(tr(s.kit.title))}</h2><p>${esc(tr(s.kit.text))}</p></div><div class="kitgrid" id="kitg"><div><ol class="steps">${s.kitSteps.map(k => `<li><div><h3>${esc(tr(k.t))}</h3><p>${esc(tr(k.d))}</p></div></li>`).join('')}</ol><a class="btn" href="${esc(dl(s.launcher))}">${u().get}</a></div>${s.kit.image ? shot({ src: s.kit.image, cap: { pt: 'ShowKit', en: 'ShowKit' } }) : ''}</div></div></section>` : ''}`;
+  stage(A); if ($('#list')) list(A); if ($('#board')) board(A); cards(A); if ($('#net')) net(A); if ($('#bars')) bars(A);
+  const tk = $('.ticker div'); if (tk && !calm.matches) onS((y, h) => { const r = tk.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) tk.style.transform = `translate3d(${-(y * .55) % (tk.scrollWidth / 2)}px,0,0)`; });
+  const ks = $('#kitg .shot'); if (ks && !calm.matches) onS((y, h) => { const k = enter(ks, h, 1, .25); ks.parentNode.style.setProperty('--kk', (1 - k).toFixed(3)); });
 }
 
 function stage(A) {
@@ -64,7 +95,7 @@ function stage(A) {
 
 function list(A) {
   const box = $('#list'), row = a => `<a class="row" href="${href(a.id)}" data-nav="${esc(a.id)}" data-shot="${esc(a.gallery?.[0]?.src || '')}" style="--a:${hex(a.color)};--o:${ink(a.color)};view-transition-name:r-${esc(a.id)}"><img src="${esc(url(a.icon))}" alt="" width="56" height="56" loading="lazy"><b>${esc(full(a))}${badge(a)}</b><span>${esc(tr(a.tagline))}</span></a>`;
-  const show = d => { const L = A.filter(a => !d || a.dept.includes(d)); box.innerHTML = D.site.phases.map(p => { const r = L.filter(a => a.phase === p.id); return r.length ? `<div class="phase"><h3>${esc(tr(p.name))}</h3><div>${r.map(row).join('')}</div></div>` : ''; }).join('') || `<p>${u().none}</p>`; };
+  const show = d => { const [k, v] = d.split(':'), L = A.filter(a => !d || (k === 'd' ? a.dept.includes(v) : a.phase === v)); box.innerHTML = L.map(row).join('') || `<p>${u().none}</p>`; seen($$('.row', box), r => r.classList.add('on'), .3); };
   show('');
   $$('.chip').forEach(c => c.onclick = () => { $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); const f = () => show(c.dataset.d); document.startViewTransition && !calm.matches ? document.startViewTransition(f) : f(); });
   if (!matchMedia('(hover:hover) and (min-width:1001px)').matches) return;
@@ -87,44 +118,79 @@ function board(A) {
   const ro = new ResizeObserver(() => cables()); ro.observe(b); cleanup.push(() => ro.disconnect());
 }
 
+// Apps em destaque: painéis de cor que se empilham ao deslizar
+function cards(A) {
+  const C = $$('.card'); if (!C.length) return; const F = A.filter(a => a.featured), fit = () => C.forEach((c, i) => { const h = $('h2', c); h.__k = new DOMMatrix(getComputedStyle($('.cin', c)).transform).a || 1; fitName(h, F[i], Math.min(h.clientWidth * .19, innerHeight * .27, 240)); }); fit(); let w = innerWidth; const ro = new ResizeObserver(() => { if (innerWidth !== w) { w = innerWidth; fit(); } }); ro.observe(document.body); cleanup.push(() => ro.disconnect());
+  if (!calm.matches) onS((y, h) => C.forEach((c, i) => { const n = C[i + 1], r = c.getBoundingClientRect(); if (r.top > h * 1.2 || r.bottom < -h) return; const over = n ? cl(1 - n.getBoundingClientRect().top / h) : 0, k = cl(1 - r.top / h); c.firstChild.style.transform = `scale(${1 - over * .09})`; c.firstChild.style.setProperty('--dim', (over * .55).toFixed(3)); const im = $('.cimg', c); if (im) im.style.transform = `perspective(1600px) translateY(${(1 - k) * 46}%) rotateX(${(1 - k) * 26}deg)`; $$('li', c).forEach((l, j) => l.style.setProperty('--k', cl(k * 2.1 - .9 - j * .1).toFixed(3))); }));
+}
+// Páginas na rede: o telemóvel muda à medida que deslizas
+function netHTML(s, A) { const L = s.phones.filter(p => A.some(a => a.id === p.app)); return L.length ? `<section class="pin" id="net" style="--n:${L.length}"><div class="sticky"><div class="wrap netg"><div><h2>${esc(tr(s.net?.title))}</h2><p class="intro">${esc(tr(s.net?.text))}</p><div class="netl">${L.map((p, i) => { const a = A.find(x => x.id === p.app); return `<button data-i="${i}" style="--a:${hex(a.color)};--o:${ink(a.color)}"><b>${esc(full(a))}</b><code>${esc(p.addr)}</code><span>${esc(tr(p.d))}</span></button>`; }).join('')}</div><p class="tip">${esc(tr(s.netTip))}</p></div><div class="phone">${L.map((p, i) => `<img src="${esc(url(p.img))}" alt="${esc(tr(p.d))}" data-i="${i}" loading="lazy">`).join('')}</div></div></div></section>` : ''; }
+function net() {
+  const s = $('#net'), B = $$('.netl button', s), I = $$('.phone img', s), n = B.length; let cur = -1; const set = i => { if (i === cur) return; cur = i; B.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); I.forEach((m, j) => { m.style.transform = `translateY(${(j - i) * 101}%)`; m.setAttribute('aria-hidden', j !== i); }); };
+  set(0); onS((y, h) => set(Math.min(n - 1, Math.floor(through(s, h) * n)))); B.forEach((b, i) => b.onclick = () => { const r = s.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (i + .5) / n * (r.height - innerHeight), behavior: calm.matches ? 'auto' : 'smooth' }); });
+}
+function bars(A) {
+  const box = $('#bars'), L = A.filter(a => a.weight?.load); let key = 'load';
+  const draw = anim => { const v = a => a.weight[key] || 0, S = [...L].sort((a, b) => v(b) - v(a)), top = S.map(v), max = key === 'load' ? 5 : top[0] > top[1] * 4 ? top[1] * 1.12 : top[0]; box.innerHTML = S.map(a => { const x = v(a), cut = x > max; return `<a class="wb ${cut ? 'cut' : ''}" href="${href(a.id)}" data-nav="${esc(a.id)}" style="--a:${hex(a.color)};view-transition-name:w-${esc(a.id)}"><b>${esc(full(a))}</b><i><u style="width:${anim ? 0 : cl(x / max) * 100}%"></u></i><span>${key === 'load' ? u().W[x] : x ? (cut ? u().upto : '') + fmtMB(x) : u().nw}</span></a>`; }).join(''); if (anim) seen($$('.wb', box), e => { const a = L.find(q => href(q.id) === e.getAttribute('href')); $('u', e).style.width = cl(v(a) / max) * 100 + '%'; }, .4); };
+  draw(!calm.matches); $$('[data-w]').forEach(b => b.onclick = () => { key = b.dataset.w; $$('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === b)); document.startViewTransition && !calm.matches ? document.startViewTransition(() => draw(false)) : draw(false); });
+}
+// Cena presa ao scroll, com um passo de texto de cada vez
+function scene(a) {
+  const s = $('#scene'), f = scenes[a.demo], cv = $('canvas', s), c = cv.getContext('2d'), P = $$('.st', s), D = $$('.dots button', s), n = P.length; let k = 0, want = 0, on = false, raf = 0, last = -1;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); }; size(); const ro = new ResizeObserver(size); ro.observe(cv);
+  const loop = t => { raf = 0; if (!on) return; k += (want - k) * (calm.matches ? 1 : .14); const z = Math.min(cv.width / SW, cv.height / SH); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(z, 0, 0, z, (cv.width - SW * z) / 2, (cv.height - SH * z) / 2); c.globalAlpha = 1; try { f(c, k, calm.matches ? 7.3 : t / 1000, { pt: lang === 'pt', color: hex(a.color) }); } catch (e) { console.error(e); on = false; return; } raf = requestAnimationFrame(loop); };
+  onS((y, h) => { want = through(s, h) * n; const i = Math.min(n - 1, Math.floor(want)); if (i !== last) { last = i; P.forEach((p, j) => { p.classList.toggle('on', j === i); p.classList.toggle('past', j < i); }); D.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'step' : 'false')); } D.forEach((b, j) => b.style.setProperty('--k', cl(want - j))); });
+  D.forEach((b, i) => b.onclick = () => { const r = s.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (i + .72) / n * (r.height - innerHeight), behavior: calm.matches ? 'auto' : 'smooth' }); });
+  const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }); io.observe(s); cleanup.push(() => { on = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); });
+}
+const compare = x => `<div class="cmp" style="--p:50%"><img src="${esc(url(x.img2))}" alt="${esc(tr(x.cap2))}"><div class="top1"><img src="${esc(url(x.img))}" alt="${esc(tr(x.cap1))}"></div><em>${esc(tr(x.cap1))}</em><em>${esc(tr(x.cap2))}</em><i></i><input type="range" min="0" max="100" value="50" aria-label="${u().cmp}"></div>`;
+
 const shot = g => `<button class="shot" data-zoom="${esc(g.src)}" data-cap="${esc(tr(g.cap))}" aria-label="${u().zoom}: ${esc(tr(g.cap))}"><img src="${esc(url(g.src))}" alt="${esc(tr(g.cap))}" loading="lazy"></button>`;
 
 function page(a) {
-  const A = live(), nx = A[(A.indexOf(a) + 1) % A.length], r = rel(a), v = (r.version || a.version || '').replace(/^v/, ''), used = new Set(a.features.map(f => f.img).filter(Boolean)), more = a.gallery.filter(g => !used.has(g.src)), big = a.features.filter(f => f.img), small = a.features.filter(f => !f.img), P = Object.fromEntries(D.site.protocols.map(p => [p.id, p]));
+  const A = live(), nx = A[(A.indexOf(a) + 1) % A.length], r = rel(a), v = (r.version || a.version || '').replace(/^v/, ''), used = new Set(a.features.flatMap(f => [f.img, f.img2]).filter(Boolean)), more = a.gallery.filter(g => !used.has(g.src)), big = a.features.filter(f => f.img), small = a.features.filter(f => !f.img), P = Object.fromEntries(D.site.protocols.map(p => [p.id, p]));
   document.title = `${full(a)} | ${tr(a.category) || D.site.name}`;
   const date = r.date ? new Date(r.date).toLocaleDateString(lang === 'pt' ? 'pt-PT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   $('#view').innerHTML = `<section class="hero ${ink(a.color) === '#ffffff' ? 'onw' : ''}"><div class="wrap"><h1 aria-label="${esc(full(a))}"></h1>
    <div><p class="lead">${esc(tr(a.tagline))}</p><div class="acts">${a.status === 'soon' ? `<span class="btn dark">${u().soon}</span>` : dl(a) ? `<a class="btn dark" href="${esc(dl(a))}">${u().down}</a>` : ''}${a.repo ? `<a class="btn line" href="https://github.com/${esc(a.repo)}">${u().code}</a>` : ''}</div>
-   <div class="facts">${v ? `<span>${u().version} ${esc(v)}${a.status === 'beta' ? ', ' + u().beta : ''}${date ? ', ' + date : ''}</span>` : ''}<span>${esc(tr(a.reqs[0]))}</span></div></div><div class="screen"><canvas aria-hidden="true"></canvas></div></div></section>
+   <div class="facts">${a.weight?.load ? `<span>${u().weight}: ${u().W[a.weight.load].toLowerCase()}</span>` : ''}${v ? `<span>${u().version} ${esc(v)}${a.status === 'beta' ? ', ' + u().beta : ''}${date ? ', ' + date : ''}</span>` : ''}<span>${esc(tr(a.reqs[0]))}</span></div></div><div class="screen"><canvas aria-hidden="true"></canvas></div></div></section>
   ${a.uses.length ? `<section class="sec"><div class="wrap"><h2 class="vh">${u().uses}</h2><ul class="uses">${a.uses.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul></div></section>` : ''}
+  ${scenes[a.demo] && a.scene?.length ? `<section class="pin scene" id="scene" style="--n:${a.scene.length}"><div class="sticky"><div class="wrap sg"><div class="sts"><h2 class="vh">${u().how}</h2>${a.scene.map(x => `<div class="st"><h3>${esc(tr(x.t))}</h3><p>${esc(tr(x.d))}</p></div>`).join('')}<div class="dots">${a.scene.map(x => `<button aria-label="${esc(tr(x.t))}"></button>`).join('')}</div></div><canvas role="img" aria-label="${u().how}"></canvas></div></div></section>` : ''}
   ${demos[a.demo] ? `<section class="sec demowrap"><div class="wrap"><div class="demohead"><h2 class="sh" style="margin:0">${u().demo}</h2><p>${u().demoNote}</p></div><div class="demo" id="demo"></div></div></section>` : ''}
   ${tr(a.about) ? `<section class="sec" ${a.features.length ? 'style="padding-bottom:0"' : ''}><div class="wrap two"><h2>${u().about}</h2><div class="about">${tr(a.about).split('\n').map(p => `<p>${esc(p)}</p>`).join('')}</div></div></section>` : ''}
-  ${a.features.length ? `<section class="sec"><div class="wrap"><h2 class="sh">${u().feats}</h2>${big.map(f => `<div class="feat"><div><h3>${esc(tr(f.t))}</h3><p>${esc(tr(f.d))}</p></div><div class="reveal">${shot({ src: f.img, cap: f.t })}</div></div>`).join('')}<div class="minis">${small.map(f => `<div class="mini"><h3>${esc(tr(f.t))}</h3><p>${esc(tr(f.d))}</p></div>`).join('')}</div></div></section>` : ''}
+  ${a.features.length ? `<section class="sec"><div class="wrap"><h2 class="sh">${u().feats}</h2>${big.map(f => `<div class="feat"><div><h3>${esc(tr(f.t))}</h3><p>${esc(tr(f.d))}</p></div>${f.img2 ? `<div class="led">${compare(f)}</div>` : `<div class="led">${shot({ src: f.img, cap: f.t })}</div>`}</div>`).join('')}<div class="minis">${small.map(f => `<div class="mini"><h3>${esc(tr(f.t))}</h3><p>${esc(tr(f.d))}</p></div>`).join('')}</div></div></section>` : ''}
   ${more.length ? `<section class="sec" style="padding-top:0"><div class="wrap"><h2 class="sh">${u().shots}</h2><div class="strip" tabindex="0">${more.map(g => `<figure>${shot(g)}<figcaption>${esc(tr(g.cap))}</figcaption></figure>`).join('')}</div></div></section>` : ''}
+  ${a.net?.length ? `<section class="sec netsec"><div class="wrap"><h2 class="sh">${u().net}</h2><ul class="nets">${a.net.map(x => `<li><code data-type="${esc(x.addr)}">${esc(x.addr)}</code><p>${esc(tr(x.d))}</p></li>`).join('')}</ul></div></section>` : ''}
+  ${a.weight?.load ? weightHTML(a, A) : ''}
   <section class="sec spec"><div class="wrap"><div>${a.links.length ? `<h2>${u().links}</h2><ul class="links">${a.links.filter(l => P[l.id]).map(l => `<li><b>${esc(tr(P[l.id].name))}</b><span>${esc(tr(l.how))}</span></li>`).join('')}</ul>` : ''}${r.notes ? `<h2>${u().news} ${esc(v)}</h2><div class="news" tabindex="0">${esc(r.notes)}</div>` : ''}</div>
    <div>${a.reqs.length ? `<h2>${u().reqs}</h2><ul class="reqs">${a.reqs.map(x => `<li>${esc(tr(x))}</li>`).join('')}</ul>` : ''}${a.keys.length ? `<h2>${u().keys}</h2><ul class="kbd">${a.keys.map(k => `<li><span>${esc(tr(k.d))}</span><kbd>${esc(k.k)}</kbd></li>`).join('')}</ul>` : ''}</div></div></section>
   ${nx && nx !== a ? `<a class="next" href="${href(nx.id)}" data-nav="${esc(nx.id)}" style="--acc:${hex(nx.color)};--on:${ink(nx.color)}"><div class="wrap"><p>${u().next}</p><b>${esc(full(nx))}</b></div></a>` : ''}`;
   const w = new Wall($('.screen canvas'), { app: a, floor: false, curve: .3, fit: .79, power: 1.4 }); window.__wall = w; cleanup.push(() => w.destroy());
   const h = $('.hero h1');
-  // O nome ocupa sempre a largura toda: ajusta a largura da letra; se não couber legível, parte em duas linhas.
-  const fit = () => { const max = h.clientWidth - 2, name = full(a), size = Math.min(max * .215, 250, innerHeight * .3), wide = (sp, q) => { sp.style.fontStretch = q + '%'; return sp.getBoundingClientRect().width; };
-    h.style.fontSize = size + 'px'; h.innerHTML = `<span aria-hidden="true">${esc(name)}</span>`; let S = [h.firstChild]; const one = wide(S[0], 64);
-    if (one > max) { const w = (a.name2 || '').trim() ? [a.name.trim(), a.name2.trim()] : name.split(' '); if (w.length > 1 && one > max * 1.25) { h.innerHTML = w.map(x => `<span aria-hidden="true">${esc(x)}</span>`).join(''); S = $$('span', h); } const m = Math.max(...S.map(x => wide(x, 64))); if (m > max) h.style.fontSize = size * max / m + 'px'; }
-    return S.map(sp => { let lo = 64, hi = 150; if (wide(sp, 150) <= max) return 150; for (let i = 0; i < 9; i++) { const q = (lo + hi) / 2; wide(sp, q) > max ? hi = q : lo = q; } sp.style.fontStretch = lo + '%'; return lo; }); };
+  const fit = () => fitName(h, a, Math.min((h.clientWidth - 2) * .215, 250, innerHeight * .3));
   const Q = fit(); if (!calm.matches) $$('span', h).forEach((sp, i) => sp.animate([{ fontStretch: '50%', fontWeight: 300 }, { fontStretch: Q[i] + '%', fontWeight: 900 }], { duration: 1100, delay: 180 + i * 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
   let lw = h.clientWidth; const ro = new ResizeObserver(() => { if (h.clientWidth !== lw) { lw = h.clientWidth; fit(); } }); ro.observe(h); cleanup.push(() => ro.disconnect());
+  if ($('#scene')) scene(a);
+  if (!calm.matches) { const hero = $('.hero'), nm = $('.hero h1'); onS((y, h) => { if (y < h * 1.2) { const k = cl(y / h); w.zoom = 1 + k * .55; nm.style.transform = `translate3d(0,${k * 90}px,0)`; } });
+    $$('.uses li').forEach(li => { li.innerHTML = li.textContent.split(' ').map(q => `<span>${esc(q)}</span>`).join(' '); const S = $$('span', li); onS((y, h) => { const k = enter(li, h, .92, .42); S.forEach((q, i) => q.style.opacity = (.14 + .86 * cl(k * (S.length + 4) - i, 0, 4) / 4).toFixed(2)); }); });
+    const nx2 = $('.next b'); if (nx2) onS((y, h) => { nx2.style.fontStretch = 54 + enter(nx2, h, 1, .45) * 30 + '%'; });
+    seen($$('[data-type]'), el => { const t = el.dataset.type; let i = 0; const f = () => { el.textContent = t.slice(0, ++i) + (i < t.length ? '▮' : ''); if (i < t.length && el.isConnected) setTimeout(f, 26); }; f(); }, .6); }
+  seen($$('.wr'), r => { $('u', r).style.width = $('u', r).dataset.w + '%'; const b = $('b', r); count(b, +b.dataset.c, b.dataset.pre); }, .5); seen($$('.lvl'), l => l.classList.add('on'), .5);
+  $$('.cmp').forEach(c => { const r = $('input', c), set = v => c.style.setProperty('--p', v + '%'); r.oninput = () => { c.dataset.t = 1; set(r.value); }; if (!calm.matches) seen([c], () => { const t0 = performance.now() + 900, f = () => { if (c.dataset.t || !c.isConnected) return; const k = (performance.now() - t0) / 2600; if (k > 1) return; if (k > 0) { const v = 50 + Math.sin(k * 6.283) * 36; r.value = v; set(v); } requestAnimationFrame(f); }; f(); }, .5); });
   if (demos[a.demo]) { try { const end = demos[a.demo]($('#demo'), { pt: lang === 'pt', app: a, color: hex(a.color), esc }); if (end) cleanup.push(end); } catch (e) { console.error(e); $('.demowrap').remove(); } }
 }
 
+function weightHTML(a, A) { const w = a.weight, R = [['setup', u().wd], ['disk', u().wk], ['ram', u().wr]].filter(([k]) => w[k]), L = A.filter(x => x.weight?.load);
+  return `<section class="sec wsec"><div class="wrap"><div class="wg"><div><h2 class="sh">${u().weight}</h2><div class="lvl" data-l="${w.load}">${[5, 4, 3, 2, 1].map(i => `<i class="${i <= w.load ? 'f' : ''}" style="--d:${i}"></i>`).join('')}<b>${u().W[w.load]}</b></div></div><div><p class="wnote">${esc(tr(w.note))}</p>${R.map(([k, n]) => { const o = L.map(x => x.weight[k] || 0).filter(Boolean).sort((x, y) => y - x), m = o[0] > o[1] * 4 ? o[1] * 1.12 : o[0]; return `<div class="wr"><span>${n}</span><i>${L.filter(x => x !== a && x.weight[k]).map(x => `<s style="left:${cl(x.weight[k] / m) * 100}%" title="${esc(full(x))}"></s>`).join('')}<u data-w="${cl(w[k] / m) * 100}"></u></i><b data-c="${w[k]}" data-pre="${w[k] > m ? u().upto : ''}"></b></div>`; }).join('')}${R.length ? `<p class="tip">${u().marks}</p>` : ''}</div></div></div></section>`; }
 function missing() { $('#view').innerHTML = `<section class="empty wrap"><h1>${u().nf}</h1><p>${u().nft}</p><a class="btn" href="${href('')}" data-nav="">${u().home}</a></section>`; document.title = D.site.name; }
 
 /* ───────── rotas e transição ───────── */
 const where = () => { if (PV && window.__pid !== undefined) return window.__pid; if (HASH) { const m = location.hash.match(/^#app-([a-z0-9-]+)$/); return m ? m[1] : ''; } const m = location.pathname.match(/^\/app\/([a-z0-9-]+)\/?$/); return m ? m[1] : location.pathname === '/' || location.pathname === '/index.html' ? '' : '?'; };
 function render(id = where()) {
-  cleanup.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); const a = live().find(x => x.id === id);
+  SC = []; cleanup.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); const a = live().find(x => x.id === id);
   const root = document.documentElement.style; root.setProperty('--acc', a ? hex(a.color) : '#ff8a1f'); root.setProperty('--on', a ? ink(a.color) : '#101113');
   chrome(); id === '' ? home() : a ? page(a) : missing(); $('#top').classList.toggle('onacc', !!a); head();
-  $$('.reveal').forEach(x => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { x.classList.add('open'); o.disconnect(); } }, { threshold: 0 }); o.observe(x.parentNode); cleanup.push(() => o.disconnect()); });
+shots(); ask();
 }
 // A LED wall avança para ti: os painéis acendem a partir do clique, trocam a página e apagam-se.
 async function take(app, at, swap) {
@@ -152,7 +218,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('popstate', e => { if (HASH && !/^#?(app-|inicio|$)/.test(location.hash)) return; pos.set(key, scrollY); key = e.state?.k || 0; const id = where(), y = pos.get(key) || 0; busy = false; take(live().find(a => a.id === id) || KIT(), [innerWidth / 2, innerHeight / 2], () => { render(id); scrollTo(0, y); }); });
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-let ly = 0; const head = () => { const y = scrollY, t = $('#top'); t.classList.toggle('solid', y > 60); t.classList.toggle('hide', y > 400 && y > ly + 2); ly = y; }; addEventListener('scroll', head, { passive: true });
+let ly = 0; const head = () => { const y = scrollY, t = $('#top'); t.classList.toggle('solid', y > 60); if (Math.abs(y - ly) > 2) { t.classList.toggle('hide', y > 400 && y > ly); ly = y; } const b = $('.strip-led b'); if (b) b.style.transform = `scaleX(${cl(y / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`; }; addEventListener('scroll', head, { passive: true });
 
 function zoom(el) {
   const all = $$('[data-zoom]'); let i = all.indexOf(el); const dlg = document.createElement('dialog'); dlg.className = 'box'; document.body.append(dlg);

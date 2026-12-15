@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>PDFSHOW Remote</title>
+<style>
+ body{margin:0;background:#111;color:#eee;font-family:Segoe UI,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+ header{padding:12px 16px;background:#1b1b1b;border-bottom:1px solid #333}
+ #file{font-size:15px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #page{font-size:40px;font-weight:700}
+ #timer{font-size:22px;font-variant-numeric:tabular-nums}
+ .warn{color:#ffb020}.over{color:#ff4040}
+ main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+ button{border:0;border-radius:10px;font-size:20px;font-weight:600;color:#fff;background:#2a2a2a}
+ button:active{filter:brightness(1.4)}
+ #next{grid-column:2;grid-row:1/3;background:#1f6f3f;font-size:34px}
+ #prev{grid-column:1;grid-row:1/3;font-size:34px}
+ .on{background:#b02020!important}
+</style></head><body>
+<header><div id="file">—</div><div id="page">– / –</div><div id="timer"></div></header>
+<main>
+ <button id="prev" onclick="c('prev')">◀ PREV</button>
+ <button id="next" onclick="c('next')">NEXT ▶</button>
+ <button id="black" onclick="c('black')">BLACK</button>
+ <button id="logo" onclick="c('logo')">LOGO</button>
+ <button onclick="c('file/prev')">⏮ PREV FILE</button>
+ <button onclick="c('file/next')">NEXT FILE ⏭</button>
+</main>
+<script>
+function fmt(s){const n=s<0;s=Math.abs(Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (n?'-':'')+(h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+function show(s){
+ document.getElementById('file').textContent=s.file||'—';
+ document.getElementById('page').textContent=s.pages?(s.page+' / '+s.pages):'– / –';
+ const t=document.getElementById('timer');
+ t.textContent='⏱ '+fmt(s.elapsedSeconds)+(s.remainingSeconds!=null?'   ⌛ '+fmt(s.remainingSeconds):'');
+ t.className=s.remainingSeconds==null?'':(s.remainingSeconds<0?'over':(s.warning?'warn':''));
+ document.getElementById('black').classList.toggle('on',s.black);
+ document.getElementById('logo').classList.toggle('on',s.logo);
+}
+async function c(p){try{show(await (await fetch('/api/'+p,{method:'POST'})).json())}catch(e){}}
+async function poll(){try{show(await (await fetch('/api/state')).json())}catch(e){} setTimeout(poll,1000)}
+poll();
+</script></body></html>

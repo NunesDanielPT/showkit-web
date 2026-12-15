@@ -1,0 +1,84 @@
+audio v1.2.1 [('AUDIOPLAYER', 'C:\\Program Files\\AUDIOPLAYER\\')]
+audio aberto {'ram_mb': 195, 'cpu_pct_of_one_core': 1, 'procs': 1} cores 4
+shot audio-main (1384, 892)
+shot audio-main2 (1384, 892)
+audio a tocar {'ram_mb': 202, 'cpu_pct_of_one_core': 0, 'procs': 1} cores 4
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+!!! audio
+Traceback (most recent call last):
+  File "D:\a\showkit-web\showkit-web\shots.py", line 90, in safe
+    try: f()
+         ^^^
+  File "D:\a\showkit-web\showkit-web\shots.py", line 110, in a_audio
+    time.sleep(4); wins(); j=win('.*— JAM.*'); front(j,60,20,1500,930); time.sleep(1)
+                             ^^^^^^^^^^^^^^^^
+  File "D:\a\showkit-web\showkit-web\shots.py", line 59, in win
+    w=Desktop(backend='uia').window(title_re=rx,found_index=0,**k); w.wait('visible',timeout=t); return w
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pywinauto\application.py", line 529, in wait
+    wait_until(timeout, retry_interval,
+  File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\pywinauto\timings.py", line 375, in wait_until
+    raise err
+pywinauto.timings.TimeoutError: timed out
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+shot debug-audio (1920, 1080)
+vh v0.17.1 [('VIDEOHOST PLAYER', 'C:\\Users\\runneradmin\\AppData\\Local\\Programs\\VIDEOHOST PLAYER\\')]
+   janela: VIDEOHOST - DSM palco (L72, T49, R1368, B808)
+   janela: VIDEOHOST - Programa (L72, T49, R1368, B808)
+   janela: VIDEOHOST PLAYER - Encontro 2026 * - VIDEOHOST PLAYER (L232, T35, R1688, B974)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+vh aberto com motor {'ram_mb': 210, 'cpu_pct_of_one_core': 376, 'procs': 3} cores 4
+   janela: VIDEOHOST - DSM palco (L72, T49, R1368, B808)
+   janela: VIDEOHOST - Programa (L72, T49, R1368, B808)
+   janela: VIDEOHOST PLAYER - Encontro 2026 * - VIDEOHOST PLAYER (L232, T35, R1688, B974)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+vh 1080p a tocar em 2 saídas {'ram_mb': 314, 'cpu_pct_of_one_core': 379, 'procs': 3} cores 4
+shot vh-main (1424, 892)
+saídas [('VIDEOHOST - DSM palco', <RECT L72, T49, R1368, B808>, 'VTHOST_Output'), ('VIDEOHOST - Programa', <RECT L72, T49, R1368, B808>, 'VTHOST_Output'), ('AUDIOPLAYER — JAM', <RECT L310, T86, R1610, B946>, 'HwndWrapper[AudioPlayer;;b6cbdf75-308d-4d28-bb5f-7a07860dd2d8]')]
+shot debug-vh (1920, 1080)
+ps v0.10.0 [('PLAYERSLICE version 0.10.0', 'C:\\Program Files\\PLAYERSLICE\\')]
+   janela: PLAYERSLICE (L-8, T-8, R1928, B1040)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+ps aberto {'ram_mb': 262, 'cpu_pct_of_one_core': 317, 'procs': 1} cores 4
+shot ps-main (1584, 942)
+ps 4 layers a tocar {'ram_mb': 838, 'cpu_pct_of_one_core': 363, 'procs': 1} cores 4
+   janela: PLAYERSLICE (L182, T130, R1782, B1080)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+shot ps-slices (1920, 1080)
+shot debug-ps (1920, 1080)
+sc v1.0.13 [('SHOWCALLER', 'C:\\Program Files\\SHOWCALLER\\')]
+   janela: SHOWCALLER — Evento.showcaller (L-8, T-8, R1928, B1040)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+sc aberto {'ram_mb': 160, 'cpu_pct_of_one_core': 0, 'procs': 1} cores 4
+shot sc-main (1484, 892)
+shot debug-sc (1920, 1080)
+pdf v0.1.0 [('PDFSHOW version 0.1.0', 'C:\\Program Files\\PDFSHOW\\')]
+   janela: PDFSHOW — Presenter (L-8, T-8, R1928, B1040)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+pdf aberto {'ram_mb': 226, 'cpu_pct_of_one_core': 0, 'procs': 1} cores 4
+shot pdf-main (1484, 892)
+shot debug-pdf (1920, 1080)
+ip v1.0.3 [('IPscout', 'C:\\Program Files\\IPscout\\')]
+   janela: IPscout (L280, T96, R1640, B936)
+   janela: AUDIOPLAYER — JAM (L310, T86, R1610, B946)
+   janela: AUDIOPLAYER — Evento • (L260, T66, R1660, B966)
+   janela: System Properties (L589, T449, R1009, B641)
+ip aberto {'ram_mb': 257, 'cpu_pct_of_one_core': 6, 'procs': 1} cores 4
+shot ip-main (1344, 832)
+shot debug-ip (1920, 1080)

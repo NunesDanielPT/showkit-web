@@ -1,0 +1,95 @@
+{
+ "audio": {
+  "version": "v1.2.1",
+  "setup": 51674537,
+  "disk": 173882398,
+  "dir": "C:\\Program Files\\AUDIOPLAYER\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 195,
+    "cpu_pct_of_one_core": 1,
+    "procs": 1
+   },
+   "a tocar": {
+    "ram_mb": 202,
+    "cpu_pct_of_one_core": 0,
+    "procs": 1
+   }
+  }
+ },
+ "vh": {
+  "version": "v0.17.1",
+  "setup": 53716463,
+  "disk": 189016008,
+  "dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\VIDEOHOST PLAYER\\",
+  "use": {
+   "aberto com motor": {
+    "ram_mb": 210,
+    "cpu_pct_of_one_core": 376,
+    "procs": 3
+   },
+   "1080p a tocar em 2 saídas": {
+    "ram_mb": 314,
+    "cpu_pct_of_one_core": 379,
+    "procs": 3
+   }
+  }
+ },
+ "ps": {
+  "version": "v0.10.0",
+  "setup": 52446296,
+  "disk": 168426990,
+  "dir": "C:\\Program Files\\PLAYERSLICE\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 262,
+    "cpu_pct_of_one_core": 317,
+    "procs": 1
+   },
+   "4 layers a tocar": {
+    "ram_mb": 838,
+    "cpu_pct_of_one_core": 363,
+    "procs": 1
+   }
+  }
+ },
+ "sc": {
+  "version": "v1.0.13",
+  "setup": 66999342,
+  "disk": 227614419,
+  "dir": "C:\\Program Files\\SHOWCALLER\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 160,
+    "cpu_pct_of_one_core": 0,
+    "procs": 1
+   }
+  }
+ },
+ "pdf": {
+  "version": "v0.1.0",
+  "setup": 54861737,
+  "disk": 197991829,
+  "dir": "C:\\Program Files\\PDFSHOW\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 226,
+    "cpu_pct_of_one_core": 0,
+    "procs": 1
+   }
+  }
+ },
+ "ip": {
+  "version": "v1.0.3",
+  "setup": 54246734,
+  "disk": 176002339,
+  "dir": "C:\\Program Files\\IPscout\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 257,
+    "cpu_pct_of_one_core": 6,
+    "procs": 1
+   }
+  }
+ }
+}

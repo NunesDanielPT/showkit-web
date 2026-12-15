@@ -1,0 +1,20 @@
+{
+ "audio": {
+  "version": "v1.2.1",
+  "setup": 51674537,
+  "disk": 173882398,
+  "dir": "C:\\Program Files\\AUDIOPLAYER\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 189,
+    "cpu_pct_of_one_core": 0,
+    "procs": 1
+   },
+   "a tocar": {
+    "ram_mb": 204,
+    "cpu_pct_of_one_core": 0,
+    "procs": 1
+   }
+  }
+ }
+}

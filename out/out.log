@@ -1,0 +1,20 @@
+audio v1.2.1 [('AUDIOPLAYER', 'C:\\Program Files\\AUDIOPLAYER\\')]
+audio aberto {'ram_mb': 189, 'cpu_pct_of_one_core': 0, 'procs': 1} cores 4
+shot audio-main (1584, 932)
+shot audio-main2 (1684, 952)
+audio a tocar {'ram_mb': 204, 'cpu_pct_of_one_core': 0, 'procs': 1} cores 4
+place 196704
+   janela: AUDIOPLAYER — JAM (L40, T20, R1600, B980)
+   janela: AUDIOPLAYER — Evento • (L0, T0, R1600, B940)
+grab jam-0 (47, 20, 1593, 973)
+grab jam-1 (47, 20, 1593, 973)
+grab jam-2 (47, 20, 1593, 973)
+grab jam-3 (47, 20, 1593, 973)
+grab jam-4 (47, 20, 1593, 973)
+grab jam-5 (47, 20, 1593, 973)
+grab jam-6 (47, 20, 1593, 973)
+grab jam-7 (47, 20, 1593, 973)
+grab jam-8 (47, 20, 1593, 973)
+web web-audio
+shot debug-audio (1920, 1080)
+fim

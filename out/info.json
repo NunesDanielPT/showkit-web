@@ -1,0 +1,20 @@
+{
+ "vh": {
+  "version": "v0.17.1",
+  "setup": 53716463,
+  "disk": 189016008,
+  "dir": "C:\\Users\\runneradmin\\AppData\\Local\\Programs\\VIDEOHOST PLAYER\\",
+  "use": {
+   "aberto com motor": {
+    "ram_mb": 211,
+    "cpu_pct_of_one_core": 372,
+    "procs": 3
+   },
+   "1080p a tocar em 2 saídas": {
+    "ram_mb": 317,
+    "cpu_pct_of_one_core": 379,
+    "procs": 3
+   }
+  }
+ }
+}

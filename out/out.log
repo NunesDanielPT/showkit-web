@@ -1,0 +1,27 @@
+vh v0.17.1 [('VIDEOHOST PLAYER', 'C:\\Users\\runneradmin\\AppData\\Local\\Programs\\VIDEOHOST PLAYER\\')]
+   janela: VIDEOHOST - DSM palco (L72, T49, R1368, B808)
+   janela: VIDEOHOST - Programa (L72, T49, R1368, B808)
+   janela: VIDEOHOST PLAYER - Encontro 2026 * - VIDEOHOST PLAYER (L232, T35, R1688, B974)
+   janela: System Properties (L589, T449, R1009, B641)
+vh aberto com motor {'ram_mb': 211, 'cpu_pct_of_one_core': 372, 'procs': 3} cores 4
+   janela: VIDEOHOST PLAYER - Encontro 2026 * - VIDEOHOST PLAYER (L0, T0, R1600, B940)
+   janela: VIDEOHOST - DSM palco (L72, T49, R1368, B808)
+   janela: VIDEOHOST - Programa (L72, T49, R1368, B808)
+   janela: System Properties (L589, T449, R1009, B641)
+vh 1080p a tocar em 2 saídas {'ram_mb': 317, 'cpu_pct_of_one_core': 379, 'procs': 3} cores 4
+place 327940
+grab vh-main (7, 0, 1793, 993)
+web web-vh
+grab vh-main2 (7, 0, 1793, 993)
+place 197052
+grab vh-o0 (38, 61, 1318, 781)
+place 393630
+grab vh-o1 (38, 61, 1318, 781)
+place 327940
+grab vh-main3 (7, 0, 1793, 993)
+place 197052
+grab vh-p0 (38, 61, 1318, 781)
+place 393630
+grab vh-p1 (38, 61, 1318, 781)
+shot debug-vh (1920, 1080)
+fim

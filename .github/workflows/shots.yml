@@ -1,0 +1,28 @@
+name: shots
+on: { push: { branches: [shots] } }
+permissions: { contents: write }
+jobs:
+  shots:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pillow pywinauto psutil numpy imageio-ffmpeg reportlab requests
+      - name: Virtual sound card
+        continue-on-error: true
+        uses: LABSN/sound-ci-helpers@v1
+      - name: Resolution
+        shell: powershell
+        continue-on-error: true
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
+      - run: python shots.py
+        timeout-minutes: 35
+        env: { PYTHONUTF8: '1', ONLY: '' }
+      - name: Save
+        if: always()
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b out; git add -f out; git commit -qm "Screens" ; git push -f origin HEAD:shots-out

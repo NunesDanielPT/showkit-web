@@ -1,0 +1,15 @@
+{
+ "pdf": {
+  "version": "v0.1.0",
+  "setup": 54861737,
+  "disk": 197991829,
+  "dir": "C:\\Program Files\\PDFSHOW\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 227,
+    "cpu_pct_of_one_core": 2,
+    "procs": 1
+   }
+  }
+ }
+}

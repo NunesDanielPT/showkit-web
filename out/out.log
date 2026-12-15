@@ -1,0 +1,8 @@
+pdf v0.1.0 [('PDFSHOW version 0.1.0', 'C:\\Program Files\\PDFSHOW\\')]
+   janela: PDFSHOW — Presenter (L-8, T-8, R1928, B1040)
+   janela: System Properties (L589, T449, R1009, B641)
+pdf aberto {'ram_mb': 227, 'cpu_pct_of_one_core': 2, 'procs': 1} cores 4
+shot pdf-main (1584, 912)
+web web-pdf
+shot debug-pdf (1920, 1080)
+fim

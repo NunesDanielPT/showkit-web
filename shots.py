@@ -62,6 +62,25 @@ def front(w,x=0,y=0,cx=1600,cy=940):
     try: w.set_focus()
     except Exception as e: log('focus',e)
     time.sleep(1)
+U=ctypes.windll.user32
+def w32(sub,t=25):
+    e=time.time()+t
+    while time.time()<e:
+        for q in Desktop(backend='win32').windows():
+            if q.is_visible() and sub in q.window_text(): return q.handle
+        time.sleep(.5)
+    raise TimeoutError(sub)
+def place(h,x,y,cx=0,cy=0,top=True): U.ShowWindow(h,9); U.SetWindowPos(h,-1 if top else -2,x,y,cx,cy,0x40|(0 if cx else 1)); U.SetForegroundWindow(h); time.sleep(.8)
+def grab(h,n,client=False):
+    from ctypes import wintypes as T
+    r=T.RECT()
+    if client:
+        U.GetClientRect(h,ctypes.byref(r)); p=T.POINT(0,0); U.ClientToScreen(h,ctypes.byref(p)); b=(p.x,p.y,p.x+r.right,p.y+r.bottom)
+    else: ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),16); b=(max(0,r.left),max(0,r.top),r.right,r.bottom)
+    ImageGrab.grab(b).save(f'{OUT}/{n}.png'); log('grab',n,b)
+def web(url,n,cx=390,cy=844):
+    e=next((p for p in (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Google\Chrome\Application\chrome.exe') if os.path.exists(p)),None)
+    subprocess.run([r'C:\Program Files\Google\Chrome\Application\chrome.exe' if os.path.exists(r'C:\Program Files\Google\Chrome\Application\chrome.exe') else e,'--headless=new','--hide-scrollbars','--lang=pt-PT','--force-device-scale-factor=2',f'--user-data-dir={W}\\ch',f'--window-size={cx},{cy}','--virtual-time-budget=3500',f'--screenshot={OUT}\\{n}.png',url],timeout=60); log('web',n,os.path.exists(f'{OUT}/{n}.png'))
 def wins():
     for w in Desktop(backend='win32').windows():
         if w.is_visible() and w.window_text(): log('   janela:',w.window_text()[:80],w.rectangle())
@@ -107,12 +126,10 @@ def a_audio():
     front(w); mouse.click(coords=(900,14))
     try: w.child_window(title_re='.*JAM.*',control_type='Button',found_index=0).click_input()
     except Exception as e: log('jam',e); mouse.click(coords=(w.rectangle().right-330,w.rectangle().top+52))
-    time.sleep(4); wins(); j=win('.*— JAM.*'); front(j,60,20,1500,930); time.sleep(1)
-    keyboard.send_keys('{TAB}'); time.sleep(1); shot('audio-jam-a',j); keyboard.send_keys('6'); keyboard.send_keys('q'); time.sleep(.2); keyboard.send_keys('w'); time.sleep(2.5); shot('audio-jam-op',j); keyboard.send_keys('5'); keyboard.send_keys('r'); time.sleep(2); shot('audio-jam-op2',j)
-    keyboard.send_keys('{ESC}'); keyboard.send_keys('{TAB}'); time.sleep(2); shot('audio-jam-ed0',j)
-    try: j.child_window(title_re='Entrada do p.*',found_index=0).click_input()
-    except Exception as e: log(e)
-    time.sleep(3); shot('audio-jam-edit',j); killall(L)
+    time.sleep(4); j=w32('— JAM'); place(j,40,20,1560,960); wins()
+    grab(j,'jam-0'); mouse.click(coords=(40+780,20+12)); keyboard.send_keys('{TAB}'); time.sleep(1.5); grab(j,'jam-1')
+    keyboard.send_keys('q'); time.sleep(.3); keyboard.send_keys('e'); time.sleep(2.2); grab(j,'jam-2'); keyboard.send_keys('w'); time.sleep(.2); keyboard.send_keys('2'); time.sleep(1.5); grab(j,'jam-3'); keyboard.send_keys('{ESC}'); time.sleep(1); keyboard.send_keys('{TAB}'); time.sleep(1.5); grab(j,'jam-4')
+    mouse.click(coords=(40+150,20+175)); time.sleep(3); grab(j,'jam-5'); mouse.click(coords=(40+430,20+560)); time.sleep(2); grab(j,'jam-6'); web('http://127.0.0.1:9101/api/status','web-audio'); killall(L)
     o=json.load(open(W+r'\Evento.audioplayer',encoding='utf-8')); o['Playlists'][0]['Stacks']=[]
     for t in o['Playlists'][0]['Tracks']: t['StackId']=None
     jw(W+r'\Simples.audioplayer',o); subprocess.Popen([exe(L,'AudioPlayer.exe'),W+r'\Simples.audioplayer']); time.sleep(16); w=win('.*AUDIOPLAYER.*'); front(w,0,0,1600,920)
@@ -129,14 +146,17 @@ def a_vh():
     for k,v in {'language':'pt_PT','lastProject':'C:/Show/Evento.vthost','general/autoStartMigrated013':'true','general/autoStartEngine':'true','general/confirmQuit':'false','general/openLastProject':'true','engine/lockCursor':'false'}.items(): reg(k,v)
     subprocess.Popen([exe(L,'vthost-studio.exe')],cwd=L); time.sleep(22); wins(); w=win('VIDEOHOST PLAYER.*')
     use(L,'vh','aberto com motor'); front(w); mouse.click(coords=(700,8)); keyboard.send_keys('{SPACE}'); time.sleep(12); wins(); use(L,'vh','1080p a tocar em 2 saídas')
-    front(w); time.sleep(1); shot('vh-main',w)
-    D=[x for x in Desktop(backend='win32').windows() if x.is_visible() and x.handle!=w.handle and x.rectangle().width() in range(1200,1340)]
-    log('saídas',[(x.window_text(),x.rectangle(),x.class_name()) for x in D])
-    for i,x in enumerate(D):
-        ctypes.windll.user32.SetWindowPos(x.handle,-1,40,40,0,0,0x41); time.sleep(1.2); r=x.client_rect(); p=x.client_to_screen((0,0)); ImageGrab.grab((p[0],p[1],p[0]+r.width(),p[1]+r.height())).save(f'{OUT}/vh-out{i}.png'); ctypes.windll.user32.SetWindowPos(x.handle,-2,40,40,0,0,0x41)
-    front(w); time.sleep(25); 
-    for i,x in enumerate(D):
-        ctypes.windll.user32.SetWindowPos(x.handle,-1,40,40,0,0,0x41); time.sleep(1.2); r=x.client_rect(); p=x.client_to_screen((0,0)); ImageGrab.grab((p[0],p[1],p[0]+r.width(),p[1]+r.height())).save(f'{OUT}/vh-outB{i}.png'); ctypes.windll.user32.SetWindowPos(x.handle,-2,40,40,0,0,0x41)
+    D={n:w32(n) for n in ('DSM palco','VIDEOHOST - Programa')}; M=w32('VIDEOHOST PLAYER')
+    for h in D.values(): U.SetWindowPos(h,-2,2500,40,0,0,0x41)
+    place(M,0,0,1800,1000); time.sleep(2); grab(M,'vh-main'); web('http://127.0.0.1:8088/','web-vh'); time.sleep(8); grab(M,'vh-main2')
+    for n,(k,h) in enumerate(D.items()):
+        for o in D.values(): U.SetWindowPos(o,-2,2500,40,0,0,0x41)
+        place(h,30,30); time.sleep(1); grab(h,f'vh-o{n}',True)
+    for h in D.values(): U.SetWindowPos(h,-2,2500,40,0,0,0x41)
+    place(M,0,0,1800,1000); keyboard.send_keys('^{RIGHT}'); time.sleep(6); grab(M,'vh-main3')
+    for n,(k,h) in enumerate(D.items()):
+        for o in D.values(): U.SetWindowPos(o,-2,2500,40,0,0,0x41)
+        place(h,30,30); time.sleep(.6); grab(h,f'vh-p{n}',True)
     for n in ('vthost-engine.exe','vthost-watchdog.exe'): subprocess.run(['taskkill','/f','/im',n],capture_output=True)
     killall(L)
 def a_ps():
@@ -152,7 +172,7 @@ def a_ps():
     sl=lambda i,n,inp,o,**k:{'id':i,'name':n,'enabled':True,'sourceLayer':0,'input':inp,'out':o,'rotation':0.0,**k}
     jw(W+r'\Palco.psproj',{'app':'PLAYERSLICE','format':1,'nextId':900,'composition':{'name':'Palco principal','width':7680,'height':2160,'fps':50,'bpm':124.0,'columns':[{'name':x} for x in ['Abertura','Orador 1','Vídeo','Prémios','Intervalo','Fecho']],'layers':lay,'activeStack':0,'stacks':[{'name':'Gala','active':True}],'cues':[{'number':'1','name':'Abertura','stack':0,'column':0},{'number':'2','name':'Orador 1','stack':0,'column':1}]},
      'screens':[{'id':50,'name':'LED CENTRO','device':4,'width':1920,'height':1080,'slices':[sl(60,'CENTRO',[1400,200,4880,1400],[960,330,1840,520]),sl(61,'RODAPÉ',[1400,1720,4880,340],[960,800,1840,130])]},{'id':51,'name':'LATERAIS','device':4,'width':1920,'height':1080,'slices':[sl(62,'LATERAL E',[60,140,1000,1880],[470,540,520,960]),sl(63,'LATERAL D',[6620,140,1000,1880],[1450,540,520,960],rotation=4.0)]}]})
-    subprocess.Popen([exe(L,'PLAYERSLICE.exe'),W+r'\Palco.psproj'],cwd=L); time.sleep(12); wins(); w=win('.*PLAYERSLICE.*'); front(w,0,0,1900,1030); time.sleep(3); use(L,'ps','aberto'); keyboard.send_keys('{F1}'); time.sleep(6); shot('ps-main',w); use(L,'ps','4 layers a tocar'); keyboard.send_keys('^e'); time.sleep(4); wins(); shot('ps-slices'); killall(L)
+    subprocess.Popen([exe(L,'PLAYERSLICE.exe'),W+r'\Palco.psproj'],cwd=L); time.sleep(12); wins(); w=win('.*PLAYERSLICE.*'); front(w,0,0,1900,1030); time.sleep(3); use(L,'ps','aberto'); keyboard.send_keys('{F1}'); time.sleep(6); shot('ps-main',w); use(L,'ps','4 layers a tocar'); keyboard.send_keys('^e'); time.sleep(4); wins(); shot('ps-slices'); web('http://127.0.0.1:8090/','web-ps'); killall(L)
 def a_sc():
     L=install('sc'); jw(AD+r'\SHOWCALLER\settings.json',{'Language':'pt','CheckUpdatesOnStartup':False,'OutputsOn':False,'ShowScriptPanel':True})
     t0=datetime.datetime.now()-datetime.timedelta(hours=9,minutes=29,seconds=20)
@@ -161,7 +181,7 @@ def a_sc():
     D=[('cam','Câmaras','#4FA3FF'),('som','Som','#2ECC71'),('vid','Vídeo','#FF8A1F'),('luz','Luz','#FFD84A'),('pal','Palco','#A066FF')]
     C=[('1','Abertura de portas','','09:00:00','00:30:00',['Plano geral','Música de sala','Loop do evento','Sala a 60%','']),('2','Abertura de sessão','Helena Duarte','09:30:00','00:05:00',['Planos fechados ao púlpito','2 lapelas + púlpito','PowerPoint em PiP','Frontal a 80%','Retirar mesa']),('3','Vídeo institucional','','09:35:00','00:02:10',['Plano geral','Som do vídeo','Abertura_4K em full','Blackout','Entrada da mesa redonda']),('4','Mesa redonda','4 oradores','09:37:00','00:25:00',['Alternar 2 e 3','4 headsets','Oráculos','Palco quente','']),('5','Perguntas do público','','10:02:00','00:10:00',['Câmara 4 à plateia','2 micros de mão','Logótipo','Sala a 40%','Micros na plateia']),('6','Intervalo','','10:12:00','00:20:00',['Plano geral','Música','Loop','Sala a 100%','Montar prémios']),('7','Entrega de prémios','Apresentadora','10:32:00','00:15:00',['Steady em palco','Separadores','Nomes dos vencedores','Seguidor','Troféus à direita']),('8','Encerramento','','10:47:00','00:08:00',['Planos largos','Música final','Agradecimentos','Sala a 100%',''])]
     jw(W+r'\Evento.showcaller',{'format':'showcaller','version':1,'name':'Encontro Nacional de Eventos','venue':'Auditório','departments':[{'id':a,'name':b,'color':c} for a,b,c in D],'cues':[{'id':'q'+n,'number':n,'title':t,'speaker':s,'plannedStart':rel(p),'duration':d,'script':'Muito bom dia a todos e sejam bem-vindos.\n\nÉ com enorme gosto que abrimos mais uma edição deste encontro.' if n=='2' else '','values':{D[i][0]:v[i] for i in range(5) if v[i]}} for n,t,s,p,d,v in C]})
-    subprocess.Popen([exe(L,'SHOWCALLER.exe') or exe(L,'ShowCaller.exe'),W+r'\Evento.showcaller']); time.sleep(10); wins(); w=win('.*SHOWCALLER.*'); front(w,0,0,1700,940); time.sleep(1); use(L,'sc','aberto'); r=w.rectangle(); mouse.click(coords=(r.right-110,r.top+130)); time.sleep(1.5); mouse.click(coords=(r.right-110,r.top+130)); time.sleep(5); shot('sc-main',w); killall(L)
+    subprocess.Popen([exe(L,'SHOWCALLER.exe') or exe(L,'ShowCaller.exe'),W+r'\Evento.showcaller']); time.sleep(10); wins(); w=win('.*SHOWCALLER.*'); front(w,0,0,1900,940); time.sleep(1); use(L,'sc','aberto'); r=w.rectangle(); mouse.click(coords=(r.right-110,r.top+130)); time.sleep(1.5); mouse.click(coords=(r.right-110,r.top+130)); time.sleep(5); shot('sc-main',w); web('http://127.0.0.1:8080/view/all','web-sc'); web('http://127.0.0.1:8080/view/cam','web-sc2'); web('http://127.0.0.1:8080/caller','web-sc3',1180,820); killall(L)
 def a_pdf():
     from reportlab.pdfgen import canvas; from reportlab.lib.colors import HexColor as H
     def deck(fn,title,col,S):
@@ -178,6 +198,7 @@ def a_pdf():
     jw(W+r'\Helena Duarte.pdf.notes.json',{'1':'Agradecer à organização.','2':'Falar dos três pontos sem ler o slide.\nPassar para os números com a pergunta: quanto crescemos?','3':'Parar dois segundos no gráfico. Dizer o total antes de mostrar a comparação.'})
     jw(AD+r'\PDFSHOW\settings.json',{'OpenOutputOnStart':False,'CheckUpdates':False,'CheckForUpdates':False,'Language':'pt'}); jw(W+r'\Evento.pdfshow',{'Version':1,'Items':[{'Path':W+'\\'+n+'.pdf','RelativePath':n+'.pdf','Title':n,'DurationMinutes':m} for n,m in (('Helena Duarte',15),('Rui Matos',10),('Painel final',20))]})
     L=install('pdf'); subprocess.Popen([exe(L,'PDFSHOW.exe'),W+r'\Evento.pdfshow']); time.sleep(10); wins(); w=win('.*PDFSHOW.*'); front(w,0,0,1600,920); time.sleep(1); use(L,'pdf','aberto'); keyboard.send_keys('{PGDN}'); time.sleep(1.5); keyboard.send_keys('{PGDN}'); time.sleep(4); shot('pdf-main',w)
+    web('http://127.0.0.1:8090/','web-pdf')
     from urllib.request import urlopen
     try: open(OUT+'/pdf-remote.html','wb').write(urlopen('http://127.0.0.1:8090/',timeout=5).read())
     except Exception as e: log(e)

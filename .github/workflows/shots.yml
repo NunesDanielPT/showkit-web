@@ -19,7 +19,7 @@ jobs:
         run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - run: python shots.py 2>&1 | tee out.log; cp out.log out/
         timeout-minutes: 35
-        env: { PYTHONUTF8: '1', ONLY: 'audio,vh,ps,sc,pdf,ip' }
+        env: { PYTHONUTF8: '1', ONLY: 'audio,vh,ps,sc,pdf' }
       - name: Save
         if: always()
         shell: bash

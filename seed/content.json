@@ -366,8 +366,32 @@
    {
     "id": "novalct",
     "name": {
-     "pt": "NovaLCT / Tessera",
-     "en": "NovaLCT / Tessera"
+     "pt": "NovaStar NovaLCT",
+     "en": "NovaStar NovaLCT"
+    },
+    "group": "software"
+   },
+   {
+    "id": "tessera",
+    "name": {
+     "pt": "Brompton Tessera",
+     "en": "Brompton Tessera"
+    },
+    "group": "software"
+   },
+   {
+    "id": "ledvision",
+    "name": {
+     "pt": "Colorlight LEDVISION",
+     "en": "Colorlight LEDVISION"
+    },
+    "group": "software"
+   },
+   {
+    "id": "playerslice",
+    "name": {
+     "pt": "PLAYERSLICE",
+     "en": "PLAYERSLICE"
     },
     "group": "software"
    },
@@ -540,25 +564,29 @@
     "video"
    ],
    "category": {
-    "pt": "Simulação de projeção e LED walls",
-    "en": "Projection and LED wall simulator"
+    "pt": "Planeamento de LED walls e projeção",
+    "en": "LED wall and projection planning"
    },
    "tagline": {
-    "pt": "Projeção e LED walls planeados ao pormenor antes de chegar ao terreno.",
-    "en": "Projection and LED walls planned in detail before you get on site."
+    "pt": "LED walls e projeção planeados ao pormenor antes de chegar ao terreno.",
+    "en": "LED walls and projection planned in detail before you get on site."
    },
    "about": {
-    "pt": "PROJEÇÃO — projetores e lentes reais (Panasonic, Epson, Barco, Christie, Sony) em ecrãs, cúpulas, salas imersivas e fachadas: distâncias, lens shift, lux, densidade, blending e arrays em truss, com o conteúdo simulado na superfície e exportação para WATCHOUT, PIXERA e Resolume.\nLED WALL — ecrãs com cabinets reais (pitch, resolução, peso e consumo), LED curvo, estrutura e ground stacks, cablagem de dados e energia automática por processador com backup, e documentação técnica em PDF. Requer licença.",
-    "en": "PROJECTION — real projectors and lenses (Panasonic, Epson, Barco, Christie, Sony) on screens, domes, immersive rooms and façades: throw distances, lens shift, lux, density, blending and truss arrays, with content simulated on the surface and export to WATCHOUT, PIXERA and Resolume.\nLED WALL — screens built from real cabinets (pitch, resolution, weight and power), curved LED, structure and ground stacks, automatic data and power cabling per processor with backup, and technical PDF documentation. Licence required."
+    "pt": "O MapSim são dois programas num só. Escolhes no arranque e cada um tem o seu projeto.\nMAPSIM LED prepara o evento do painel ao quadro elétrico: monta vários LED walls com painéis reais, calcula píxeis, peso e amperes, distribui os cabos de dados e de energia sozinho, desenha a estrutura e entrega tudo num PDF para a equipa de montagem.\nMAPSIM PROJEÇÃO escolhe projetores e lentes reais para ecrãs, fachadas, cúpulas e salas imersivas, com lux, densidade, blending, truss e o conteúdo simulado na superfície.\nOs dois exportam para os programas que vais usar no dia. Requer licença.",
+    "en": "MapSim is two programs in one. You choose at start-up and each has its own project.\nMAPSIM LED prepares the event from panel to power board: it builds several LED walls from real panels, works out pixels, weight and amps, routes the data and power cables by itself, draws the structure and delivers it all as a PDF for the build crew.\nMAPSIM PROJECTION picks real projectors and lenses for screens, façades, domes and immersive rooms, with lux, density, blending, truss and the content simulated on the surface.\nBoth export to the programs you will use on the day. Licence required."
    },
    "uses": [
     {
-     "pt": "Saber que projetor e que lente servem antes de alugar o material.",
-     "en": "Know which projector and lens will do the job before you rent them."
+     "pt": "Chegar à montagem com cada cabo de dados e de energia já desenhado, tile a tile.",
+     "en": "Arrive at the build with every data and power cable already drawn, tile by tile."
     },
     {
-     "pt": "Levar distâncias, alturas de truss, peso e consumo já calculados para a montagem.",
-     "en": "Arrive on site with throw distances, truss heights, weight and power already worked out."
+     "pt": "Saber quantos processadores, que quadro elétrico e quantos cabos levar no camião.",
+     "en": "Know how many processors, which power board and how many cables to load on the truck."
+    },
+    {
+     "pt": "Saber que projetor e que lente servem antes de alugar o material.",
+     "en": "Know which projector and lens will do the job before you rent them."
     },
     {
      "pt": "Mostrar ao cliente o conteúdo simulado na superfície real.",
@@ -568,6 +596,447 @@
    "features": [
     {
      "t": {
+      "pt": "Automatic DATA em vários LED walls",
+      "en": "Automatic DATA across several LED walls"
+     },
+     "d": {
+      "pt": "Dizes que processador liga cada ecrã e o MapSim faz o resto: portas, percurso dos cabos, canto de início e backup, por portas ou com um processador espelho. Vês a pré-visualização de todos ao mesmo tempo e só fica se aceitares.",
+      "en": "Say which processor feeds each screen and MapSim does the rest: ports, cable route, starting corner and backup, through spare ports or a mirror processor. You preview them all at once and it only stays if you accept."
+     },
+     "img": "media/mapsim-led-data.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Automatic POWER",
+      "en": "Automatic POWER"
+     },
+     "d": {
+      "pt": "Escolhes o quadro e ele faz os circuitos de 16 A, com a margem que definires, liga cada um à saída certa (CEE, Schuko ou via de Socapex) e mostra os amperes por fase. Se o quadro não chegar, diz quantos painéis ficam de fora.",
+      "en": "Choose the board and it builds the 16 A circuits with the margin you set, connects each to the right output (CEE, Schuko or Socapex way) and shows the amps per phase. If the board is not enough, it tells you how many panels are left out."
+     },
+     "img": "media/mapsim-led-power.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Escolhes o painel, o resto calcula-se",
+      "en": "Pick the panel, the rest is worked out"
+     },
+     "d": {
+      "pt": "Painéis da Absen, ROE, Unilumin, INFiLED, YesTech, Hikvision, PROLIGHTS e outros, com a fonte de cada valor. Das medidas saem a grelha, o canvas, o peso, o consumo e as base plates.",
+      "en": "Panels from Absen, ROE, Unilumin, INFiLED, YesTech, Hikvision, PROLIGHTS and others, with the source of every figure. From the size you get the grid, canvas, weight, power and base plates."
+     },
+     "img": "media/mapsim-led-create.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "LED curvo",
+      "en": "Curved LED"
+     },
+     "d": {
+      "pt": "O ângulo de cada junção, preso aos valores que o painel permite. Côncavo, convexo ou onda, com a planta, a corda, a profundidade e as colunas que prendem à truss.",
+      "en": "The angle of every joint, locked to what the panel allows. Concave, convex or wave, with the plan view, chord, depth and the columns that attach to the truss."
+     },
+     "img": "media/mapsim-led-curve.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Test patterns para a montagem",
+      "en": "Test patterns for the build"
+     },
+     "d": {
+      "pt": "Mira animada, tiles com a cor da porta, gradiente, e um boneco que monta os tiles e passa os cabos pela ordem certa. À resolução exata de cada ecrã, para uma saída do PC, NDI, PNG ou MP4.",
+      "en": "Animated target, tiles in their port colour, gradient, and a little technician who builds the tiles and runs the cables in the right order. At each screen’s exact resolution, to a PC output, NDI, PNG or MP4."
+     },
+     "img": "media/mapsim-led-out.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Processador de vídeo",
+      "en": "Video processor"
+     },
+     "d": {
+      "pt": "Diz quantas saídas cada LED ocupa num Barco E2 ou S3, Analog Way Aquilon ou Pixelhue, em nativo e com scaling, e se a máquina chega.",
+      "en": "Shows how many outputs each LED wall takes on a Barco E2 or S3, Analog Way Aquilon or Pixelhue, native and scaled, and whether the machine is enough."
+     },
+     "img": "media/mapsim-led-vproc.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Suspenso ou no chão",
+      "en": "Flown or on the ground"
+     },
+     "d": {
+      "pt": "Fly bars, estropos, truss e motores, ou base plates, stacks e lastro com a verificação de derrube. Confirma sempre com a ficha de rigging do fabricante.",
+      "en": "Fly bars, slings, truss and hoists, or base plates, stacks and ballast with a tipping check. Always confirm against the maker’s rigging sheet."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Em cima de praticáveis",
+      "en": "On top of a riser"
+     },
+     "d": {
+      "pt": "Decks da Prolyte, Eurotruss e Global Truss por baixo do LED, com a carga em cada um e por pé.",
+      "en": "Prolyte, Eurotruss and Global Truss decks under the LED, with the load on each deck and leg."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Também à mão",
+      "en": "By hand too"
+     },
+     "d": {
+      "pt": "Desenhas qualquer linha com o rato ou as setas. A porta e o circuito param quando chegam ao limite.",
+      "en": "Draw any line with the mouse or arrow keys. The port and the circuit stop when they reach their limit."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Vinte processadores LED",
+      "en": "Twenty LED processors"
+     },
+     "d": {
+      "pt": "NovaStar, Brompton e Colorlight, com a capacidade por porta do manual, a 8 ou 10 bit e até 120 Hz.",
+      "en": "NovaStar, Brompton and Colorlight, with the per-port capacity from the manual, at 8 or 10 bit and up to 120 Hz."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Quadros de 16 a 400 A",
+      "en": "Boards from 16 to 400 A"
+     },
+     "d": {
+      "pt": "Seis quadros prontos, com CEE, Socapex e Powerlock, e os da tua empresa guardados na biblioteca.",
+      "en": "Six ready-made boards with CEE, Socapex and Powerlock, plus your company’s own in the library."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Favoritos por empresa",
+      "en": "Favourites per company"
+     },
+     "d": {
+      "pt": "O mesmo painel com o nome de cada fornecedor com quem trabalhas. O nome aparece também no PDF.",
+      "en": "The same panel under the name of each supplier you work with. The name shows in the PDF too."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "LED wall",
+      "en": "LED wall"
+     }
+    },
+    {
+     "t": {
+      "pt": "Uma folha para os dados, outra para a energia",
+      "en": "One sheet for data, one for power"
+     },
+     "d": {
+      "pt": "Arrasta para comparar. Em cada tile está a porta ou a fase, a saída do quadro e a ordem na cadeia. Quem monta segue a folha e não precisa de abrir o programa.",
+      "en": "Drag to compare. Every tile shows its port or phase, the board output and its place in the chain. The crew follows the sheet and never needs to open the program."
+     },
+     "img": "media/mapsim-pdf-cmp-a.webp",
+     "img2": "media/mapsim-pdf-cmp-b.webp",
+     "cap1": {
+      "pt": "Dados",
+      "en": "Data"
+     },
+     "cap2": {
+      "pt": "Energia",
+      "en": "Power"
+     },
+     "group": {
+      "pt": "PDF e exportação",
+      "en": "PDF and export"
+     }
+    },
+    {
+     "t": {
+      "pt": "Escolhes o que entra no PDF",
+      "en": "Choose what goes in the PDF"
+     },
+     "d": {
+      "pt": "Em A4 ou A3, com medidas, dados, estrutura, material e energia. Desmarcas o que não interessa e a numeração das folhas acompanha.",
+      "en": "In A4 or A3, with measurements, data, structure, equipment and power. Untick what you do not need and the sheet numbers follow."
+     },
+     "img": "media/mapsim-led-docs.webp",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "PDF e exportação",
+      "en": "PDF and export"
+     }
+    },
+    {
+     "t": {
+      "pt": "Resolume e PLAYERSLICE",
+      "en": "Resolume and PLAYERSLICE"
+     },
+     "d": {
+      "pt": "O preset de saída sai feito: um ecrã por output e uma slice por LED wall, píxel a píxel.",
+      "en": "The output preset comes ready: one screen per output and one slice per LED wall, pixel for pixel."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "PDF e exportação",
+      "en": "PDF and export"
+     }
+    },
+    {
+     "t": {
+      "pt": "NovaLCT, Tessera e LEDVISION",
+      "en": "NovaLCT, Tessera and LEDVISION"
+     },
+     "d": {
+      "pt": "Uma tabela CSV por processador, com a porta, a ordem e a posição X e Y de cada painel, para configurares o software da marca.",
+      "en": "One CSV table per processor with the port, order and X and Y position of every panel, to set up the maker’s software."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "PDF e exportação",
+      "en": "PDF and export"
+     }
+    },
+    {
+     "t": {
+      "pt": "WATCHOUT, PIXERA e disguise",
+      "en": "WATCHOUT, PIXERA and disguise"
+     },
+     "d": {
+      "pt": "Na projeção: MPCDI para o WATCHOUT 7, envio direto para o PIXERA, tabela para o disguise e superfícies em OBJ.",
+      "en": "For projection: MPCDI for WATCHOUT 7, direct send to PIXERA, a table for disguise and surfaces as OBJ."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "PDF e exportação",
+      "en": "PDF and export"
+     }
+    },
+    {
+     "t": {
+      "pt": "Lista de material",
+      "en": "Equipment list"
+     },
+     "d": {
+      "pt": "Painéis, barras, manilhas, motores, lastro, processadores, quadros e cabos contados. Serve de base para o camião.",
+      "en": "Panels, bars, shackles, hoists, ballast, processors, boards and cables, all counted. A starting point for the truck."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "group": {
+      "pt": "PDF e exportação",
+      "en": "PDF and export"
+     }
+    },
+    {
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
+     "t": {
       "pt": "Projetores e lentes reais",
       "en": "Real projectors and lenses"
      },
@@ -575,9 +1044,22 @@
       "pt": "Panasonic, Epson, Barco, Christie e Sony com as especificações dos fabricantes. O lux, a densidade de píxeis e a sobreposição são calculados na superfície.",
       "en": "Panasonic, Epson, Barco, Christie and Sony with the manufacturers’ specs. Lux, pixel density and overlap are calculated on the surface."
      },
-     "img": "media/mapsim-1.webp"
+     "img": "media/mapsim-1.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
+     }
     },
     {
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
      "t": {
       "pt": "Mapa de iluminância",
       "en": "Illuminance map"
@@ -587,6 +1069,12 @@
       "en": "Every part of the surface in its own colour, from weak blue to strong red. It accounts for distance, angle and lens edge loss."
      },
      "img": "media/mapsim-5.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
+     }
+    },
+    {
      "img2": "",
      "cap1": {
       "pt": "",
@@ -595,9 +1083,7 @@
      "cap2": {
       "pt": "",
       "en": ""
-     }
-    },
-    {
+     },
      "t": {
       "pt": "Simulação com timeline",
       "en": "Simulation with a timeline"
@@ -607,6 +1093,12 @@
       "en": "Watch the mapping play, switch a projector off to see what happens if it fails, and record a video for the client."
      },
      "img": "media/mapsim-6.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
+     }
+    },
+    {
      "img2": "",
      "cap1": {
       "pt": "",
@@ -615,9 +1107,7 @@
      "cap2": {
       "pt": "",
       "en": ""
-     }
-    },
-    {
+     },
      "t": {
       "pt": "Calculadora de lentes",
       "en": "Lens calculator"
@@ -627,6 +1117,12 @@
       "en": "Give it the screen, distance and truss height, and it tells you which lenses fit, at what zoom and shift."
      },
      "img": "media/mapsim-7.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
+     }
+    },
+    {
      "img2": "",
      "cap1": {
       "pt": "",
@@ -635,9 +1131,7 @@
      "cap2": {
       "pt": "",
       "en": ""
-     }
-    },
-    {
+     },
      "t": {
       "pt": "Planta e alçados à escala",
       "en": "Plan and elevations to scale"
@@ -646,9 +1140,22 @@
       "pt": "Arrastas projetores, truss e superfícies em 2D e o 3D acompanha. As medidas aparecem sozinhas: lente ao chão, lente à superfície, truss à superfície.",
       "en": "Drag projectors, truss and surfaces in 2D and the 3D view follows. Measurements appear on their own: lens to floor, lens to surface, truss to surface."
      },
-     "img": "media/mapsim-2.webp"
+     "img": "media/mapsim-2.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
+     }
     },
     {
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     },
      "t": {
       "pt": "Desenho técnico pronto a imprimir",
       "en": "A technical drawing ready to print"
@@ -658,6 +1165,12 @@
       "en": "Dimensioned plan, front and side views, with equipment list and power, in A4 or A3."
      },
      "img": "media/mapsim-8.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
+     }
+    },
+    {
      "img2": "",
      "cap1": {
       "pt": "",
@@ -666,9 +1179,7 @@
      "cap2": {
       "pt": "",
       "en": ""
-     }
-    },
-    {
+     },
      "t": {
       "pt": "Cúpulas, fachadas e salas imersivas",
       "en": "Domes, façades and immersive rooms"
@@ -677,61 +1188,49 @@
       "pt": "Começas com um modelo de superfície e um array de projetores já posicionado, e afinas a partir daí.",
       "en": "Start from a surface template with a projector array already placed, then refine."
      },
-     "img": "media/mapsim-3.webp"
-    },
-    {
-     "t": {
-      "pt": "LED wall do painel ao quadro elétrico",
-      "en": "LED walls from panel to power board"
-     },
-     "d": {
-      "pt": "Cabinets reais com pitch, peso e consumo, estrutura e ground stacks, cablagem de dados e energia por processador, com backup.",
-      "en": "Real cabinets with pitch, weight and power draw, structure and ground stacks, data and power cabling per processor, with backup."
-     },
-     "img": "media/mapsim-4.webp"
-    },
-    {
-     "t": {
-      "pt": "Processadores e cablagem",
-      "en": "Processors and cabling"
-     },
-     "d": {
-      "pt": "NovaStar e Brompton com as portas reais. O Automatic DATA distribui os cabos de dados pelos painéis, com backup.",
-      "en": "NovaStar and Brompton with their real ports. Automatic DATA routes the data cables across the panels, with backup."
-     },
-     "img": "",
-     "img2": "",
-     "cap1": {
-      "pt": "",
-      "en": ""
-     },
-     "cap2": {
-      "pt": "",
-      "en": ""
-     }
-    },
-    {
-     "t": {
-      "pt": "Outputs e test patterns",
-      "en": "Outputs and test patterns"
-     },
-     "d": {
-      "pt": "Padrões à resolução de cada parede, em PNG ou ao vivo por NDI.",
-      "en": "Patterns at each wall’s resolution, as PNG or live over NDI."
-     },
-     "img": "",
-     "img2": "",
-     "cap1": {
-      "pt": "",
-      "en": ""
-     },
-     "cap2": {
-      "pt": "",
-      "en": ""
+     "img": "media/mapsim-3.webp",
+     "group": {
+      "pt": "Projeção",
+      "en": "Projection"
      }
     }
    ],
    "links": [
+    {
+     "id": "resolume",
+     "how": {
+      "pt": "Advanced Output pronto, para LED e projeção",
+      "en": "Ready-made Advanced Output, for LED and projection"
+     }
+    },
+    {
+     "id": "playerslice",
+     "how": {
+      "pt": "Preset de saída com uma slice por LED wall",
+      "en": "Output preset with one slice per LED wall"
+     }
+    },
+    {
+     "id": "novalct",
+     "how": {
+      "pt": "Tabela de ligações em CSV",
+      "en": "Connection table as CSV"
+     }
+    },
+    {
+     "id": "tessera",
+     "how": {
+      "pt": "Tabela de ligações em CSV",
+      "en": "Connection table as CSV"
+     }
+    },
+    {
+     "id": "ledvision",
+     "how": {
+      "pt": "Tabela de ligações em CSV",
+      "en": "Connection table as CSV"
+     }
+    },
     {
      "id": "watchout",
      "how": {
@@ -747,24 +1246,10 @@
      }
     },
     {
-     "id": "resolume",
-     "how": {
-      "pt": "Exporta o Advanced Output",
-      "en": "Exports the Advanced Output"
-     }
-    },
-    {
      "id": "disguise",
      "how": {
       "pt": "Tabela de projetores",
       "en": "Projector table"
-     }
-    },
-    {
-     "id": "novalct",
-     "how": {
-      "pt": "Mapa de ligações em CSV",
-      "en": "Connection map as CSV"
      }
     },
     {
@@ -827,6 +1312,41 @@
     }
    ],
    "gallery": [
+    {
+     "src": "media/mapsim-led-data.webp",
+     "cap": {
+      "pt": "Três LED walls com a cablagem de dados automática",
+      "en": "Three LED walls with automatic data wiring"
+     }
+    },
+    {
+     "src": "media/mapsim-led-auto.webp",
+     "cap": {
+      "pt": "Escolher o processador de cada LED wall",
+      "en": "Choosing the processor for each LED wall"
+     }
+    },
+    {
+     "src": "media/mapsim-led-board.webp",
+     "cap": {
+      "pt": "Pré-visualização do Automatic POWER",
+      "en": "Automatic POWER preview"
+     }
+    },
+    {
+     "src": "media/mapsim-led-ports.webp",
+     "cap": {
+      "pt": "Test pattern com a cor de cada porta",
+      "en": "Test pattern in each port’s colour"
+     }
+    },
+    {
+     "src": "media/mapsim-led-db.webp",
+     "cap": {
+      "pt": "Base de dados LED, com as fontes",
+      "en": "LED database, with sources"
+     }
+    },
     {
      "src": "media/mapsim-1.webp",
      "cap": {
@@ -910,6 +1430,59 @@
    "scene": [
     {
      "t": {
+      "pt": "Montas o LED wall",
+      "en": "Build the LED wall"
+     },
+     "d": {
+      "pt": "Escolhes o painel e a medida. Píxeis, peso e consumo aparecem logo, com os dados do fabricante.",
+      "en": "Pick the panel and the size. Pixels, weight and power show at once, from the maker’s data."
+     }
+    },
+    {
+     "t": {
+      "pt": "Juntas os que quiseres",
+      "en": "Add as many as you need"
+     },
+     "d": {
+      "pt": "Central, laterais, cada um com a sua medida, suspenso ou no chão. A distância entre eles fica cotada.",
+      "en": "Centre, sides, each with its own size, flown or on the ground. The gaps between them are dimensioned."
+     }
+    },
+    {
+     "t": {
+      "pt": "Automatic DATA",
+      "en": "Automatic DATA"
+     },
+     "d": {
+      "pt": "Distribui as portas dos processadores pelos painéis, respeita a capacidade de cada porta e trata do backup.",
+      "en": "It spreads the processor ports across the panels, respects each port’s capacity and takes care of the backup."
+     }
+    },
+    {
+     "t": {
+      "pt": "Automatic POWER",
+      "en": "Automatic POWER"
+     },
+     "d": {
+      "pt": "Divide os painéis em circuitos, liga-os às saídas do quadro e equilibra as três fases.",
+      "en": "It splits the panels into circuits, connects them to the board’s outputs and balances the three phases."
+     }
+    },
+    {
+     "t": {
+      "pt": "Sai tudo para o evento",
+      "en": "Everything leaves for the event"
+     },
+     "d": {
+      "pt": "Um PDF para quem monta e os ficheiros para os programas de quem opera.",
+      "en": "A PDF for the people who build it and the files for the programs of those who run it."
+     }
+    }
+   ],
+   "net": [],
+   "scene2": [
+    {
+     "t": {
       "pt": "Desenhas a superfície",
       "en": "Draw the surface"
      },
@@ -959,7 +1532,102 @@
      }
     }
    ],
-   "net": []
+   "sheets": {
+    "title": {
+     "pt": "O evento inteiro em PDF",
+     "en": "The whole event as a PDF"
+    },
+    "text": {
+     "pt": "Folhas reais, geradas pelo MapSim. O exemplo com três LED walls e 236 painéis deu 24 folhas.",
+     "en": "Real sheets, generated by MapSim. The example with three LED walls and 236 panels came to 24 sheets."
+    },
+    "list": [
+     {
+      "src": "media/mapsim-pdf-medidas.webp",
+      "cap": {
+       "pt": "Medidas e nomes",
+       "en": "Measurements and names"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-tecnica.webp",
+      "cap": {
+       "pt": "Ligação técnica, porta a porta",
+       "en": "Technical wiring, port by port"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-dados.webp",
+      "cap": {
+       "pt": "Ligação de dados de cada LED wall",
+       "en": "Data wiring for each LED wall"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-video.webp",
+      "cap": {
+       "pt": "Saídas do processador de vídeo",
+       "en": "Video processor outputs"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-stacks.webp",
+      "cap": {
+       "pt": "Posição dos stacks e lastro",
+       "en": "Stack positions and ballast"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-curvo.webp",
+      "cap": {
+       "pt": "Ângulos do LED curvo",
+       "en": "Curved LED angles"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-material.webp",
+      "cap": {
+       "pt": "Lista de material",
+       "en": "Equipment list"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-energia.webp",
+      "cap": {
+       "pt": "Ligação de energia",
+       "en": "Power wiring"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-energia-desenho.webp",
+      "cap": {
+       "pt": "Do quadro aos LED walls",
+       "en": "From the board to the LED walls"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-quadro.webp",
+      "cap": {
+       "pt": "Esquema do quadro",
+       "en": "Board diagram"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-circuitos.webp",
+      "cap": {
+       "pt": "Circuitos e amperes",
+       "en": "Circuits and amps"
+      }
+     },
+     {
+      "src": "media/mapsim-pdf-pesos.webp",
+      "cap": {
+       "pt": "Pesos e consumos",
+       "en": "Weights and power"
+      }
+     }
+    ]
+   }
   },
   {
    "id": "capshow",

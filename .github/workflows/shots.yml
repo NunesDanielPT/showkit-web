@@ -5,7 +5,7 @@ jobs:
   shots:
     runs-on: windows-latest
     timeout-minutes: 18
-    strategy: { fail-fast: false, matrix: { app: [audio, vh, ps, sc, pdf] } }
+    strategy: { fail-fast: false, matrix: { app: [audio, sc] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

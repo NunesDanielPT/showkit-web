@@ -1,4 +1,5 @@
 import os,sys,json,time,subprocess,threading,traceback,winreg,math,wave,struct,glob,ctypes
+import faulthandler; faulthandler.dump_traceback_later(540,exit=True)
 import numpy as np, psutil, requests, imageio_ffmpeg
 from PIL import ImageGrab, Image, ImageDraw, ImageFont
 from pywinauto import Desktop, keyboard, mouse
@@ -70,7 +71,7 @@ def w32(sub,t=25):
             if q.is_visible() and sub in q.window_text(): return q.handle
         time.sleep(.5)
     raise TimeoutError(sub)
-def place(h,x,y,cx=0,cy=0,top=True): U.ShowWindow(h,9); U.SetWindowPos(h,-1 if top else -2,x,y,cx,cy,0x40|(0 if cx else 1)); U.SetForegroundWindow(h); time.sleep(.8)
+def place(h,x,y,cx=0,cy=0,top=True): log('place',h); U.ShowWindowAsync(h,9); U.SetWindowPos(h,-1 if top else -2,x,y,cx,cy,0x4040|(0 if cx else 1)); U.SetForegroundWindow(h); time.sleep(.8)
 def grab(h,n,client=False):
     from ctypes import wintypes as T
     r=T.RECT()
@@ -112,12 +113,17 @@ def safe(k,f):
     except Exception: pass
 
 # ---------- apps ----------
-def a_audio():
+def simples(L):
+    o=json.load(open(W+r'\Evento.audioplayer',encoding='utf-8')); o['Playlists'][0]['Stacks']=[]
+    for t in o['Playlists'][0]['Tracks']: t['StackId']=None
+    jw(W+r'\Simples.audioplayer',o); return L
+def a_audio(simple=False):
     L=install('audio'); jw(LAD+r'\AudioPlayer\settings.json',{'Language':'pt','ShowTutorialOnStart':False,'CheckUpdates':False,'Normalize':True,'TargetLufs':-16.0,'AutoMix':True})
     tr=lambda n,g,sid=None,a='Demonstração',**k:{'Path':f'{W}\\{n}.wav','Title':k.pop('t',n),'Artist':a,'Genre':g,'StackId':sid,**k}
     pads=[('Abertura','Vinheta abertura',0,8,0),('Prémios','Separador premios',0,6,0),('Entrada orador','Vinheta abertura',8,15,0),('Aplausos','Aplausos',0,9,0),('Cama de fundo','Intervalo',26,44,1),('Subida','Entrada do publico',11,23,0),('Vencedor','Encerramento',30,42,0),('Suspense','Intervalo',60,80,1),('Batida','Entrada do publico',46,62,1),('Corte curto','Separador premios',8,11,2),('Fecho','Encerramento',110,128,0),('Pausa','Intervalo',90,112,1)]
     jw(W+r'\Evento.audioplayer',{'Version':1,'App':'AUDIOPLAYER','Normalize':True,'TargetLufs':-16.0,'AutoMix':True,'CrossfadeSeconds':8.0,'Playlists':[{'Name':'Encontro 2026','Stacks':[{'Id':'s1','Name':'Receção','Color':'#3DA5F4','Mode':1},{'Id':'s2','Name':'Cerimónia','Color':'#E74C3C','Mode':0}],'Tracks':[tr('Entrada do publico','House','s1',t='Entrada do público'),tr('Intervalo','Lounge','s1'),tr('Vinheta abertura','Vinheta','s2',t='Vinheta de abertura'),tr('Separador premios','Vinheta','s2',t='Separador de prémios'),tr('Aplausos','Efeito','s2'),tr('Encerramento','House','s2')]},{'Name':'Jantar','Stacks':[],'Tracks':[tr('Intervalo','Lounge')]}],
       'Jam':{'Exclusive':False,'Pads':[{'Index':i,'Name':n,'Path':f'{W}\\{f}.wav','Start':a,'End':b,'Mode':m,'GainDb':0,'FadeOut':.2,'Duration':{'Entrada do publico':150,'Separador premios':24,'Intervalo':140,'Encerramento':130,'Vinheta abertura':18,'Aplausos':12}[f]} for i,(n,f,a,b,m) in enumerate(pads)]}})
+    if simple: return simples(L)
     subprocess.Popen([exe(L,'AudioPlayer.exe'),W+r'\Evento.audioplayer']); time.sleep(8); w=win('.*AUDIOPLAYER.*'); front(w); time.sleep(14)
     use(L,'audio','aberto'); 
     try: w.child_window(title_re='Entrada do p.*',found_index=0).click_input(double=True)
@@ -130,9 +136,8 @@ def a_audio():
     grab(j,'jam-0'); mouse.click(coords=(40+780,20+12)); keyboard.send_keys('{TAB}'); time.sleep(1.5); grab(j,'jam-1')
     keyboard.send_keys('q'); time.sleep(.3); keyboard.send_keys('e'); time.sleep(2.2); grab(j,'jam-2'); keyboard.send_keys('w'); time.sleep(.2); keyboard.send_keys('2'); time.sleep(1.5); grab(j,'jam-3'); keyboard.send_keys('{ESC}'); time.sleep(1); keyboard.send_keys('{TAB}'); time.sleep(1.5); grab(j,'jam-4')
     mouse.click(coords=(40+150,20+175)); time.sleep(3); grab(j,'jam-5'); mouse.click(coords=(40+430,20+560)); time.sleep(2); grab(j,'jam-6'); web('http://127.0.0.1:9101/api/status','web-audio'); killall(L)
-    o=json.load(open(W+r'\Evento.audioplayer',encoding='utf-8')); o['Playlists'][0]['Stacks']=[]
-    for t in o['Playlists'][0]['Tracks']: t['StackId']=None
-    jw(W+r'\Simples.audioplayer',o); subprocess.Popen([exe(L,'AudioPlayer.exe'),W+r'\Simples.audioplayer']); time.sleep(16); w=win('.*AUDIOPLAYER.*'); front(w,0,0,1600,920)
+def a_audio2():
+    L=a_audio(True); subprocess.Popen([exe(L,'AudioPlayer.exe'),W+r'\Simples.audioplayer']); time.sleep(16); w=win('.*AUDIOPLAYER.*'); front(w,0,0,1600,920)
     try: w.child_window(title_re='Entrada do p.*',found_index=0).click_input(double=True)
     except Exception as e: log(e)
     time.sleep(1); keyboard.send_keys('{SPACE}'); time.sleep(12); shot('audio-simple',w); keyboard.send_keys('{SPACE}'); time.sleep(5); shot('audio-simple2',w); killall(L)
@@ -147,15 +152,15 @@ def a_vh():
     subprocess.Popen([exe(L,'vthost-studio.exe')],cwd=L); time.sleep(22); wins(); w=win('VIDEOHOST PLAYER.*')
     use(L,'vh','aberto com motor'); front(w); mouse.click(coords=(700,8)); keyboard.send_keys('{SPACE}'); time.sleep(12); wins(); use(L,'vh','1080p a tocar em 2 saídas')
     D={n:w32(n) for n in ('DSM palco','VIDEOHOST - Programa')}; M=w32('VIDEOHOST PLAYER')
-    for h in D.values(): U.SetWindowPos(h,-2,2500,40,0,0,0x41)
+    for h in D.values(): U.SetWindowPos(h,-2,2500,40,0,0,0x4041)
     place(M,0,0,1800,1000); time.sleep(2); grab(M,'vh-main'); web('http://127.0.0.1:8088/','web-vh'); time.sleep(8); grab(M,'vh-main2')
     for n,(k,h) in enumerate(D.items()):
-        for o in D.values(): U.SetWindowPos(o,-2,2500,40,0,0,0x41)
+        for o in D.values(): U.SetWindowPos(o,-2,2500,40,0,0,0x4041)
         place(h,30,30); time.sleep(1); grab(h,f'vh-o{n}',True)
-    for h in D.values(): U.SetWindowPos(h,-2,2500,40,0,0,0x41)
+    for h in D.values(): U.SetWindowPos(h,-2,2500,40,0,0,0x4041)
     place(M,0,0,1800,1000); keyboard.send_keys('^{RIGHT}'); time.sleep(6); grab(M,'vh-main3')
     for n,(k,h) in enumerate(D.items()):
-        for o in D.values(): U.SetWindowPos(o,-2,2500,40,0,0,0x41)
+        for o in D.values(): U.SetWindowPos(o,-2,2500,40,0,0,0x4041)
         place(h,30,30); time.sleep(.6); grab(h,f'vh-p{n}',True)
     for n in ('vthost-engine.exe','vthost-watchdog.exe'): subprocess.run(['taskkill','/f','/im',n],capture_output=True)
     killall(L)
@@ -217,5 +222,7 @@ subprocess.run(['reg','add',r'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\
 for q in Desktop(backend='win32').windows():
     if 'hosted-compute' in q.window_text(): ctypes.windll.user32.ShowWindow(q.handle,0)
 media()
-for k,f in (('audio',a_audio),('vh',a_vh),('ps',a_ps),('sc',a_sc),('pdf',a_pdf),('ip',a_ip),('rest',a_rest)):
+for k,f in (('audio',a_audio),('audio2',a_audio2),('vh',a_vh),('ps',a_ps),('sc',a_sc),('pdf',a_pdf),('ip',a_ip),('rest',a_rest)):
     if not os.environ.get('ONLY') or k in os.environ['ONLY'].split(','): safe(k,f); jw(OUT+'/info.json',NFO)
+
+faulthandler.cancel_dump_traceback_later(); log('fim'); os._exit(0)

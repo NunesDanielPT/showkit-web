@@ -4,7 +4,8 @@ permissions: { contents: write }
 jobs:
   shots:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 18
+    strategy: { fail-fast: false, matrix: { app: [audio, audio2, vh, ps, sc, pdf] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,11 +19,11 @@ jobs:
         continue-on-error: true
         run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - run: python shots.py 2>&1 | tee out.log; cp out.log out/
-        timeout-minutes: 35
-        env: { PYTHONUTF8: '1', ONLY: 'audio,vh,ps,sc,pdf' }
+        timeout-minutes: 12
+        env: { PYTHONUTF8: '1', ONLY: '${{ matrix.app }}' }
       - name: Save
         if: always()
         shell: bash
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b out; git add -f out; git commit -qm "Screens" ; git push -f origin HEAD:shots-out
+          git checkout -b out; git add -f out; git commit -qm "Screens" ; git push -f origin HEAD:shots-out-${{ matrix.app }}

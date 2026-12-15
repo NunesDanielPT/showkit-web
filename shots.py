@@ -3,7 +3,7 @@ import faulthandler; faulthandler.dump_traceback_later(540,exit=True)
 import numpy as np, psutil, requests, imageio_ffmpeg
 from PIL import ImageGrab, Image, ImageDraw, ImageFont
 from pywinauto import Desktop, keyboard, mouse
-ctypes.windll.user32.SetProcessDPIAware()
+ctypes.windll.user32.SetProcessDPIAware(); ctypes.windll.user32.SetWindowPos.argtypes=[ctypes.c_void_p,ctypes.c_void_p]+[ctypes.c_int]*4+[ctypes.c_uint]
 FF=imageio_ffmpeg.get_ffmpeg_exe(); OUT=os.path.abspath('out'); W=r'C:\Show'; os.makedirs(OUT,exist_ok=True); os.makedirs(W,exist_ok=True); NFO={}
 AD=os.environ['APPDATA']; LAD=os.environ['LOCALAPPDATA']
 def log(*a): print(*a,flush=True)
@@ -79,9 +79,12 @@ def grab(h,n,client=False):
         U.GetClientRect(h,ctypes.byref(r)); p=T.POINT(0,0); U.ClientToScreen(h,ctypes.byref(p)); b=(p.x,p.y,p.x+r.right,p.y+r.bottom)
     else: ctypes.windll.dwmapi.DwmGetWindowAttribute(h,9,ctypes.byref(r),16); b=(max(0,r.left),max(0,r.top),r.right,r.bottom)
     ImageGrab.grab(b).save(f'{OUT}/{n}.png'); log('grab',n,b)
-def web(url,n,cx=390,cy=844):
-    e=next((p for p in (r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Google\Chrome\Application\chrome.exe') if os.path.exists(p)),None)
-    subprocess.run([r'C:\Program Files\Google\Chrome\Application\chrome.exe' if os.path.exists(r'C:\Program Files\Google\Chrome\Application\chrome.exe') else e,'--headless=new','--hide-scrollbars','--lang=pt-PT','--force-device-scale-factor=2',f'--user-data-dir={W}\\ch',f'--window-size={cx},{cy}','--virtual-time-budget=3500',f'--screenshot={OUT}\\{n}.png',url],timeout=60); log('web',n,os.path.exists(f'{OUT}/{n}.png'))
+def web(url,n,cx=390,cy=804):
+    from playwright.sync_api import sync_playwright
+    try:
+        with sync_playwright() as p:
+            b=p.chromium.launch(channel='chrome'); g=b.new_context(viewport={'width':cx,'height':cy},device_scale_factor=2,locale='pt-PT',is_mobile=True,has_touch=True).new_page(); g.goto(url,wait_until='commit'); time.sleep(3); g.screenshot(path=f'{OUT}/{n}.png'); b.close(); log('web',n)
+    except Exception as e: log('web falhou',n,str(e)[:300])
 def wins():
     for w in Desktop(backend='win32').windows():
         if w.is_visible() and w.window_text(): log('   janela:',w.window_text()[:80],w.rectangle())
@@ -133,9 +136,14 @@ def a_audio(simple=False):
     try: w.child_window(title_re='.*JAM.*',control_type='Button',found_index=0).click_input()
     except Exception as e: log('jam',e); mouse.click(coords=(w.rectangle().right-330,w.rectangle().top+52))
     time.sleep(4); j=w32('— JAM'); place(j,40,20,1560,960); wins()
-    grab(j,'jam-0'); mouse.click(coords=(40+780,20+12)); keyboard.send_keys('{TAB}'); time.sleep(1.5); grab(j,'jam-1')
-    keyboard.send_keys('q'); time.sleep(.3); keyboard.send_keys('e'); time.sleep(2.2); grab(j,'jam-2'); keyboard.send_keys('w'); time.sleep(.2); keyboard.send_keys('2'); time.sleep(1.5); grab(j,'jam-3'); keyboard.send_keys('{ESC}'); time.sleep(1); keyboard.send_keys('{TAB}'); time.sleep(1.5); grab(j,'jam-4')
-    mouse.click(coords=(40+150,20+175)); time.sleep(3); grab(j,'jam-5'); mouse.click(coords=(40+430,20+560)); time.sleep(2); grab(j,'jam-6'); web('http://127.0.0.1:9101/api/status','web-audio'); killall(L)
+    w2=Desktop(backend='uia').window(handle=j)
+    def btn(x,y):  # fracoes da janela
+        from ctypes import wintypes as T
+        r=T.RECT(); ctypes.windll.dwmapi.DwmGetWindowAttribute(j,9,ctypes.byref(r),16); mouse.click(coords=(int(r.left+(r.right-r.left)*x),int(r.top+(r.bottom-r.top)*y)))
+    grab(j,'jam-0'); btn(.295,.965); time.sleep(.2); btn(.21,.063); time.sleep(1.5); grab(j,'jam-1')
+    for i,(x,y) in enumerate([(.2,.42),(.43,.42),(.2,.6),(.64,.76),(.64,.6)]): btn(x,y); time.sleep(.7 if i<4 else 1.2); grab(j,f'jam-{i+2}')
+    btn(.97,.063); time.sleep(1); grab(j,'jam-7'); btn(.12,.063); time.sleep(1); btn(.08,.2); time.sleep(2); grab(j,'jam-8')
+    web('http://127.0.0.1:9101/api/status','web-audio'); killall(L)
 def a_audio2():
     L=a_audio(True); subprocess.Popen([exe(L,'AudioPlayer.exe'),W+r'\Simples.audioplayer']); time.sleep(16); w=win('.*AUDIOPLAYER.*'); front(w,0,0,1600,920)
     try: w.child_window(title_re='Entrada do p.*',found_index=0).click_input(double=True)

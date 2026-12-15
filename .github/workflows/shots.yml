@@ -5,12 +5,12 @@ jobs:
   shots:
     runs-on: windows-latest
     timeout-minutes: 18
-    strategy: { fail-fast: false, matrix: { app: [audio, audio2, vh, ps, sc, pdf] } }
+    strategy: { fail-fast: false, matrix: { app: [audio, vh, ps, sc, pdf] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install -q pillow pywinauto psutil numpy imageio-ffmpeg reportlab requests
+      - run: pip install -q pillow pywinauto psutil numpy imageio-ffmpeg reportlab requests playwright
       - name: Virtual sound card
         continue-on-error: true
         uses: LABSN/sound-ci-helpers@v1

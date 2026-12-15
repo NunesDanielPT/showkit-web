@@ -1,0 +1,9 @@
+sc v1.0.13 [('SHOWCALLER', 'C:\\Program Files\\SHOWCALLER\\')]
+   janela: SHOWCALLER — Evento.showcaller (L-8, T-8, R1928, B1040)
+sc aberto {'ram_mb': 178, 'cpu_pct_of_one_core': 0, 'procs': 1} cores 4
+shot sc-main (1884, 932)
+web web-sc0
+[]
+web web-sc3
+shot debug-sc (1920, 1080)
+fim

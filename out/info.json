@@ -1,0 +1,15 @@
+{
+ "sc": {
+  "version": "v1.0.13",
+  "setup": 66999342,
+  "disk": 227614419,
+  "dir": "C:\\Program Files\\SHOWCALLER\\",
+  "use": {
+   "aberto": {
+    "ram_mb": 178,
+    "cpu_pct_of_one_core": 0,
+    "procs": 1
+   }
+  }
+ }
+}

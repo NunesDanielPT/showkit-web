@@ -1,7 +1,8 @@
 services:
   showkit-site:
     build: .
-    image: showkit-site:latest
+    # Always built from this repository, never pulled. Portainer also rebuilds on every redeploy.
+    pull_policy: build
     container_name: showkit-site
     restart: unless-stopped
     environment:

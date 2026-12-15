@@ -1,0 +1,10 @@
+ps v0.10.0 [('PLAYERSLICE version 0.10.0', 'C:\\Program Files\\PLAYERSLICE\\')]
+   janela: PLAYERSLICE (L-8, T-8, R1928, B1040)
+ps aberto {'ram_mb': 266, 'cpu_pct_of_one_core': 326, 'procs': 1} cores 4
+shot ps-main (1884, 1022)
+ps 4 layers a tocar {'ram_mb': 801, 'cpu_pct_of_one_core': 370, 'procs': 1} cores 4
+   janela: PLAYERSLICE (L0, T0, R1900, B1030)
+shot ps-slices (1920, 1080)
+web web-ps
+shot debug-ps (1920, 1080)
+fim

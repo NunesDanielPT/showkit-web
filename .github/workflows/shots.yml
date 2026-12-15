@@ -17,9 +17,9 @@ jobs:
         shell: powershell
         continue-on-error: true
         run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
-      - run: python shots.py
+      - run: python shots.py 2>&1 | tee out.log; cp out.log out/
         timeout-minutes: 35
-        env: { PYTHONUTF8: '1', ONLY: '' }
+        env: { PYTHONUTF8: '1', ONLY: 'audio,vh,ps,sc,pdf,ip' }
       - name: Save
         if: always()
         shell: bash

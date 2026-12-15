@@ -103,13 +103,22 @@ def a_audio():
     use(L,'audio','aberto'); 
     try: w.child_window(title_re='Entrada do p.*',found_index=0).click_input(double=True)
     except Exception as e: log(e); keyboard.send_keys('{SPACE}')
-    time.sleep(9); shot('audio-main',w); use(L,'audio','a tocar')
-    front(w); mouse.click(coords=(900,14)); keyboard.send_keys('^j'); time.sleep(4); j=win('.*JAM.*'); front(j,60,20,1500,930); time.sleep(1)
+    time.sleep(9); shot('audio-main',w); front(w,0,0,1700,960); time.sleep(2); shot('audio-main2',w); use(L,'audio','a tocar')
+    front(w); mouse.click(coords=(900,14))
+    try: w.child_window(title_re='.*JAM.*',control_type='Button',found_index=0).click_input()
+    except Exception as e: log('jam',e); mouse.click(coords=(w.rectangle().right-330,w.rectangle().top+52))
+    time.sleep(4); wins(); j=win('.*— JAM.*'); front(j,60,20,1500,930); time.sleep(1)
     keyboard.send_keys('{TAB}'); time.sleep(1); shot('audio-jam-a',j); keyboard.send_keys('6'); keyboard.send_keys('q'); time.sleep(.2); keyboard.send_keys('w'); time.sleep(2.5); shot('audio-jam-op',j); keyboard.send_keys('5'); keyboard.send_keys('r'); time.sleep(2); shot('audio-jam-op2',j)
     keyboard.send_keys('{ESC}'); keyboard.send_keys('{TAB}'); time.sleep(2); shot('audio-jam-ed0',j)
     try: j.child_window(title_re='Entrada do p.*',found_index=0).click_input()
     except Exception as e: log(e)
     time.sleep(3); shot('audio-jam-edit',j); killall(L)
+    o=json.load(open(W+r'\Evento.audioplayer',encoding='utf-8')); o['Playlists'][0]['Stacks']=[]
+    for t in o['Playlists'][0]['Tracks']: t['StackId']=None
+    jw(W+r'\Simples.audioplayer',o); subprocess.Popen([exe(L,'AudioPlayer.exe'),W+r'\Simples.audioplayer']); time.sleep(16); w=win('.*AUDIOPLAYER.*'); front(w,0,0,1600,920)
+    try: w.child_window(title_re='Entrada do p.*',found_index=0).click_input(double=True)
+    except Exception as e: log(e)
+    time.sleep(1); keyboard.send_keys('{SPACE}'); time.sleep(12); shot('audio-simple',w); keyboard.send_keys('{SPACE}'); time.sleep(5); shot('audio-simple2',w); killall(L)
 def a_vh():
     L=install('vh'); K=r'Software\Daniel Nunes\VTHOST Studio'
     def reg(k,v):
@@ -118,8 +127,8 @@ def a_vh():
     jw(W+r'\Evento.vthost',{'format':'vthost-project','version':2,'name':'Encontro 2026','width':1920,'height':1080,'cues':[cue(1,'Abertura_4K','Abertura_4K',fadeIn=1.0,color='#e0452b'),cue(2,'Vídeo institucional','Video institucional',crossfade=1.0,notes='Baixar a sala antes do GO'),cue(3,'Prémio revelação','Separador',block='B1'),cue(4,'Prémio carreira','Separador',block='B1'),cue(5,'Prémio público','Separador',block='B1'),cue(6,'Agradecimentos','Agradecimentos',fadeOut=2.0)],'blocks':[{'id':'B1','name':'Entrega de prémios','loop':True,'end':'pause','color':'#1ec8f0'}],
       'outputs':[{'id':'O1','name':'Programa','type':'window','enabled':True,'windowWidth':1280,'windowHeight':720},{'id':'O2','name':'DSM palco','type':'window','enabled':True,'windowWidth':1280,'windowHeight':720,'dsm':True,'dsmLabelLength':'DURAÇÃO','dsmLabelRemaining':'FALTA'}]})
     for k,v in {'language':'pt_PT','lastProject':'C:/Show/Evento.vthost','general/autoStartMigrated013':'true','general/autoStartEngine':'true','general/confirmQuit':'false','general/openLastProject':'true','engine/lockCursor':'false'}.items(): reg(k,v)
-    subprocess.Popen([exe(L,'vthost-studio.exe')],cwd=L); time.sleep(22); wins(); w=win('.*VIDEOHOST.*')
-    use(L,'vh','aberto com motor'); front(w); keyboard.send_keys('{SPACE}'); time.sleep(12); wins(); use(L,'vh','1080p a tocar em 2 saídas')
+    subprocess.Popen([exe(L,'vthost-studio.exe')],cwd=L); time.sleep(22); wins(); w=win('VIDEOHOST PLAYER.*')
+    use(L,'vh','aberto com motor'); front(w); mouse.click(coords=(700,8)); keyboard.send_keys('{SPACE}'); time.sleep(12); wins(); use(L,'vh','1080p a tocar em 2 saídas')
     front(w); time.sleep(1); shot('vh-main',w)
     D=[x for x in Desktop(backend='win32').windows() if x.is_visible() and x.handle!=w.handle and x.rectangle().width() in range(1200,1340)]
     log('saídas',[(x.window_text(),x.rectangle(),x.class_name()) for x in D])
@@ -141,15 +150,18 @@ def a_ps():
         for c in range(6): cl.append({'id':cid,'path':f'{W}\\{V[(c+li)%4][0]}.mp4','name':V[(c+li)%4][0],'loop':0,'fit':0}); cid+=1
         lay.append({'id':10+li,'name':n,'opacity':1.0,'useRegion':True,'region':r,'color':0,'clips':cl})
     sl=lambda i,n,inp,o,**k:{'id':i,'name':n,'enabled':True,'sourceLayer':0,'input':inp,'out':o,'rotation':0.0,**k}
-    jw(W+r'\Palco.psproj',{'app':'PLAYERSLICE','format':1,'nextId':900,'composition':{'name':'Palco principal','width':7680,'height':2160,'fps':50,'bpm':124.0,'columns':[{'name':x} for x in ['Abertura','Orador 1','Vídeo','Prémios','Intervalo','Fecho']],'layers':lay,'activeStack':0,'stacks':[{'name':'Gala','active':True}],'cues':[{'number':1.0,'name':'Abertura','stack':0,'column':0},{'number':2.0,'name':'Orador 1','stack':0,'column':1}]},
+    jw(W+r'\Palco.psproj',{'app':'PLAYERSLICE','format':1,'nextId':900,'composition':{'name':'Palco principal','width':7680,'height':2160,'fps':50,'bpm':124.0,'columns':[{'name':x} for x in ['Abertura','Orador 1','Vídeo','Prémios','Intervalo','Fecho']],'layers':lay,'activeStack':0,'stacks':[{'name':'Gala','active':True}],'cues':[{'number':'1','name':'Abertura','stack':0,'column':0},{'number':'2','name':'Orador 1','stack':0,'column':1}]},
      'screens':[{'id':50,'name':'LED CENTRO','device':4,'width':1920,'height':1080,'slices':[sl(60,'CENTRO',[1400,200,4880,1400],[960,330,1840,520]),sl(61,'RODAPÉ',[1400,1720,4880,340],[960,800,1840,130])]},{'id':51,'name':'LATERAIS','device':4,'width':1920,'height':1080,'slices':[sl(62,'LATERAL E',[60,140,1000,1880],[470,540,520,960]),sl(63,'LATERAL D',[6620,140,1000,1880],[1450,540,520,960],rotation=4.0)]}]})
     subprocess.Popen([exe(L,'PLAYERSLICE.exe'),W+r'\Palco.psproj'],cwd=L); time.sleep(12); wins(); w=win('.*PLAYERSLICE.*'); front(w,0,0,1900,1030); time.sleep(3); use(L,'ps','aberto'); keyboard.send_keys('{F1}'); time.sleep(6); shot('ps-main',w); use(L,'ps','4 layers a tocar'); keyboard.send_keys('^e'); time.sleep(4); wins(); shot('ps-slices'); killall(L)
 def a_sc():
     L=install('sc'); jw(AD+r'\SHOWCALLER\settings.json',{'Language':'pt','CheckUpdatesOnStartup':False,'OutputsOn':False,'ShowScriptPanel':True})
+    t0=datetime.datetime.now()-datetime.timedelta(hours=9,minutes=29,seconds=20)
+    def rel(p):
+        h,m,x=map(int,p.split(':')); return (t0+datetime.timedelta(hours=h,minutes=m)).strftime('%H:%M:00')
     D=[('cam','Câmaras','#4FA3FF'),('som','Som','#2ECC71'),('vid','Vídeo','#FF8A1F'),('luz','Luz','#FFD84A'),('pal','Palco','#A066FF')]
     C=[('1','Abertura de portas','','09:00:00','00:30:00',['Plano geral','Música de sala','Loop do evento','Sala a 60%','']),('2','Abertura de sessão','Helena Duarte','09:30:00','00:05:00',['Planos fechados ao púlpito','2 lapelas + púlpito','PowerPoint em PiP','Frontal a 80%','Retirar mesa']),('3','Vídeo institucional','','09:35:00','00:02:10',['Plano geral','Som do vídeo','Abertura_4K em full','Blackout','Entrada da mesa redonda']),('4','Mesa redonda','4 oradores','09:37:00','00:25:00',['Alternar 2 e 3','4 headsets','Oráculos','Palco quente','']),('5','Perguntas do público','','10:02:00','00:10:00',['Câmara 4 à plateia','2 micros de mão','Logótipo','Sala a 40%','Micros na plateia']),('6','Intervalo','','10:12:00','00:20:00',['Plano geral','Música','Loop','Sala a 100%','Montar prémios']),('7','Entrega de prémios','Apresentadora','10:32:00','00:15:00',['Steady em palco','Separadores','Nomes dos vencedores','Seguidor','Troféus à direita']),('8','Encerramento','','10:47:00','00:08:00',['Planos largos','Música final','Agradecimentos','Sala a 100%',''])]
-    jw(W+r'\Evento.showcaller',{'format':'showcaller','version':1,'name':'Encontro Nacional de Eventos','venue':'Auditório','departments':[{'id':a,'name':b,'color':c} for a,b,c in D],'cues':[{'id':'q'+n,'number':n,'title':t,'speaker':s,'plannedStart':p,'duration':d,'script':'Muito bom dia a todos e sejam bem-vindos.\n\nÉ com enorme gosto que abrimos mais uma edição deste encontro.' if n=='2' else '','values':{D[i][0]:v[i] for i in range(5) if v[i]}} for n,t,s,p,d,v in C]})
-    subprocess.Popen([exe(L,'SHOWCALLER.exe') or exe(L,'ShowCaller.exe'),W+r'\Evento.showcaller']); time.sleep(10); wins(); w=win('.*SHOWCALLER.*'); front(w,0,0,1700,940); time.sleep(1); use(L,'sc','aberto'); mouse.click(coords=(850,12)); keyboard.send_keys('{SPACE}'); time.sleep(1.5); keyboard.send_keys('{SPACE}'); time.sleep(5); shot('sc-main',w); killall(L)
+    jw(W+r'\Evento.showcaller',{'format':'showcaller','version':1,'name':'Encontro Nacional de Eventos','venue':'Auditório','departments':[{'id':a,'name':b,'color':c} for a,b,c in D],'cues':[{'id':'q'+n,'number':n,'title':t,'speaker':s,'plannedStart':rel(p),'duration':d,'script':'Muito bom dia a todos e sejam bem-vindos.\n\nÉ com enorme gosto que abrimos mais uma edição deste encontro.' if n=='2' else '','values':{D[i][0]:v[i] for i in range(5) if v[i]}} for n,t,s,p,d,v in C]})
+    subprocess.Popen([exe(L,'SHOWCALLER.exe') or exe(L,'ShowCaller.exe'),W+r'\Evento.showcaller']); time.sleep(10); wins(); w=win('.*SHOWCALLER.*'); front(w,0,0,1700,940); time.sleep(1); use(L,'sc','aberto'); r=w.rectangle(); mouse.click(coords=(r.right-110,r.top+130)); time.sleep(1.5); mouse.click(coords=(r.right-110,r.top+130)); time.sleep(5); shot('sc-main',w); killall(L)
 def a_pdf():
     from reportlab.pdfgen import canvas; from reportlab.lib.colors import HexColor as H
     def deck(fn,title,col,S):
@@ -179,6 +191,10 @@ def a_rest():
             if k=='cap': return
             x=exe(L,e) or next(iter(glob.glob(L+'\\*.exe')),None); subprocess.Popen([x]); time.sleep(14); use(L,k,'aberto'); shot('open-'+k); killall(L)
         safe(k,f)
+import datetime
+subprocess.run(['reg','add',r'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon','/v','AutoRestartShell','/t','REG_DWORD','/d','0','/f'],capture_output=True); subprocess.run(['taskkill','/f','/im','explorer.exe'],capture_output=True)
+for q in Desktop(backend='win32').windows():
+    if 'hosted-compute' in q.window_text(): ctypes.windll.user32.ShowWindow(q.handle,0)
 media()
 for k,f in (('audio',a_audio),('vh',a_vh),('ps',a_ps),('sc',a_sc),('pdf',a_pdf),('ip',a_ip),('rest',a_rest)):
     if not os.environ.get('ONLY') or k in os.environ['ONLY'].split(','): safe(k,f); jw(OUT+'/info.json',NFO)

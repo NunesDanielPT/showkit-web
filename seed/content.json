@@ -3793,6 +3793,421 @@
    ]
   },
   {
+   "id": "promptshow",
+   "name": "PROMPT",
+   "name2": "SHOW",
+   "color": "#ff4d6d",
+   "icon": "media/icon-promptshow.webp",
+   "visible": true,
+   "status": "beta",
+   "phase": "live",
+   "dept": [
+    "video",
+    "production"
+   ],
+   "category": {
+    "pt": "Teleponto profissional",
+    "en": "Professional teleprompter"
+   },
+   "tagline": {
+    "pt": "O guião a correr no teleponto, com espelho, chaves e velocidades na ponta dos dedos.",
+    "en": "Your script on the prompter, with mirroring, jump keys and speeds at your fingertips."
+   },
+   "about": {
+    "pt": "Escreves ou colas o guião num editor como o Word e as linhas partem tal como no ecrã do apresentador. Ao vivo, o teclado passa a controlar o texto: Espaço para andar e parar, 1 a 9 para as velocidades, seta direita para a frente e esquerda para trás. Cada parágrafo pode ter uma chave com atalho Shift+tecla, que salta logo para lá.\nO texto sai para um monitor com espelho para o vidro, para uma janela, por NDI ou por uma placa Blackmagic em SDI/HDMI, e cada saída tem o seu espelho, rotação e área útil. Também se controla pelo telemóvel, pelo Companion (HTTP ou OSC), por pedais e por um comando de jogos.\nGuarda sozinho, recupera o guião se o computador falhar e nunca mostra janelas enquanto estás no ar.",
+    "en": "You write or paste the script in a Word-like editor, and lines break exactly as on the presenter's screen. Live, the keyboard drives the text: Space to run and stop, 1 to 9 for speeds, right arrow forward and left arrow back. Any paragraph can have a jump key with a Shift+key shortcut that goes straight to it.\nThe text goes out to a mirrored monitor for the glass, a window, NDI or a Blackmagic card over SDI/HDMI, each output with its own mirror, rotation and safe area. You can also drive it from a phone, from Companion (HTTP or OSC), with pedals and with a gamepad.\nIt autosaves, recovers the script if the computer fails and never shows a dialog while you are on air."
+   },
+   "uses": [
+    {
+     "pt": "Pôr o guião do apresentador no vidro do teleponto, espelhado e à velocidade certa.",
+     "en": "Put the presenter's script on the prompter glass, mirrored and at the right speed."
+    },
+    {
+     "pt": "Saltar para o bloco seguinte do alinhamento com uma tecla quando o programa muda.",
+     "en": "Jump to the next block of the running order with one key when the show changes."
+    },
+    {
+     "pt": "Mandar o texto por NDI ou SDI para outro piso, para um tablet ou para a mesa.",
+     "en": "Send the text over NDI or SDI to another floor, a tablet or the switcher."
+    },
+    {
+     "pt": "Deixar o apresentador controlar a velocidade com um pedal, um clicker ou o telemóvel.",
+     "en": "Let the presenter control the speed with a pedal, a clicker or a phone."
+    }
+   ],
+   "features": [
+    {
+     "t": {
+      "pt": "Editor como o Word",
+      "en": "Word-like editor"
+     },
+     "d": {
+      "pt": "Letra, tamanho, cores, realce, alinhamento, espaçamentos e procurar e substituir. Importa Word, RTF, texto e PDF, e ao colar do Word adapta as cores ao fundo preto.",
+      "en": "Font, size, colours, highlight, alignment, spacing and find and replace. Imports Word, RTF, text and PDF, and pasting from Word adapts the colours to the black background."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Linhas iguais às do apresentador",
+      "en": "Lines exactly as the presenter sees them"
+     },
+     "d": {
+      "pt": "Na vista ajustada ao teleponto, o texto parte no editor exatamente onde parte no ecrã do vidro.",
+      "en": "In the fit-to-prompter view, text breaks in the editor exactly where it breaks on the glass."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Chaves com Shift+tecla",
+      "en": "Shift+key jump keys"
+     },
+     "d": {
+      "pt": "Pões o cursor num parágrafo, Ctrl+K e escolhes a tecla. No ar, Shift+tecla salta logo para lá. Não deixa repetir atalhos.",
+      "en": "Put the cursor in a paragraph, press Ctrl+K and pick a key. On air, Shift+key jumps straight there. Duplicate shortcuts are refused."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Velocidades nas teclas",
+      "en": "Speeds on the keys"
+     },
+     "d": {
+      "pt": "1 a 9 na fila de cima ou no teclado numérico, ajuste fino com + e −, seta direita para a frente e esquerda para trás, com arranques e paragens suaves.",
+      "en": "1 to 9 on the number row or the numpad, fine control with + and −, right arrow forward and left arrow back, with smooth starts and stops."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Cada saída à sua maneira",
+      "en": "Every output its own way"
+     },
+     "d": {
+      "pt": "Espelho horizontal para o vidro, espelho vertical, rotação e área útil por saída. Página em 16:9, 9:16 para telemóvel, 4:3, 1:1 ou à medida.",
+      "en": "Horizontal mirror for the glass, vertical mirror, rotation and safe area per output. Page in 16:9, 9:16 for phones, 4:3, 1:1 or custom."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "HDMI, NDI e Blackmagic",
+      "en": "HDMI, NDI and Blackmagic"
+     },
+     "d": {
+      "pt": "Monitores em ecrã inteiro, fonte NDI e placas DeckLink/UltraStudio em SDI ou HDMI, várias ao mesmo tempo e sempre com a mesma imagem.",
+      "en": "Fullscreen monitors, an NDI source and DeckLink/UltraStudio cards over SDI or HDMI, several at once and always showing the same picture."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Notas técnicas",
+      "en": "Technical notes"
+     },
+     "d": {
+      "pt": "Ctrl+M transforma um parágrafo numa nota para o operador: aparece no editor e nunca no teleponto.",
+      "en": "Ctrl+M turns a paragraph into a note for the operator: it shows in the editor and never on the prompter."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Feito para estar no ar",
+      "en": "Made for being on air"
+     },
+     "d": {
+      "pt": "Modo ao vivo com o editor protegido, contagem decrescente, ecrã negro, relógio e tempo restante. Guarda sozinho e recupera o guião depois de uma falha.",
+      "en": "Live mode with a protected editor, countdown, blackout, clock and time remaining. It autosaves and recovers the script after a crash."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    }
+   ],
+   "links": [
+    {
+     "id": "pdf",
+     "how": {
+      "pt": "Importa Word, RTF, texto e PDF",
+      "en": "Imports Word, RTF, text and PDF"
+     }
+    },
+    {
+     "id": "hdmi",
+     "how": {
+      "pt": "Monitor do teleponto, com espelho",
+      "en": "Prompter monitor, mirrored"
+     }
+    },
+    {
+     "id": "ndi",
+     "how": {
+      "pt": "O texto como fonte NDI",
+      "en": "The text as an NDI source"
+     }
+    },
+    {
+     "id": "decklink",
+     "how": {
+      "pt": "SDI ou HDMI até 2160p",
+      "en": "SDI or HDMI up to 2160p"
+     }
+    },
+    {
+     "id": "companion",
+     "how": {
+      "pt": "Por HTTP ou OSC, com estado em JSON",
+      "en": "Over HTTP or OSC, with JSON status"
+     }
+    },
+    {
+     "id": "osc",
+     "how": {
+      "pt": "UDP 9095",
+      "en": "UDP 9095"
+     }
+    },
+    {
+     "id": "web",
+     "how": {
+      "pt": "Comando no telemóvel",
+      "en": "Phone remote"
+     }
+    },
+    {
+     "id": "clicker",
+     "how": {
+      "pt": "Pedais e clickers que funcionam como teclado",
+      "en": "Pedals and clickers that act as a keyboard"
+     }
+    }
+   ],
+   "reqs": [
+    {
+     "pt": "Windows 10 ou 11, 64 bits",
+     "en": "Windows 10 or 11, 64-bit"
+    },
+    {
+     "pt": "NDI Runtime para NDI",
+     "en": "NDI Runtime for NDI"
+    },
+    {
+     "pt": "Blackmagic Desktop Video 12 ou mais recente para SDI/HDMI Blackmagic",
+     "en": "Blackmagic Desktop Video 12 or newer for Blackmagic SDI/HDMI"
+    }
+   ],
+   "keys": [
+    {
+     "k": "F5",
+     "d": {
+      "pt": "Ao vivo",
+      "en": "Live"
+     }
+    },
+    {
+     "k": "Espaço",
+     "d": {
+      "pt": "Andar / parar",
+      "en": "Run / stop"
+     }
+    },
+    {
+     "k": "1 – 9",
+     "d": {
+      "pt": "Velocidades",
+      "en": "Speeds"
+     }
+    },
+    {
+     "k": "→ / ←",
+     "d": {
+      "pt": "Frente / trás",
+      "en": "Forward / back"
+     }
+    },
+    {
+     "k": "Shift + tecla",
+     "d": {
+      "pt": "Saltar para a chave",
+      "en": "Jump to the key"
+     }
+    },
+    {
+     "k": "Ctrl + K",
+     "d": {
+      "pt": "Criar chave",
+      "en": "New jump key"
+     }
+    },
+    {
+     "k": "B",
+     "d": {
+      "pt": "Ecrã negro",
+      "en": "Blackout"
+     }
+    },
+    {
+     "k": "F8",
+     "d": {
+      "pt": "Ligar as saídas",
+      "en": "Outputs on"
+     }
+    }
+   ],
+   "gallery": [],
+   "demo": "promptshow",
+   "repo": "NunesDanielPT/PROMPTSHOW",
+   "asset": "^PROMPTSHOW-Setup-.*\\.exe$",
+   "download": "",
+   "version": "0.2.0",
+   "featured": false,
+   "weight": {
+    "load": 1,
+    "setup": 49,
+    "disk": 170,
+    "ram": 180,
+    "note": {
+     "pt": "Leve. O texto é desenhado pela placa gráfica e as saídas NDI e Blackmagic montam cada imagem a partir de blocos já prontos, por isso corre em qualquer portátil.",
+     "en": "Light. The text is drawn by the graphics card, and the NDI and Blackmagic outputs build each frame from ready-made tiles, so it runs on any laptop."
+    }
+   },
+   "net": [
+    {
+     "addr": "http://IP:8095",
+     "d": {
+      "pt": "Comando no telemóvel: andar, parar, velocidades, chaves e ecrã negro.",
+      "en": "Phone remote: run, stop, speeds, jump keys and blackout."
+     }
+    },
+    {
+     "addr": "http://IP:8095/api",
+     "d": {
+      "pt": "Comandos para o Companion, com o estado em JSON.",
+      "en": "Commands for Companion, with the status as JSON."
+     }
+    },
+    {
+     "addr": "OSC 9095",
+     "d": {
+      "pt": "Os mesmos comandos em /promptshow/…, com números como argumento.",
+      "en": "The same commands under /promptshow/…, with numbers as arguments."
+     }
+    },
+    {
+     "addr": "NDI",
+     "d": {
+      "pt": "O texto do teleponto como fonte na rede.",
+      "en": "The prompter text as a source on the network."
+     }
+    }
+   ],
+   "scene": [
+    {
+     "t": {
+      "pt": "O guião chega em Word",
+      "en": "The script arrives in Word"
+     },
+     "d": {
+      "pt": "Colas ou importas e ele fica pronto para o vidro: cores adaptadas, letra grande e linhas iguais às do apresentador.",
+      "en": "Paste or import it and it is ready for the glass: adapted colours, large type and lines exactly as the presenter sees them."
+     }
+    },
+    {
+     "t": {
+      "pt": "Espelhado para o vidro",
+      "en": "Mirrored for the glass"
+     },
+     "d": {
+      "pt": "O monitor do teleponto recebe o texto invertido e o vidro devolve-o direito ao apresentador. Tu vês tudo normal.",
+      "en": "The prompter monitor gets the text flipped and the glass turns it the right way round for the presenter. You see it normally."
+     }
+    },
+    {
+     "t": {
+      "pt": "Uma tecla para cada bloco",
+      "en": "One key for each block"
+     },
+     "d": {
+      "pt": "O alinhamento mudou? Shift+tecla e o texto salta para a chave certa, sem procurar.",
+      "en": "The running order changed? Shift+key and the text jumps to the right key, no searching."
+     }
+    }
+   ]
+  },
+  {
    "id": "playerslice",
    "name": "PLAYER",
    "name2": "SLICE",

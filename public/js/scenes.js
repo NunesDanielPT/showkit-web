@@ -90,6 +90,32 @@ export const scenes = {
       al(c, io((k - 1) * 4) * (1 - m), () => { c.strokeStyle = col[j]; c.lineWidth = 4; c.strokeRect(x - 34 * z, y - 130 * z, 68 * z, 136 * z); tb(c, (pt ? 'Jogador ' : 'Player ') + 'AB'[j], x - 34 * z, y - 140 * z, 20, col[j]); }); al(c, io((k - 1.3) * 4), () => { c.fillStyle = col[j]; c.beginPath(); c.arc(x, y, 9 + m * 5, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); }); }
     al(c, io((k - 3) * 2), () => { const d = out((k - 3) / 1.7); [['Silva', 1.83], ['Moreau', 2.21]].forEach(([n, v], j) => { const x = 80 + j * 480; rr(c, x, 46, 460, 92, 10, '#0a1c33'); c.fillStyle = col[j]; c.fillRect(x, 46, 12, 92); tx(c, n, x + 34, 104, 34); tx(c, (v * d).toFixed(2).replace('.', pt ? ',' : '.') + ' km', x + 438, 107, 46, color, 'right'); }); });
   },
+  promptshow(c, k, t, { pt, color }) { // Word → teleponto, vidro espelhado, chaves
+    const L = pt ? ['Boa noite e bem-vindos', 'ao grande final da temporada.', 'Esta noite temos três', 'convidados e muita música.', 'Antes de começar,', 'um obrigado a todos.', 'O primeiro convidado', 'dispensa apresentações.'] : ['Good evening and welcome', 'to the season finale.', 'Tonight we have three', 'guests and plenty of music.', 'Before we start,', 'thank you to everyone.', 'Our first guest', 'needs no introduction.'];
+    const a = io((k - .45) * 1.6), b = io((k - 1.35) * 1.8), d = io((k - 2.25) * 2), Y = '#ffb020';
+    // 1. a Word page becomes the prompter page
+    al(c, 1 - b, () => {
+      const x = mix(330, 150, a), y = mix(90, 70, a), w = mix(440, 800, a), h = mix(580, 450, a);
+      al(c, 1 - a, () => { rr(c, x, y, w, h, 10, '#f4f5f6'); c.fillStyle = '#2b579a'; c.fillRect(x, y, w, 46); tb(c, 'guiao.docx', x + 20, y + 31, 21, '#fff'); L.slice(0, 7).forEach((s, i) => tb(c, s, x + 32, y + 100 + i * 52, 23, '#30343a')); });
+      al(c, a, () => { rr(c, x, y, w, h, 10, '#000', '#3a3d45'); clip(c, x, y, w, h, 10, () => { const lh = mix(40, 64, a), off = (t * 34) % lh; L.forEach((s, i) => { const yy = y + 150 + i * lh - off; tx(c, s, x + 90, yy, mix(24, 44, a), Math.abs(yy - (y + 150)) < lh / 2 ? '#fff' : '#9aa0aa'); }); c.fillStyle = color; c.fillRect(x + 64, y + 20, 6, h - 40); });
+        c.fillStyle = Y; c.beginPath(); c.moveTo(x + 22, y + 120); c.lineTo(x + 48, y + 136); c.lineTo(x + 22, y + 152); c.fill(); tb(c, pt ? 'Linha de leitura' : 'Reading line', x + w, y + h + 40, 22, '#b9bec5', 'right'); });
+    });
+    // 2. the rig: monitor below, glass at 45°, camera behind
+    al(c, b * (1 - d * .7), () => {
+      const gx = 560, gy = 520; rr(c, 400, 560, 330, 34, 6, '#15171b', '#6f747c'); clip(c, 404, 564, 322, 26, 4, () => { c.save(); c.translate(565, 0); c.scale(-1, 1); for (let i = 0; i < 4; i++) { c.fillStyle = '#fff'; c.fillRect(-150 + i * 20, 572 + (i % 2) * 8, 120 - i * 18, 5); } c.restore(); });
+      c.strokeStyle = '#9fd3ff'; c.lineWidth = 6; c.beginPath(); c.moveTo(400, gy + 30); c.lineTo(720, gy - 290); c.stroke(); c.globalAlpha *= .18; c.fillStyle = '#9fd3ff'; c.beginPath(); c.moveTo(400, gy + 30); c.lineTo(720, gy - 290); c.lineTo(740, gy - 290); c.lineTo(420, gy + 30); c.fill(); c.globalAlpha /= .18;
+      rr(c, 800, 330, 190, 110, 12, '#2a2d33', '#80858c'); c.fillStyle = '#111'; c.beginPath(); c.arc(790, 385, 36, 0, 7); c.fill(); c.strokeStyle = '#80858c'; c.lineWidth = 4; c.stroke();
+      c.fillStyle = '#d5d8dd'; c.beginPath(); c.arc(150, 300, 44, 0, 7); c.fill(); rr(c, 96, 352, 108, 190, 30, '#d5d8dd');
+      c.setLineDash([10, 10]); c.strokeStyle = Y; c.lineWidth = 3; c.beginPath(); c.moveTo(196, 300); c.lineTo(552, 365); c.lineTo(565, 555); c.stroke(); c.setLineDash([]);
+      tb(c, pt ? 'Apresentador' : 'Presenter', 150, 590, 23, '#fff', 'center'); tb(c, pt ? 'lê o texto direito' : 'reads it the right way round', 150, 620, 21, '#b9bec5', 'center'); tb(c, pt ? 'Monitor: texto espelhado' : 'Monitor: mirrored text', 565, 640, 23, '#b9bec5', 'center'); tb(c, pt ? 'Vidro' : 'Glass', 735, 215, 23, '#9fd3ff'); tb(c, pt ? 'Câmara' : 'Camera', 895, 475, 23, '#b9bec5', 'center');
+    });
+    // 3. jump keys
+    al(c, d, () => {
+      const K = pt ? [['A', 'Abertura'], ['B', 'Entrevista'], ['C', 'Atuação'], ['D', 'Fecho']] : [['A', 'Opening'], ['B', 'Interview'], ['C', 'Performance'], ['D', 'Closing']], on = Math.floor(t / 1.6) % 4;
+      rr(c, 300, 140, 500, 420, 16, '#15171b', '#3a3d45'); tx(c, pt ? 'Chaves' : 'Jump keys', 330, 196, 34);
+      K.forEach(([kk, n], i) => { const y = 228 + i * 78, sel = i === on, q = out(d * 1.4 - i * .12); rr(c, 330 + 40 * (1 - q), y, 440, 62, 10, sel ? color : '#24272d'); c.fillStyle = sel ? '#fff' : color; c.beginPath(); c.arc(360, y + 31, 8, 0, 7); c.fill(); tb(c, n, 384, y + 40, 26, '#fff'); rr(c, 630, y + 12, 124, 38, 7, sel ? 'rgba(0,0,0,.25)' : '#31353c'); tb(c, 'Shift+' + kk, 692, y + 39, 22, '#fff', 'center'); });
+    });
+  },
   pdfshow(c, k, t, { pt, color }) {
     const S = pt ? ['Resultados', 'O que mudou', 'Os números', 'Próximos passos'] : ['Results', 'What changed', 'The numbers', 'Next steps'], a = io((k - .6) * 1.5), n = k < 2 ? 0 : Math.min(2, Math.floor((k - 2) * 2.99)), sl = (x, y, w, i, o = 1) => al(c, o, () => { const h = w * .5625; rr(c, x, y, w, h, 6, i ? '#fff' : color); tx(c, S[i], x + w * .07, y + h * .2, w * .075, i ? '#b4311a' : '#fff'); for (let q = 0; q < 5; q++) { const b = h * (.16 + .4 * rnd(q + i * 7)); c.fillStyle = i ? (q === 4 ? color : '#d5d8dd') : 'rgba(255,255,255,.35)'; c.fillRect(x + w * (.45 + q * .1), y + h * .9 - b, w * .07, b); } });
     al(c, 1 - a, () => { rr(c, 400, 160, 300, 380, 14, '#f4f5f6'); c.fillStyle = color; c.fillRect(400, 400, 300, 84); tx(c, 'PDF', 550, 462, 64, '#fff', 'center'); for (let i = 0; i < 5; i++) { c.fillStyle = '#d0d4d9'; c.fillRect(440, 210 + i * 32, 220 - i % 2 * 60, 12); } });

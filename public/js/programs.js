@@ -104,6 +104,11 @@ const P = {
     const slide = (x, k, w) => { c.fillStyle = C[k % 4]; c.fillRect(x, 10, w, w * .5625); c.fillStyle = '#e0452b'; c.fillRect(x + w * .08, 10 + w * .07, w * (.3 + rnd(k) * .3), w * .07); c.fillStyle = '#3a3a40'; for (let i = 0; i < 3; i++) c.fillRect(x + w * .08, 10 + w * (.2 + i * .07), w * (.4 + rnd(k + i) * .2), w * .03); for (let i = 0; i < 4; i++) { const h = w * (.08 + rnd(k * 3 + i) * .28); c.fillStyle = '#e0452b'; c.fillRect(x + w * (.64 + i * .075), 10 + w * .5 - h, w * .05, h); } };
     slide(12, n, 176); c.globalAlpha = p; slide(200, n + 1, 78); c.globalAlpha = 1; txt(c, pad(n % 24 + 1), 239, 102, 36, '#e0452b', 'center');
   },
+  promptshow(c, t) {
+    bg(c, '#000'); const L = ['BOA NOITE E', 'BEM-VINDOS AO', 'GRANDE FINAL', 'DA TEMPORADA.', 'TEMOS TRÊS', 'CONVIDADOS E', 'MUITA MÚSICA', 'AO VIVO.'], lh = 26, y0 = 46 - (t * 22) % (lh * L.length);
+    for (let r2 = 0; r2 < 2; r2++) L.forEach((s, i) => { const y = y0 + (i + r2 * L.length) * lh; if (y > -10 && y < H + 24) txt(c, s, 40, y, 22, Math.abs(y - 46) < lh / 2 ? '#fff' : '#8a8f99', 'left', 800); });
+    c.fillStyle = '#ff4d6d'; c.fillRect(30, 0, 3, H); c.fillStyle = '#ffb020'; c.beginPath(); c.moveTo(8, 30); c.lineTo(24, 39); c.lineTo(8, 48); c.fill();
+  },
   capshow(c, t) {
     bg(c, '#1c1c1e'); const A = ['BOM DIA A TODOS', 'E BEM-VINDOS'], B = ['GOOD MORNING', 'EVERYONE'], p = t % 7, n = Math.floor(p * 9);
     for (let i = 0; i < 24; i++) { const h = 4 + 20 * Math.abs(Math.sin(t * 6 + i * .9) * Math.sin(i * .5 + t)); c.fillStyle = '#fff'; c.fillRect(W / 2 - 70 + i * 6, 18 - h / 2, 3.5, h); }

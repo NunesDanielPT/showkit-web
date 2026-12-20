@@ -3958,6 +3958,26 @@
     },
     {
      "t": {
+      "pt": "Segue a voz do apresentador",
+      "en": "Follows the presenter's voice"
+     },
+     "d": {
+      "pt": "Com F7, o texto acompanha quem está a falar e para quando ele para. O reconhecimento corre no próprio computador e só procura as palavras do guião. O motor só é descarregado quando ativas a opção, com o progresso à vista.",
+      "en": "Press F7 and the text keeps pace with the speaker and stops when they stop. Recognition runs on the computer itself and only listens for the script's words. The engine is downloaded only when you turn the option on, with the progress on screen."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
       "pt": "Notas técnicas",
       "en": "Technical notes"
      },
@@ -3984,6 +4004,26 @@
      "d": {
       "pt": "Modo ao vivo com o editor protegido, contagem decrescente, ecrã negro, relógio e tempo restante. Guarda sozinho e recupera o guião depois de uma falha.",
       "en": "Live mode with a protected editor, countdown, blackout, clock and time remaining. It autosaves and recovers the script after a crash."
+     },
+     "img": "",
+     "img2": "",
+     "cap1": {
+      "pt": "",
+      "en": ""
+     },
+     "cap2": {
+      "pt": "",
+      "en": ""
+     }
+    },
+    {
+     "t": {
+      "pt": "Aprende-se em dois minutos",
+      "en": "Learn it in two minutes"
+     },
+     "d": {
+      "pt": "Uma introdução ilustrada aparece na primeira vez e fica no botão ?. No fim abre um guião de exemplo com chaves e uma nota técnica, para experimentar logo.",
+      "en": "An illustrated introduction opens the first time and stays on the ? button. At the end it opens an example script with jump keys and a technical note, so you can try it straight away."
      },
      "img": "",
      "img2": "",
@@ -4067,6 +4107,10 @@
     {
      "pt": "Blackmagic Desktop Video 12 ou mais recente para SDI/HDMI Blackmagic",
      "en": "Blackmagic Desktop Video 12 or newer for Blackmagic SDI/HDMI"
+    },
+    {
+     "pt": "Microfone para seguir a voz (o motor de ~60 MB é descarregado só quando ativar)",
+     "en": "A microphone for voice follow (the ~60 MB engine downloads only when you enable it)"
     }
    ],
    "keys": [
@@ -4120,6 +4164,13 @@
      }
     },
     {
+     "k": "F7",
+     "d": {
+      "pt": "Seguir a voz",
+      "en": "Follow the voice"
+     }
+    },
+    {
      "k": "F8",
      "d": {
       "pt": "Ligar as saídas",
@@ -4132,7 +4183,7 @@
    "repo": "NunesDanielPT/PROMPTSHOW",
    "asset": "^PROMPTSHOW-Setup-.*\\.exe$",
    "download": "",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "featured": false,
    "weight": {
     "load": 1,
